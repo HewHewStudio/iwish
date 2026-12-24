@@ -366,7 +366,6 @@ addEventListener('resize', checkMore);
 document.addEventListener('load', checkMore, true);
 new MutationObserver(() => { checkMore(); setTimeout(checkMore, 700); }).observe(document.getElementById('app'), {childList:true, subtree:true});
 const credit = () => `<p class="credit"><a href="https://www.facebook.com/hewhewstudio" target="_blank" rel="noopener">${esc(t('credit'))}</a></p>`;
-const BAG = `<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 30 L86 30 L80 74 L20 74Z" fill="#d3303c"/><path d="M34 30 Q34 8 50 8 Q66 8 66 30" fill="none" stroke="#2b1b14" stroke-width="5"/><circle cx="36" cy="44" r="4" fill="#fff"/><circle cx="64" cy="44" r="4" fill="#fff"/></svg>`;
 
 /* ---------- กันลิงก์และเบอร์ในข้อความ ---------- */
 const TLD = 'com|net|org|co|th|io|me|ly|gl|cc|xyz|shop|link|app|site|info|to|gg|vip|club|top|biz|ai|page|online|store|live|asia|cloud|in|ee';
@@ -573,7 +572,7 @@ function bindShop(root){
     b.onclick = () => { g.classList.remove('hide'); b.classList.add('hide'); };
     s.querySelector('[data-shopno]').onclick = () => { g.classList.add('hide'); b.classList.remove('hide'); }; });
 }
-const wishCard = (it, sub) => `<div class="wish"><span class="ic">${it.emo?`<span class="emo">${it.emo}</span>`:it.img?`<img src="${it.img}" alt="">`:BAG}</span><span><b>${esc(it.name)}</b>${sub?`<span class="price">${esc(sub)}</span>`:''}</span></div>`;
+const wishCard = (it, sub) => `<div class="wish"><span class="ic">${it.emo?`<span class="emo">${it.emo}</span>`:it.img?`<img src="${it.img}" alt="">`:`<span class="emo">🎁</span>`}</span><span><b>${esc(it.name)}</b>${sub?`<span class="price">${esc(sub)}</span>`:''}</span></div>`;
 
 let ownHash = '', view = 'maker', curCode = '';
 function setHash(c){ ownHash = c; try{ if(c) location.hash = c; else history.replaceState(null,'',BASE); }catch(e){} }
