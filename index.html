@@ -9,71 +9,74 @@
 <meta property="og:site_name" content="I Wish">
 <meta property="og:title" content="I Wish ✉ จดหมายถึงซานต้า">
 <meta property="og:description" content="มีเด็กดีเขียนจดหมายขอของขวัญมาถึงคุณ แตะเพื่อเปิดอ่าน · A good kid wrote you a wish letter. Tap to open">
-<!-- LINE และ Facebook ต้องใช้ที่อยู่เต็มของรูป: ถ้าชื่อ repo ไม่ใช่ iwish ให้แก้ 2 บรรทัดนี้ -->
+<!-- LINE และ Facebook ต้องใช้ที่อยู่เต็มของรูป -->
 <meta property="og:url" content="https://hewhewstudio.github.io/iwish/">
-<meta property="og:image" content="https://hewhewstudio.github.io/iwish/og.png">
+<meta property="og:image" content="https://hewhewstudio.github.io/iwish/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1638">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="img/scene.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--sky1:#0b1638;--sky2:#1d3170;--paper:#fff7ea;--ink:#2b1b14;--soft:#6e5a4c;--red:#d3303c;--red2:#a51f2b;--green:#1f7a4a;--gold:#f2c14e;--snow:#f4f8ff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%,#2b3f80);background-attachment:fixed;color:var(--snow);font:16px/1.55 Mali,"Sukhumvit Set","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit}
+img{max-width:100%}
 #flakes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .fl{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
-main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:14px 14px 40px}
-header{display:flex;align-items:center;gap:10px;padding:4px 2px 12px}
-header h1{font-size:22px;line-height:1.1;margin:0;font-weight:700;flex:1}
-.lang{min-height:40px;min-width:56px;border-radius:999px;border:2px solid #fff7ea88;background:#ffffff18;color:#fff7ea;font-weight:700;cursor:pointer;padding:6px 14px}
-header svg{width:38px;height:auto;flex:none}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;gap:10px;padding:2px 2px 12px}
+header .logo{width:40px;height:auto;flex:none}
+header h1{font-size:19px;line-height:1.2;margin:0;font-weight:700;flex:1}
+.langsw{display:flex;align-items:center;flex:none;border:2px solid #fff7ea77;border-radius:999px;background:#ffffff14;padding:3px}
+.langsw button{border:0;background:none;color:#fff7eab0;font-weight:700;min-height:34px;min-width:44px;border-radius:999px;cursor:pointer;padding:2px 10px}
+.langsw button[aria-pressed=true]{background:#fff7ea;color:var(--red2)}
+.langsw span{color:#fff7ea66;padding:0 2px}
 .panel{background:var(--paper);color:var(--ink);border-radius:22px;padding:18px 16px 16px;box-shadow:0 10px 30px #0006}
-.panel h2{font-size:24px;line-height:1.15;margin:0 0 4px}
-.panel h3{font-size:18px;margin:16px 0 6px}
-.panel p{margin:4px 0 12px;color:var(--soft)}
+.panel h2{font-size:24px;line-height:1.2;margin:0 0 4px}
+.panel h3{font-size:18px;margin:18px 0 8px}
+.panel>p,.panel .lead{margin:4px 0 12px;color:var(--soft)}
 .steps{display:flex;gap:6px;margin:0 0 12px}
 .steps i{flex:1;height:6px;border-radius:3px;background:#e7d8c4}
 .steps i.on{background:var(--red)}
-label{display:block;font-weight:600;margin:10px 0 4px}
-input[type=text],input[type=url]{width:100%;font-size:16px;border:2px solid #e2cfb6;border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink)}
-.pre{display:flex;align-items:center;border:2px solid #e2cfb6;border-radius:14px;background:#fff;overflow:hidden}
-.pre span{padding:0 4px 0 12px;font-weight:700;color:var(--red2);white-space:nowrap}
-.pre input{border:0!important;border-radius:0!important;padding-left:2px!important}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=url],textarea{width:100%;font-size:16px;border:2px solid #e2cfb6;border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{resize:none;min-height:84px;line-height:1.5}
+.pre{display:flex;align-items:center;gap:8px}
+.pre .chip{flex:none;background:#f3e3cd;color:var(--red2);font-weight:700;border-radius:12px;padding:10px 12px;line-height:1.3;white-space:nowrap}
+.pre input{flex:1}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.where{font-size:13px;color:var(--soft);margin:6px 0 0;background:#f6efe4;border-radius:10px;padding:6px 10px}
 .warn{font-size:13px;color:var(--red2);margin:6px 0 0;font-weight:600}
 .okt{font-size:13px;color:var(--green);margin:6px 0 0;font-weight:600}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .seg{display:inline-flex;background:#efe2cf;border-radius:999px;padding:4px;gap:4px}
 .seg button{border:0;background:none;border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer;color:var(--ink);font-weight:600}
 .seg button[aria-pressed=true]{background:var(--red);color:#fff}
-.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pk{background:#fff;border:3px solid #eadbc6;border-radius:16px;padding:8px 6px;cursor:pointer;color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-.pk .ic{width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#f6efe4}
-.pk .ic img{width:100%;height:100%;object-fit:cover}
-.pk .ic svg{width:62%;height:auto}
-.pk b{font-size:13px;line-height:1.25}
-.pk small{font-size:12px;color:var(--soft);line-height:1.2}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pk{background:#fff;border:3px solid #eadbc6;border-radius:16px;padding:8px;cursor:pointer;color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pk .ic{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;background:#f6efe4}
+.pk .ic img{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;display:block}
+.pk b{font-size:14px;line-height:1.3}
+.pk small{font-size:12px;color:var(--soft);line-height:1.3}
 .pk[aria-pressed=true]{border-color:var(--red);background:#fff1ee}
+.cars .ic{aspect-ratio:3/2}
 .or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin:16px 0 4px}
 .or::before,.or::after{content:"";flex:1;height:2px;background:#eadbc6}
 .linkbox{border:3px solid #eadbc6;border-radius:16px;padding:4px 12px 12px;background:#fff}
 .linkbox.on{border-color:var(--red);background:#fff1ee}
-.pats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.pp{aspect-ratio:1;border-radius:12px;border:3px solid #eadbc6;cursor:pointer;padding:0}
-.cols{display:flex;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
-.cc{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #eadbc6;cursor:pointer;padding:0}
-.cc[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-.chk{display:flex;align-items:center;gap:8px;font-weight:600;margin:4px 0 6px}
-.chk input{width:22px;height:22px}
-.prev{position:relative;margin-top:14px}
-.penv{width:120px;margin:0 auto -6px}
-.penv svg{width:100%;height:auto;display:block}
-.pp[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+.tpls{display:grid;gap:8px}
+.tp{border:3px solid #eadbc6;background:#fff;border-radius:14px;padding:10px 12px;text-align:start;cursor:pointer;color:var(--ink);line-height:1.45;font-size:15px}
+.tp[aria-pressed=true]{border-color:var(--red);background:#fff1ee}
+.tp.own{font-weight:700}
 .nav{display:flex;gap:10px;margin-top:16px}
 .btn{min-height:48px;border-radius:999px;border:0;padding:10px 20px;font-weight:700;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
 .btn.main{background:var(--red);color:#fff;flex:1}
@@ -84,16 +87,22 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .btn.wide{width:100%}
 .copybox{width:100%;font-size:13px;margin-top:8px;min-height:70px}
 .small{font-size:13px;color:var(--soft)}
-/* letter */
-.letter{color:#2b1b14;border-radius:8px;padding:22px 20px 20px;margin:10px 0;box-shadow:0 4px 14px #0002;font-size:18px;line-height:1.9;position:relative}
-.letter p{margin:0;color:inherit}
-.letter .to{font-weight:700;margin-bottom:6px}
-.letter .gift{font-weight:700;color:var(--red2)}
-.letter .sign{text-align:end;margin-top:10px;font-weight:600}
+.by{display:flex;align-items:center;gap:10px;background:#f6efe4;border-radius:14px;padding:6px 12px;margin:8px 0 0;font-size:14px;color:var(--soft)}
+.by img{width:64px;height:44px;object-fit:contain;flex:none}
+/* กระดาษจดหมาย */
+.paper{position:relative;width:100%;max-width:360px;margin:12px auto;aspect-ratio:3/4;background:url(img/paper.webp) center/100% 100% no-repeat;container-type:inline-size;color:#2b1b14;filter:drop-shadow(0 4px 10px #0003)}
+.pin{position:absolute;left:12.5%;right:12.5%;top:9.5%;bottom:9%;overflow:visible;font-size:6.4cqw;line-height:1.7;overflow-wrap:anywhere}
+.panel .pin p,.pin p{margin:0 0 .4em;color:#2b1b14}
+.pin .to{font-weight:700}
+.pin .g{font-weight:700;color:#a51f2b}
+.pin .sg{text-align:end;font-weight:600;margin-top:.6em}
+.pin .re{font-size:.82em;color:#6e5a4c}
+.stp{float:right;width:38%;margin:-.2em -3% .4em .5em;position:relative;transform:rotate(7deg)}
+.stp img{width:100%;display:block}
+.stp b{position:absolute;right:-6%;bottom:-6%;transform:rotate(-10deg);white-space:nowrap;font-size:5.6cqw;line-height:1.15;padding:.1em .45em;border-radius:.4em;color:#fff;background:var(--c);border:2px solid #fff;box-shadow:0 2px 6px #0005}
 .wish{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin:12px 0 0;border:2px solid #eadbc6}
-.wish .ic{width:96px;height:76px;flex:none;border-radius:12px;overflow:hidden;background:#f6efe4;display:grid;place-items:center}
-.wish .ic img{width:100%;height:100%;object-fit:cover}
-.wish .ic svg{width:60%;height:auto}
+.wish .ic{position:relative;width:96px;height:76px;flex:none;border-radius:12px;overflow:hidden;background:#f6efe4}
+.wish .ic img,.wish .ic svg{position:absolute;left:5px;top:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain}
 .wish b{display:block;line-height:1.3}
 .price{font-size:14px;color:var(--soft)}
 .shop{background:#fff3e6;border-radius:16px;padding:12px;margin-top:10px}
@@ -101,59 +110,45 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .dest code{background:#fff;border:2px solid #f0c9a8;border-radius:8px;padding:2px 8px;font:600 15px/1.4 ui-monospace,Menlo,monospace}
 .disc{font-size:13px;color:var(--soft);margin:8px 0 0}
 .ans{display:grid;gap:8px}
-.ans button{border:3px solid #eadbc6;background:#fff;border-radius:16px;padding:10px 14px;text-align:start;cursor:pointer;color:var(--ink);min-height:52px}
+.ans button{display:flex;align-items:center;gap:12px;border:3px solid #eadbc6;background:#fff;border-radius:16px;padding:8px 12px;text-align:start;cursor:pointer;color:var(--ink);min-height:64px}
+.ans button img{width:52px;height:52px;flex:none}
 .ans button b{display:block;font-size:17px}
-.ans button small{color:var(--soft);font-size:13px}
+.ans button small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
 .ans button[aria-pressed=true]{border-color:var(--red);background:#fff1ee}
-.stamp{display:inline-block;border:4px solid currentColor;border-radius:12px;padding:4px 14px;font-weight:700;font-size:26px;transform:rotate(-8deg);margin:6px 0 10px}
-/* stage */
-.stage{position:relative;width:100%;max-width:420px;margin:0 auto 14px;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#06102a,#16295e);box-shadow:0 10px 30px #0007}
-.stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.fly{position:absolute;left:-30%;top:6%;width:26%;opacity:0}
-.fly svg{width:100%;height:auto;display:block}
-.fly.go{animation:fly 2s cubic-bezier(.4,.1,.6,1) forwards}
-@keyframes fly{0%{left:-30%;top:6%;opacity:1;transform:rotate(-18deg)}45%{left:22%;top:12%;transform:rotate(8deg)}80%{left:52%;top:34%;opacity:1;transform:rotate(0) scale(.6)}100%{left:56%;top:40%;opacity:0;transform:scale(.3)}}
-.box{position:absolute;left:44%;top:34%;width:40%;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 100%}
-.box svg{width:100%;height:auto;display:block}
-.box .flag{transform-origin:84px 58px;transition:transform .4s}
-.box.up .flag{transform:rotate(-80deg)}
-.box.wig{animation:wig .6s}
-.box.glow{filter:drop-shadow(0 0 12px #ffe39a)}
-@keyframes wig{25%{transform:rotate(5deg)}50%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}}
-.env{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%) scale(.2);opacity:0;border:0;padding:0;background:none;cursor:pointer;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .3s}
-.env.on{transform:translate(-50%,-50%) scale(1);opacity:1}
-.env svg{width:100%;height:auto;display:block;overflow:visible}
-.env .lt{transition:transform .7s ease-out;transform-box:fill-box}
-.env .fo{display:none}
-.env.open .fc{display:none}.env.open .fo{display:inline}
-.env.open .lt{transform:translateY(-55%)}
-.who{position:absolute;left:28%;width:44%;top:8%}
-.who svg{width:100%;height:auto}
-.tip{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#fff7eaee;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 4px 12px #0005;transition:opacity .3s}
-.tip:empty{opacity:0}
+/* ฉากขั้วโลกเหนือ */
+.stage{position:relative;width:min(100%,420px,calc((100vh - 96px)*.5625));aspect-ratio:9/16;margin:0 auto 14px;border-radius:22px;overflow:hidden;background:#0b1638;box-shadow:0 10px 30px #0007;container-type:inline-size;-webkit-user-select:none;user-select:none}
+.stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sign{position:absolute;left:39.6%;width:21.4%;top:80.9%;height:4.6%;display:flex;align-items:center;justify-content:center;color:#5a3417;font-weight:700;white-space:nowrap;font-size:3.8cqw;line-height:1;pointer-events:none}
+.above{position:absolute;left:0;top:0;width:100%;height:68.5%;overflow:hidden;pointer-events:none}
+.car{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;z-index:2}
+.car img{width:100%;display:block}
+.car.walk img{animation:walk .45s ease-in-out infinite alternate}
+.car.roll img{animation:roll .22s linear infinite alternate}
+.car.flyb img{animation:bob 1s ease-in-out infinite alternate}
+@keyframes walk{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-5%) rotate(1.5deg)}}
+@keyframes roll{to{transform:translateY(-2%)}}
+@keyframes bob{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
+.env{position:absolute;left:0;top:0;width:10%;border:0;padding:0;background:none;opacity:0;pointer-events:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.env img{width:100%;display:block}
+.env.float{pointer-events:auto}
+.env.float img{animation:bob 1.6s ease-in-out infinite alternate}
+.env.glow img{filter:drop-shadow(0 0 8px #ffe39a) drop-shadow(0 0 20px #ffd36acc)}
+.mb{position:absolute;left:32.5%;top:60.5%;width:33%;height:17.5%;border:0;background:none;padding:0;border-radius:46% 46% 10% 10%/34% 34% 10% 10%;pointer-events:none;-webkit-tap-highlight-color:transparent}
+.mb.glow{pointer-events:auto;cursor:pointer;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #ffe39a88,0 0 24px 6px #ffe39a55}50%{box-shadow:0 0 0 5px #ffe39acc,0 0 44px 16px #ffe39a99}}
+.santa{position:absolute;left:11%;width:78%;top:7%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transform:translateY(14px) scale(.94);transition:opacity .8s,transform .8s;pointer-events:none}
+.santa.on{opacity:1;transform:none}
+.tip{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:92%;background:#fff7eaee;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;line-height:1.3;text-align:center;box-shadow:0 4px 12px #0005;transition:opacity .3s;z-index:3}
+.tip:empty{opacity:0;padding:0}
 .cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#06102acc;z-index:5}
-.cover h2{font-size:28px;line-height:1.15;margin:0 0 6px}
+.cover h2{font-size:28px;line-height:1.2;margin:0 0 8px}
 .cover p{margin:0 0 18px;color:#d7e1ff}
-.conf{position:absolute;width:9px;height:14px;top:45%;left:50%;border-radius:2px;animation:conf 1.4s ease-out forwards;z-index:4}
+.cover img{width:58%;margin:0 auto 10px;display:block}
+.conf{position:absolute;width:9px;height:14px;top:36%;left:50%;border-radius:2px;animation:conf 1.4s ease-out forwards;z-index:4}
 @keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 .reveal{animation:rise .6s ease-out}
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 .hide{display:none!important}
-/* รูปที่วางแทนรูปวาด */
-.has-scene .stage.pole{aspect-ratio:9/16;max-width:min(420px,calc(80vh*9/16));background:var(--scene) center/cover}
-.has-scene .stage.pole>svg.bg{display:none}
-.has-scene .stage.pole .box{left:22%;top:46%;width:56%;height:40%}
-.has-scene .stage.pole .box svg{display:none}
-.has-scene .stage.pole .box.glow{filter:none;border-radius:50%;box-shadow:0 0 0 4px #ffe39a99,0 0 40px #ffe39a88}
-.has-scene .stage.pole .env{top:42%;width:66%}
-.has-scene .stage.pole .fly{width:24%}
-.has-scene .stage.pole .fly.go{animation-name:flyV}
-@keyframes flyV{0%{left:-30%;top:8%;opacity:1;transform:rotate(-18deg)}45%{left:30%;top:20%;transform:rotate(8deg)}80%{left:40%;top:50%;opacity:1;transform:rotate(0) scale(.6)}100%{left:40%;top:56%;opacity:0;transform:scale(.3)}}
-.who .simg{display:none;width:100%}
-.has-santa .who svg{display:none}.has-santa .who .simg{display:block}
-.has-santa .stage .who{left:18%;width:64%;top:4%}
-.sbadge{display:none;width:84px;height:84px;background:var(--stamps) 0 0/300% 100% no-repeat;float:right;margin:0 0 6px 8px}
-.has-stamps .sbadge{display:block}
 footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#flakes{display:none}}
 </style>
@@ -161,121 +156,141 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 <body>
 <div id="flakes" aria-hidden="true"></div>
 <main>
-  <header><svg viewBox="0 0 100 70" aria-hidden="true"><rect x="2" y="8" width="96" height="60" rx="6" fill="#fff7ea"/><path d="M2 12 L50 44 L98 12" fill="none" stroke="#e4b9a2" stroke-width="3"/><circle cx="50" cy="42" r="9" fill="#d3303c"/></svg><h1 id="hTitle">I Wish ✉ จดหมายถึงซานต้า</h1><button id="langBtn" class="lang">EN</button></header>
+  <header><img class="logo" src="img/envelope.webp" alt=""><h1 id="hTitle">I Wish ✉ จดหมายถึงซานต้า</h1>
+    <div class="langsw" role="group" aria-label="ภาษา / Language"><button data-ui="th" lang="th" aria-pressed="true">ไทย</button><span aria-hidden="true">|</span><button data-ui="en" lang="en" aria-pressed="false">EN</button></div></header>
   <div id="app"></div>
   <footer id="foot">หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน</footer>
 </main>
 
 <script>
 {
-/* ---------- ของยอดฮิตให้กดง่าย ----------
-   ใส่ลิงก์ร้าน (Shopee, Lazada, TikTok Shop, Amazon เท่านั้น) ที่ url ได้เลย เว้นว่างไว้ = ไม่มีปุ่มไปร้าน
-   aff:true = เป็นลิงก์นายหน้า จะขึ้นบรรทัดแจ้งเรื่องค่านายหน้าให้เอง
-   ของใหม่ให้ต่อท้ายเท่านั้น ห้ามสลับลำดับ เพราะลิงก์ที่ส่งไปแล้วจำของด้วยลำดับ */
+/* =====================================================================
+   ตั้งค่าที่แก้เองได้
+   ลิงก์จดหมายจำของ/คนส่ง/ข้อความ/คำตอบ ด้วย id ห้ามเปลี่ยน id เดิม
+   จะสลับลำดับที่แสดงก็ได้ เพิ่มของใหม่ให้ใช้ id ใหม่ที่ไม่ซ้ำ (1-250)
+   ===================================================================== */
+
+/* ของยอดฮิต: url = ลิงก์ร้าน (เว้นว่าง = ไม่มีปุ่มไปร้าน), aff:true = ลิงก์นายหน้า จะขึ้นบรรทัดแจ้งให้เอง
+   say = ชื่อที่ใช้ในประโยคจดหมาย */
 const PICKS = [
-  {name:['PS5','a PS5'], icon:'game', url:'', aff:true},
-  {name:['iPhone Pro Max รุ่นล่าสุด','the latest iPhone Pro Max'], icon:'phone', url:'', aff:true},
-  {name:['Nintendo Switch 2','a Nintendo Switch 2'], icon:'handheld', url:'', aff:true},
-  {name:['ตุ๊กตา Labubu','a Labubu art toy'], icon:'toy', url:'', aff:true},
-  {name:['AirPods Pro','AirPods Pro'], icon:'buds', url:'', aff:true}
-];
-/* ---------- รูปที่เปลี่ยนเองได้: วางไฟล์ชื่อนี้ไว้ข้าง index.html ถ้าไม่มีไฟล์ จะใช้รูปวาดด้วยโค้ดแทน
-   scene.png แนวตั้ง 9:16 (1080x1920) ตู้ไปรษณีย์อยู่กลางค่อนล่าง / santa.png และ stamps.png พื้นหลังโปร่งใส ---------- */
-const IMAGES = {scene:'scene.png', santa:'santa.png', stamps:'stamps.png'};
-/* ร้านที่รับลิงก์: https เท่านั้น ชื่อเว็บต้องตรงหรือเป็นโดเมนย่อยจริงของรายการนี้ */
-const SHOPS = [
-  {name:'Shopee', hosts:['shopee.co.th','shopee.sg','shopee.com.my','shopee.ph','shopee.vn','shopee.tw','shopee.co.id']},
-  {name:'Lazada', hosts:['lazada.co.th','lazada.sg','lazada.com.my','lazada.com.ph','lazada.vn','lazada.co.id']},
-  {name:'TikTok Shop', hosts:['tiktok.com']},
-  {name:'Amazon', hosts:['amazon.com','amazon.co.uk','amazon.de','amazon.fr','amazon.it','amazon.es','amazon.nl','amazon.se','amazon.pl','amazon.co.jp','amazon.ca','amazon.com.mx','amazon.com.br','amazon.com.au','amazon.sg','amazon.in','amazon.ae','amazon.sa','amazon.com.tr','amzn.to','amzn.asia','amzn.eu']}
+  {id:1, name:['PS5','PS5'], say:['PS5','a PS5'], img:'img/pick-ps5.webp', url:'https://s.shopee.co.th/4LLy86UC9T', aff:true},
+  {id:2, name:['iPhone Pro Max รุ่นล่าสุด','Latest iPhone Pro Max'], say:['iPhone Pro Max รุ่นล่าสุด','the latest iPhone Pro Max'], img:'img/pick-iphone.webp', url:'', aff:false},
+  {id:3, name:['Nintendo Switch 2','Nintendo Switch 2'], say:['Nintendo Switch 2','a Nintendo Switch 2'], img:'img/pick-switch2.webp', url:'https://s.shopee.co.th/4fyoWpvn34', aff:true},
+  {id:4, name:['เก้าอี้นวด','Massage chair'], say:['เก้าอี้นวด','a massage chair'], img:'img/pick-massage-chair.webp', url:'https://s.shopee.co.th/9fNUTwunD2', aff:true}
 ];
 
-/* ---------- ภาษา ---------- */
+/* คนส่งจดหมาย: w = กว้างกี่ % ของฉาก, fly = บิน (ไม่เดินบนพื้น), y = ความสูงตอนบิน (สัดส่วนของฉาก)
+   ms = เวลาวิ่งผ่านจอ, hand = ตำแหน่งซองในมือบนรูป [ซ้ายไปขวา, บนลงล่าง], ew = ขนาดซองในมือเทียบกับความกว้างรูป */
+const CARRIERS = [
+  {id:1, name:['นกฮูกไปรษณีย์','Post Owl'], img:'img/carrier-owl.webp', w:44, fly:true, y:.30, ms:2800, hand:[.86,.66], ew:.28, move:'flyb'},
+  {id:2, name:['รถไฟไทย','Thai Train'], note:['อาจถึงช้ากว่ากำหนดนิดหน่อย','May arrive a little later than planned'], late:true, img:'img/carrier-train.webp', w:64, ms:5600, hand:[.76,.46], ew:.08, move:'roll'},
+  {id:3, name:['ไรเดอร์','Delivery Rider'], img:'img/carrier-rider.webp', w:36, ms:2300, hand:[.68,.15], ew:.24, move:'roll'},
+  {id:4, name:['ป้าข้างบ้าน','Auntie Next Door'], img:'img/carrier-auntie.webp', w:27, ms:3600, hand:[.83,.17], ew:.3, move:'walk'},
+  {id:5, name:['The Fart','The Fart'], note:['ฮีโร่พลังตด','Fart-powered hero'], img:'img/carrier-thefart.webp', w:42, fly:true, y:.34, ms:2500, hand:[.88,.16], ew:.24, move:'flyb'},
+  {id:6, name:['ลุงรถไอติม','Ice-Cream Uncle'], img:'img/carrier-icecream.webp', w:42, ms:3400, hand:[.73,.22], ew:.16, move:'roll'}
+];
+
+/* ข้อความสำเร็จรูป: th รับค่า e (0 = ค่ะ, 1 = ครับ) */
+const TEMPLATES = [
+  {id:1, th:e=>`ปีนี้หนูเป็นเด็กดีมากเลยนะ ตั้งใจทำงาน ไม่งอแงเลย${e?'ครับ':'ค่ะ'}`, en:'I have been really, really good this year. I worked hard and hardly whined at all.'},
+  {id:2, th:e=>`หนูรู้ว่าซานต้าเหนื่อยมาทั้งปี หนูเลยขอแค่ชิ้นเดียวเอง${e?'ครับ':'ค่ะ'}`, en:"I know you work hard all year, so I'm only asking for one thing."},
+  {id:3, th:e=>`หนูสัญญาว่าปีหน้าจะเป็นเด็กดีกว่าเดิมอีก${e?'ครับ':'ค่ะ'}`, en:'I promise to be even better next year.'},
+  {id:4, th:e=>`ถ้าซานต้าจัดให้ หนูจะบอกทุกคนว่าซานต้าใจดีที่สุดในโลก${e?'ครับ':'ค่ะ'}`, en:"If you send it, I'll tell everyone you're the kindest Santa in the world."}
+];
+const MSG_MAX = 90;
+
+/* คำตอบของซานต้า (รูปตราไม่มีตัวหนังสือ โค้ดเขียนคำให้) */
+const ANSWERS = [
+  {id:1, img:'img/stamp-yes.webp', word:['จัดให้!','YES!'], col:'#1f7a4a',
+   line:['ซานต้าได้รับจดหมายแล้ว ปีนี้หนูเป็นเด็กดีจริงๆ ซานต้าจัดให้! ส่งที่อยู่มาเลย!','Santa got your letter. You really were good this year. Consider it done! Send me your address!']},
+  {id:2, img:'img/stamp-maybe.webp', word:['ขอคิดก่อน','MAYBE'], col:'#b8860b',
+   line:['ซานต้าอ่านแล้วนะ ขอเปิดสมุดรายชื่อเด็กดีเช็กอีกรอบก่อน','Santa read it! Checking the nice list one more time first.']},
+  {id:3, img:'img/stamp-makeup.webp', word:['ง้อก่อน','MAKE UP'], col:'#c62a35',
+   line:['ปีนี้แกดื้อนะ แต่ซานต้าให้โอกาสแก้ตัว ส่งของขวัญมาง้อก่อน แล้วค่อยว่ากัน','You were a bit naughty this year, but Santa gives second chances. Send a gift to make up for it first.']}
+];
+
+/* ร้านที่รับลิงก์: https เท่านั้น ชื่อเว็บต้องตรงกับรายการนี้ทุกตัวอักษร (กันเว็บปลอมชื่อคล้าย) */
+const CC_SHOPEE = ['co.th','sg','com.my','ph','vn','tw','co.id'], CC_SHP = ['th','sg','my','ph','vn','tw','id'];
+const CC_LAZADA = ['co.th','sg','com.my','com.ph','vn','co.id'];
+const AMAZON = ['com','co.uk','de','fr','it','es','nl','se','pl','co.jp','ca','com.mx','com.br','com.au','sg','in','ae','sa','com.tr','com.be','eg'];
+const SHOPS = [
+  {name:'Shopee', hosts:[...CC_SHOPEE.flatMap(c=>['shopee.'+c,'www.shopee.'+c,'s.shopee.'+c]), ...CC_SHP.map(c=>c+'.shp.ee'), 'shp.ee','shope.ee']},
+  {name:'Lazada', hosts:[...CC_LAZADA.flatMap(c=>['lazada.'+c,'www.lazada.'+c,'s.lazada.'+c,'c.lazada.'+c,'pages.lazada.'+c])]},
+  {name:'TikTok Shop', hosts:['tiktok.com','www.tiktok.com','m.tiktok.com','vt.tiktok.com','vm.tiktok.com','shop.tiktok.com']},
+  {name:'Amazon', hosts:[...AMAZON.flatMap(c=>['amazon.'+c,'www.amazon.'+c,'smile.amazon.'+c]), 'amzn.to','amzn.asia','amzn.eu','a.co']}
+];
+
+/* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', foot:'หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน', langBtn:'EN', pole:'ขั้วโลกเหนือ', boxLabel:'ซานต้า',
-  s0h:'จะเขียนถึงซานต้าคนไหน?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', letLang:'เขียนจดหมายเป็นภาษา', endL:'ลงท้าย', phS:'แก้ว', phM:'ทิป',
-  s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่', urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon (ทุกประเทศ) เพื่อกันลิงก์หลอก',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', foot:'หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน',
+  s0h:'จะเขียนถึงซานต้าคนไหน?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'แก้ว', phM:'ทิป', preS:'ซานต้า', preM:'หนู',
+  s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
+  urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
   eNo:'ไม่เจอลิงก์ในข้อความนี้ ลองกดแชร์ในแอปร้านแล้วคัดลอกลิงก์มาใหม่', eRead:'ลิงก์นี้อ่านไม่ออก', eHttps:'รับเฉพาะลิงก์ที่ขึ้นต้นด้วย https', eBad:'ลิงก์นี้ใช้ไม่ได้', eShop:'รับเฉพาะลิงก์จาก Shopee, Lazada, TikTok Shop และ Amazon', eChar:'ลิงก์นี้มีตัวอักษรแปลก ลองคัดลอกลิงก์สั้นจากปุ่มแชร์ในแอป', eLong:'ลิงก์ยาวเกินไป ลองใช้ปุ่มแชร์ในแอปร้านเพื่อเอาลิงก์สั้น',
-  s2h:'เลือกกระดาษกับซอง', s2p:'เลือกไว้ให้แล้ว ถ้าชอบแบบนี้กดปิดซองได้เลย', paperH:(p,c)=>`กระดาษ: ${p} สี${c}`, envH:(p,c)=>`ซอง: ${p} สี${c}`, same:'ใช้ลายและสีเดียวกับกระดาษ',
-  s3h:'จดหมายพร้อมส่งแล้ว!', s3p:s=>`ส่งลิงก์ให้ซานต้า${s}ได้เลย`, peek:'ดูว่าซานต้าจะเห็นอะไร', again:'เขียนใหม่', back:'ย้อน', next:'ถัดไป', seal:'ปิดซอง',
+  s2h:'อยากบอกอะไรซานต้า?', s2p:'เลือกข้อความสำเร็จรูป หรือพิมพ์เองก็ได้', own:'✏️ พิมพ์เอง', ownPh:'พิมพ์ข้อความถึงซานต้า', prevL:'หน้าตาจดหมาย',
+  s3h:'ให้ใครไปส่งจดหมาย?', s3p:'เลือกคนส่งจดหมายไปขั้วโลกเหนือ',
+  s4h:'จดหมายพร้อมส่งแล้ว!', s4p:s=>`ส่งลิงก์ให้ซานต้า ${s} ได้เลย`, by:c=>`ส่งโดย ${c}`, peek:'ดูว่าซานต้าจะเห็นอะไร', again:'เขียนใหม่', back:'ย้อน', next:'ถัดไป', seal:'ปิดซอง',
   copy:'คัดลอกลิงก์', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE',
-  lineW:(m,s)=>`💌✨ หนู${m}เขียนจดหมายถึงซานต้า${s} 🎄🎅 เปิดอ่านหน่อยน้า`, lineR:(s,m)=>`🎅🎁 ซานต้า${s}ตอบจดหมายหนู${m}แล้ว ❄️✨`,
-  badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
-  coverH:s=>`ถึงซานต้า${s}`, coverP:'มีจดหมายบินมาที่ขั้วโลกเหนือ...', go:'ดูเลย', flying:'จดหมายกำลังบินมา...', tapBox:'แตะตู้ไปรษณีย์', tapEnv:'แตะซองเพื่อเปิด', boxA:'ตู้ไปรษณีย์', envA:'ซองจดหมาย',
-  fromKid:m=>`จดหมายจากหนู${m}`, fromShop:s=>`จาก ${s}`, shopBtn:'ดูของชิ้นนี้ในร้าน', leave:'ปุ่มด้านล่างจะพาออกจากหน้านี้ไปที่', ownWarn:'ลิงก์นี้คนเขียนจดหมายใส่มาเอง เช็กชื่อร้านและราคาในแอปก่อนจ่ายเงินทุกครั้ง', goShop:s=>`ไปที่ ${s}`, notYet:'ยังก่อน',
-  aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย', ansH:'ซานต้าจะตอบว่า...', writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง',
-  tapReply:'แตะซองเพื่ออ่านคำตอบ', replied:s=>`ซานต้า${s}ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้าอ่านจดหมาย'},
- en:{title:'I Wish ✉ Letter to Santa', foot:'Nothing is saved anywhere. Everything lives in the link you send.', langBtn:'ไทย', pole:'North Pole', boxLabel:'SANTA',
-  s0h:'Which Santa are you writing to?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', letLang:'Write the letter in', endL:'', phS:'Kaew', phM:'Tip',
-  s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear', urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links (any country), to keep scam links out',
+  badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง หรือเป็นจดหมายแบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
+  coverH:s=>`ถึงซานต้า ${s}`, coverP:c=>`${c} กำลังเอาจดหมายมาส่งที่ขั้วโลกเหนือ...`, go:'ดูเลย', coming:c=>`${c} กำลังมา...`, tapBox:'แตะตู้ไปรษณีย์', tapEnv:'แตะซองเพื่อเปิด', boxA:'ตู้ไปรษณีย์', envA:'ซองจดหมาย',
+  fromKid:m=>`จดหมายจากหนู ${m}`, fromShop:s=>`จาก ${s}`, shopBtn:'ดูของชิ้นนี้ในร้าน', leave:'ปุ่มด้านล่างจะพาออกจากหน้านี้ไปที่', ownWarn:'ลิงก์นี้คนส่งใส่มาเอง เช็กชื่อร้านและราคาในแอปก่อนจ่ายเงินทุกครั้ง', goShop:s=>`ไปที่ ${s}`, notYet:'ยังก่อน',
+  aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
+  ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
+  writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะซองเพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
+ en:{title:'I Wish ✉ Letter to Santa', foot:'Nothing is saved anywhere. Everything lives in the link you send.',
+  s0h:'Which Santa are you writing to?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:'Kaew', phM:'Tip', preS:'Santa', preM:'',
+  s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
+  urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
   eNo:"Couldn't find a link here. Try the Share button in the shop app and copy the link again", eRead:"Can't read this link", eHttps:'Only links starting with https', eBad:"This link can't be used", eShop:'Only Shopee, Lazada, TikTok Shop and Amazon links', eChar:'This link has odd characters. Copy the short link from the Share button in the app', eLong:'This link is too long. Use the Share button in the shop app to get a short link',
-  s2h:'Pick your paper and envelope', s2p:'We picked one for you. Like it? Just seal it', paperH:(p,c)=>`Paper: ${p}, ${c}`, envH:(p,c)=>`Envelope: ${p}, ${c}`, same:'Match the paper',
-  s3h:'Your letter is ready!', s3p:s=>`Send the link to Santa ${s}`, peek:'See what Santa will see', again:'Start over', back:'Back', next:'Next', seal:'Seal it',
+  s2h:'What do you want to tell Santa?', s2p:'Pick a ready-made message, or type your own', own:'✏️ Type my own', ownPh:'Type your message to Santa', prevL:'Your letter',
+  s3h:'Who delivers your letter?', s3p:'Pick who carries it to the North Pole',
+  s4h:'Your letter is ready!', s4p:s=>`Send the link to Santa ${s}`, by:c=>`Delivered by ${c}`, peek:'See what Santa will see', again:'Start over', back:'Back', next:'Next', seal:'Seal it',
   copy:'Copy link', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE',
-  lineW:(m,s)=>`💌✨ ${m} wrote a letter to Santa ${s} 🎄🎅 Open it!`, lineR:(s,m)=>`🎅🎁 Santa ${s} replied to ${m}'s letter ❄️✨`,
-  badH:"Can't open this letter", badP:'The link may have been cut off. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
-  coverH:s=>`Dear Santa ${s}`, coverP:'A letter is flying to the North Pole...', go:'Open', flying:'Here comes the letter...', tapBox:'Tap the mailbox', tapEnv:'Tap to open', boxA:'Mailbox', envA:'Envelope',
-  fromKid:m=>`A letter from ${m}`, fromShop:s=>`from ${s}`, shopBtn:'See it in the shop', leave:'The button below takes you away from this page to', ownWarn:'The letter writer added this link. Check the shop name and price in the app before you pay', goShop:s=>`Go to ${s}`, notYet:'Not now',
-  aff:'This shop link is an affiliate link. If someone buys through it, the page maker may earn a commission from the shop. Your price stays the same.', noShop:'No shop link for this one. Santa can pick the shop', ansH:'Santa replies...', writeMine:'Write a letter to your own Santa',
-  tapReply:"Tap to read Santa's reply", replied:s=>`Santa ${s} replied`, writeAgain:'Write another letter', santaRead:'Santa reading a letter'}
+  badH:"Can't open this letter", badP:'The link may have been cut off, or it is an old-style letter. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
+  coverH:s=>`Dear Santa ${s}`, coverP:c=>`${c} is bringing a letter to the North Pole...`, go:'Open', coming:c=>`${c} is on the way...`, tapBox:'Tap the mailbox', tapEnv:'Tap to open', boxA:'Mailbox', envA:'Envelope',
+  fromKid:m=>`A letter from ${m}`, fromShop:s=>`from ${s}`, shopBtn:'See it in the shop', leave:'The button below takes you away from this page to', ownWarn:'The sender added this link. Check the shop name and price in the app before you pay', goShop:s=>`Go to ${s}`, notYet:'Not now',
+  aff:'This shop link is an affiliate link. If someone buys through it, the page maker may earn a commission from the shop. Your price stays the same.', noShop:'No shop link for this one. Santa can pick the shop',
+  ansH:'Santa replies...', attL:'Attach a shop link (optional)', attLmk:'Attach a link to the make-up gift you want (optional)', attNeed:'Add the item name too, then the send buttons appear', attFix:'Fix the link or clear it, then the send buttons appear', replyPrev:'Your reply',
+  writeMine:'Write a letter to your own Santa', tapReply:"Tap to read Santa's reply", replyComing:'A reply is coming...', replied:s=>`Santa ${s} replied`, writeAgain:'Write another letter', santaRead:'Santa reading a letter', attached:'Santa attached something'}
 };
+/* ภาษาในตัวจดหมาย (ใช้ภาษาของคนเขียน) */
+const LT = {
+ th:{to:s=>`ถึง ซานต้า ${s}`, wish:(g,e)=>`ปีนี้หนูขอ ${g} ได้ไหม${e?'ครับ':'คะ'}`, love:'รักซานต้า', me:m=>`หนู ${m}`, rTo:m=>`ถึง หนู ${m}`, re:'เรื่อง:', rSign:s=>`ซานต้า ${s}`, rAtt:n=>`ซานต้าแนบ ${n} มาให้ดูด้วย`,
+     lineW:(m,s)=>`💌✨ หนู ${m} เขียนจดหมายถึงซานต้า ${s} 🎄🎅 เปิดอ่านหน่อยน้า`, lineR:(s,m)=>`🎅🎁 ซานต้า ${s} ตอบจดหมายหนู ${m} แล้ว ❄️✨`, sign:s=>`ซานต้า ${s}`, kid:m=>`หนู ${m}`, wishDefault:'ของที่อยากได้'},
+ en:{to:s=>`Dear Santa ${s},`, wish:g=>`This year, could I please have ${g}?`, love:'Love,', me:m=>m, rTo:m=>`Dear ${m},`, re:'Re:', rSign:s=>`Santa ${s}`, rAtt:n=>`Santa attached: ${n}`,
+     lineW:(m,s)=>`💌✨ ${m} wrote a letter to Santa ${s} 🎄🎅 Open it!`, lineR:(s,m)=>`🎅🎁 Santa ${s} replied to ${m}'s letter ❄️✨`, sign:s=>`Santa ${s}`, kid:m=>m, wishDefault:'something special'}
+};
+
+/* ---------- ภาษาหน้าเว็บ: ตามเครื่อง สลับเองได้ ---------- */
+const phoneLang = () => (navigator.language||'').toLowerCase().startsWith('th') ? 'th' : 'en';
 let UI = 'th';
-try{ UI = localStorage.getItem('santaLang') || ((navigator.language||'').toLowerCase().startsWith('th') ? 'th' : 'en'); }catch(e){ UI = (navigator.language||'').toLowerCase().startsWith('th') ? 'th' : 'en'; }
+try{ UI = localStorage.getItem('santaLang') || phoneLang(); }catch(e){ UI = phoneLang(); }
 if(!TX[UI]) UI = 'th';
 const t = (k,...a) => { const v = TX[UI][k]; return typeof v==='function' ? v(...a) : v; };
 const LI = () => UI==='th' ? 0 : 1;
-const nm = o => o.name[LI()];
-
-const ANSWERS = [
- {key:['ซานต้าจัดให้',"Santa's got you!"], line:['ซานต้าได้รับจดหมายแล้ว ปีนี้หนูเป็นเด็กดีจริงๆ ซานต้าจัดให้!','Santa got your letter. You really were good this year. Consider it done!'], stamp:['จัดให้!','YES!'], col:'#1f7a4a'},
- {key:['ขอคิดดูก่อนนะ','Let me think about it'], line:['ซานต้าอ่านแล้วนะ ขอเปิดสมุดรายชื่อเด็กดีเช็กอีกรอบก่อน','Santa read it! Checking the nice list one more time first.'], stamp:['ขอคิดก่อน','MAYBE'], col:'#b8860b'},
- {key:['ปีนี้แกดื้อ','You were naughty!'], line:['ซานต้าเปิดสมุดดูแล้ว ปีนี้แกดื้อ! ปีหน้าเป็นเด็กดีแล้วค่อยขอใหม่นะ','Santa checked the book. You were naughty this year! Be good and ask again next year.'], stamp:['ปีนี้ดื้อ','NAUGHTY'], col:'#d3303c'}
-];
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TT = ms => RM ? 30 : ms;
+const TT = ms => RM ? 40 : ms;
+const wait = ms => new Promise(r=>setTimeout(r,ms));
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASE = location.origin + location.pathname;
-
-const SANTA = `<svg viewBox="0 0 120 140" role="img" aria-label="ซานต้า">
-  <ellipse cx="60" cy="134" rx="34" ry="4" fill="#0003"></ellipse>
-  <rect x="40" y="120" width="16" height="12" rx="5" fill="#2b1b14"></rect><rect x="64" y="120" width="16" height="12" rx="5" fill="#2b1b14"></rect>
-  <ellipse cx="60" cy="96" rx="34" ry="30" fill="#d3303c"></ellipse>
-  <rect x="26" y="114" width="68" height="9" rx="4" fill="#fff"></rect>
-  <rect x="27" y="92" width="66" height="9" fill="#2b1b14"></rect><rect x="53" y="90" width="14" height="13" rx="2" fill="none" stroke="#f2c14e" stroke-width="3"></rect>
-  <circle cx="26" cy="92" r="9" fill="#d3303c"></circle><circle cx="94" cy="92" r="9" fill="#d3303c"></circle><circle cx="24" cy="100" r="6" fill="#fff"></circle><circle cx="96" cy="100" r="6" fill="#fff"></circle>
-  <circle cx="60" cy="52" r="21" fill="#f6c9a5"></circle>
-  <path d="M38 54 Q40 86 60 88 Q80 86 82 54 Q72 66 60 64 Q48 66 38 54Z" fill="#fff"></path>
-  <path d="M48 62 Q54 57 60 61 Q66 57 72 62 Q66 66 60 63 Q54 66 48 62Z" fill="#f2ede6"></path>
-  <circle cx="53" cy="50" r="2.6" fill="#2b1b14"></circle><circle cx="67" cy="50" r="2.6" fill="#2b1b14"></circle><circle cx="48" cy="56" r="3.5" fill="#f39a92" opacity=".7"></circle><circle cx="72" cy="56" r="3.5" fill="#f39a92" opacity=".7"></circle><circle cx="60" cy="56" r="3" fill="#ef8b7e"></circle>
-  <path d="M38 40 Q50 6 92 18 Q80 22 80 40Z" fill="#d3303c"></path><circle cx="95" cy="20" r="7" fill="#fff"></circle>
-  <rect x="35" y="36" width="50" height="10" rx="5" fill="#fff"></rect></svg>`;
-
-const ICONS = {
- game:`<svg viewBox="0 0 100 70"><path d="M22 14 Q50 6 78 14 Q96 20 98 50 Q98 66 84 64 Q74 62 66 50 L34 50 Q26 62 16 64 Q2 66 2 50 Q4 20 22 14Z" fill="#fff" stroke="#2b1b14" stroke-width="3"/><path d="M22 30 L22 42 M16 36 L28 36" stroke="#2b1b14" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="30" r="4.5" fill="#3d7be0"/><circle cx="80" cy="38" r="4.5" fill="#d3303c"/><circle cx="64" cy="38" r="4.5" fill="#f2a6c8"/><circle cx="72" cy="46" r="4.5" fill="#2c9a5f"/></svg>`,
- phone:`<svg viewBox="0 0 60 100"><rect x="6" y="2" width="48" height="96" rx="12" fill="#3a3550"/><rect x="10" y="6" width="40" height="88" rx="9" fill="#5b5577"/><rect x="12" y="10" width="22" height="22" rx="7" fill="#2a263b"/><circle cx="18" cy="16" r="4" fill="#111"/><circle cx="28" cy="16" r="4" fill="#111"/><circle cx="18" cy="26" r="4" fill="#111"/><circle cx="28" cy="26" r="2" fill="#f2c14e"/></svg>`,
- buds:`<svg viewBox="0 0 100 80"><rect x="18" y="30" width="64" height="44" rx="20" fill="#fff" stroke="#2b1b14" stroke-width="3"/><path d="M18 46 L82 46" stroke="#2b1b14" stroke-width="2"/><circle cx="50" cy="58" r="3" fill="#2c9a5f"/><path d="M34 26 Q30 6 40 6 Q46 6 44 18 L42 34" fill="#fff" stroke="#2b1b14" stroke-width="3"/><path d="M66 26 Q70 6 60 6 Q54 6 56 18 L58 34" fill="#fff" stroke="#2b1b14" stroke-width="3"/></svg>`,
- handheld:`<svg viewBox="0 0 120 64"><rect x="26" y="6" width="68" height="52" rx="4" fill="#2b2b33"/><rect x="32" y="12" width="56" height="40" rx="2" fill="#7ad7ff"/><path d="M26 6 L14 6 Q2 6 2 20 L2 44 Q2 58 14 58 L26 58Z" fill="#3fb6e8"/><path d="M94 6 L106 6 Q118 6 118 20 L118 44 Q118 58 106 58 L94 58Z" fill="#ff5a5f"/><circle cx="14" cy="22" r="5" fill="#2b2b33"/><circle cx="106" cy="40" r="5" fill="#2b2b33"/><circle cx="104" cy="20" r="2.5" fill="#fff"/><circle cx="110" cy="26" r="2.5" fill="#fff"/></svg>`,
- toy:`<svg viewBox="0 0 100 90"><path d="M14 30 L50 18 L86 30 L86 82 L50 88 L14 82Z" fill="#f2a6c8"/><path d="M50 18 L50 88 M14 30 L50 40 L86 30" stroke="#d27aa3" stroke-width="3" fill="none"/><path d="M50 40 L50 88 L86 82 L86 30Z" fill="#e88db8"/><text x="32" y="70" text-anchor="middle" font-size="30" font-weight="700" font-family="Mali,sans-serif" fill="#fff">?</text><path d="M58 52 L78 47 M58 62 L78 57" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M36 4 L44 20 M64 4 L56 20" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/></svg>`,
- link:`<svg viewBox="0 0 100 80"><path d="M14 30 L86 30 L80 74 L20 74Z" fill="#d3303c"/><path d="M34 30 Q34 8 50 8 Q66 8 66 30" fill="none" stroke="#2b1b14" stroke-width="5"/><circle cx="36" cy="44" r="4" fill="#fff"/><circle cx="64" cy="44" r="4" fill="#fff"/></svg>`
-};
-
-const icoHtml = p => ICONS[p.icon] || ICONS.link;
+const byId = (arr,id) => arr.find(x=>x.id===id);
+const BAG = `<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 30 L86 30 L80 74 L20 74Z" fill="#d3303c"/><path d="M34 30 Q34 8 50 8 Q66 8 66 30" fill="none" stroke="#2b1b14" stroke-width="5"/><circle cx="36" cy="44" r="4" fill="#fff"/><circle cx="64" cy="44" r="4" fill="#fff"/></svg>`;
 
 /* ---------- กันลิงก์และเบอร์ในข้อความ ---------- */
-const TLD = 'com|net|org|co|th|io|me|ly|gl|cc|xyz|shop|link|app|site|info|to|gg|vip|club|top|biz|ai|page|online|store|live|asia|cloud|in';
+const TLD = 'com|net|org|co|th|io|me|ly|gl|cc|xyz|shop|link|app|site|info|to|gg|vip|club|top|biz|ai|page|online|store|live|asia|cloud|in|ee';
 const LINK_RE = new RegExp('(?:[a-z][a-z0-9+.-]*:\\/\\/|www\\.)\\S+|[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9-]+)*\\.(?:'+TLD+')(?![a-z0-9])(?:[/?#]\\S*)?','gi');
 function cleanS(s, max){
-  s = String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g,'');
+  s = String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g,' ').replace(/\s+/g,' ');
   s = s.replace(/[๐-๙]/g, d => String(d.charCodeAt(0)-0x0E50));
   s = s.replace(LINK_RE, '[x]').replace(/\+?\d(?:[\s\-.()]*\d){7,}/g, '[x]');
-  return Array.from(s).slice(0, max).join('').trim();
+  return Array.from(s.trim()).slice(0, max).join('').trim();
 }
 
 /* ---------- ตรวจลิงก์ร้าน ---------- */
-function shopOf(host){ return SHOPS.find(s => s.hosts.some(h => host===h || host.endsWith('.'+h))); }
+const shopOf = host => SHOPS.find(s => s.hosts.includes(host));
 function checkUrl(text){
   const raw = String(text||'').trim();
   if(!raw) return {err:''};
@@ -284,32 +299,13 @@ function checkUrl(text){
   let u; try{ u = new URL(m[0]); }catch(e){ return {err:'eRead'}; }
   if(u.protocol!=='https:') return {err:'eHttps'};
   if(u.username||u.password||u.port) return {err:'eBad'};
-  const host = u.hostname.toLowerCase(), shop = shopOf(host);
+  const host = u.hostname.toLowerCase().replace(/\.$/,''), shop = shopOf(host);
   if(!shop) return {err:'eShop'};
   const path = u.pathname.replace(/\/+$/,'') || '/';
   if(!/^[A-Za-z0-9\-._~\/%@]+$/.test(path)) return {err:'eChar'};
   if(path.length>150) return {err:'eLong'};
   return {ok:true, host, shop:shop.name, store: host+path, url:'https://'+host+path};
 }
-
-/* ---------- ลายและสีของกระดาษกับซอง (วาดด้วยโค้ด เปลี่ยนสีได้) ---------- */
-const PATS = [
- {name:['เกล็ดหิมะ','Snowflakes'], w:36, h:36, d:f=>`<g stroke="${f}" stroke-width="2.4" stroke-linecap="round"><path d="M18 8 L18 28 M9.3 13 L26.7 23 M9.3 23 L26.7 13"/><path d="M15 10 L18 13 L21 10 M15 26 L18 23 L21 26"/></g>`},
- {name:['ลายลูกกวาด','Candy cane'], w:20, h:20, d:f=>`<path d="M0 10 L10 0 L16 0 L0 16Z M10 20 L20 10 L20 16 L16 20Z" fill="${f}"/>`},
- {name:['จุดกลม','Polka dots'], w:24, h:24, d:f=>`<circle cx="6" cy="6" r="3.6" fill="${f}"/><circle cx="18" cy="18" r="3.6" fill="${f}"/>`},
- {name:['ใบฮอลลี่','Holly'], w:40, h:40, d:f=>`<path d="M8 20 Q14 10 20 18 Q14 26 8 20Z M32 20 Q26 10 20 18 Q26 26 32 20Z" fill="${f}"/><circle cx="18" cy="21" r="2.6" fill="#d3303c"/><circle cx="22" cy="21" r="2.6" fill="#d3303c"/><circle cx="20" cy="17.5" r="2.6" fill="#e0505b"/>`},
- {name:['ดาวดวงเล็ก','Little stars'], w:32, h:32, d:f=>`<path d="M10 3 L12 8 L17 8.4 L13 11.6 L14.4 16.5 L10 13.7 L5.6 16.5 L7 11.6 L3 8.4 L8 8Z" fill="${f}"/><circle cx="25" cy="24" r="2" fill="${f}"/>`}
-];
-const COLORS = [
- {name:['แดง','Red'], paper:['#fff2ef','#f4bdb8'], env:['#d3303c','#f7c9cc']},
- {name:['เขียว','Green'], paper:['#eff8f1','#bfe0c6'], env:['#2c8a57','#bfe6cb']},
- {name:['ฟ้า','Blue'], paper:['#ecf4fd','#bfd8f1'], env:['#3f78c8','#cfe1f7']},
- {name:['ชมพู','Pink'], paper:['#fff1f7','#f6c4da'], env:['#e2709f','#fbd6e6']},
- {name:['ทอง','Gold'], paper:['#fff8e7','#efd592'], env:['#d29d28','#fbe6b0']}
-];
-const tileUrl = (p,f,bg) => { const t=PATS[p]; return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${t.w}" height="${t.h}">${bg?`<rect width="100%" height="100%" fill="${bg}"/>`:''}${t.d(f)}</svg>`)}")`; };
-const paperStyle = (p,c) => `background:${tileUrl(p,COLORS[c].paper[1])} 0 0/${PATS[p].w}px ${PATS[p].h}px,${COLORS[c].paper[0]}`;
-let pid = 0;
 
 /* ---------- เข้ารหัสลิงก์แบบสั้น: ไทยและอังกฤษ 1 ไบต์ต่อตัว ---------- */
 const TH0 = 0x0E01, TH1 = 0x0E5B;
@@ -332,47 +328,85 @@ function unpack(u, i){
 const b64 = arr => { let bin=''; arr.forEach(x=>bin+=String.fromCharCode(x)); return btoa(bin).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_'); };
 function unb64(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; const bin=atob(s), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
 
-/* จดหมาย: w=  [ลงท้าย<<2 | ลิงก์เอง<<3 | อังกฤษ<<4, ลำดับของ, ลายกระดาษ*5+สี, ลายซอง*5+สี] ซานต้า\0 ชื่อเรา [\0 ชื่อของ \0 host/path] */
+/* จดหมาย  l= [รุ่น 1, ธง(ลงท้าย|อังกฤษ<<1|ลิงก์เอง<<2|พิมพ์เอง<<3), id ของ, id คนส่ง, id ข้อความ] ซานต้า\0 ชื่อเรา [\0 ข้อความ] [\0 ชื่อของ \0 host/path] */
 function encLetter(L){
-  const head=[((L.e&1)<<2)|(L.mode==='link'?8:0)|(L.lang==='en'?16:0), L.mode==='link'?0:L.pick, L.pp*5+L.pc, L.ep*5+L.ec];
-  const strs=[L.santa, L.me]; if(L.mode==='link') strs.push(L.iname, L.store);
-  return 'w=' + b64(head.concat(pack(strs)));
+  const own = !!L.msg, link = L.mode==='link';
+  const head = [1, (L.e&1)|(L.lang==='en'?2:0)|(link?4:0)|(own?8:0), link?0:L.pick, L.car, own?0:L.tpl];
+  const strs = [L.santa, L.me]; if(own) strs.push(L.msg); if(link) strs.push(L.iname, L.store);
+  return 'l=' + b64(head.concat(pack(strs)));
 }
-/* ตอบกลับ: r=  [คำตอบ, ลงท้าย | อังกฤษ<<1, ลายกระดาษ*5+สี] ซานต้า\0 ชื่อเรา\0 ชื่อของ */
-const encReply = R => 'r=' + b64([R.ans, (R.e&1)|(R.lang==='en'?2:0), R.pp*5+R.pc].concat(pack([R.santa, R.me, R.gift])));
+/* คำตอบ  s= [รุ่น 1, id คำตอบ, ธง(ลงท้าย|อังกฤษ<<1|ลิงก์<<2)] ซานต้า\0 ชื่อเรา\0 ชื่อของ [\0 ชื่อของที่แนบ \0 host/path] */
+function encReply(R){
+  const link = !!R.store;
+  const strs = [R.santa, R.me, R.gift]; if(link) strs.push(R.iname, R.store);
+  return 's=' + b64([1, R.ans, (R.e&1)|(R.lang==='en'?2:0)|(link?4:0)].concat(pack(strs)));
+}
+function linkItem(name, store){ const c = checkUrl('https://'+(store||'')); return c.ok ? {name, url:c.url, host:c.host, shop:c.shop, own:true} : null; }
 function decode(code){
-  const m = /^([wr])=([A-Za-z0-9_-]+)$/.exec(String(code||'').trim().replace(/^.*#/,''));
+  const m = /^([ls])=([A-Za-z0-9_-]+)$/.exec(String(code||'').trim().replace(/^.*#/,''));
   if(!m) return null;
   try{
-    const u = unb64(m[2]); const hl = m[1]==='w'?4:3; if(u.length<hl) return null;
-    const s = unpack(u, hl);
-    const sp = v => v<25 ? [Math.floor(v/5), v%5] : [3,0];
-    if(m[1]==='w'){
-      const [pp,pc]=sp(u[2]), [ep,ec]=sp(u[3]);
-      const L = {pp, pc, ep, ec, e:(u[0]>>2)&1, lang:(u[0]&16)?'en':'th', santa:cleanS(s[0],12), me:cleanS(s[1],12)};
-      const li = L.lang==='th'?0:1;
-      if(u[0]&8){ const c = checkUrl('https://'+(s[3]||'')); if(!c.ok) return {kind:'w', bad:true};
-        const n = cleanS(s[2],30) || (li?'something special':'ของที่อยากได้');
-        L.item = {name:n, url:c.url, host:c.host, shop:c.shop, own:true, icon:'link'}; }
-      else { const p = PICKS[u[1]]; if(!p) return {kind:'w', bad:true}; const c = p.url ? checkUrl(p.url) : {};
-        L.item = {name:p.name[li], icon:p.icon, aff:!!(c.ok&&p.aff), url:c.ok?c.url:'', host:c.host||'', shop:c.shop||''}; }
-      return {kind:'w', L};
+    const u = unb64(m[2]);
+    if(u[0]!==1) return {bad:true};
+    if(m[1]==='l'){
+      if(u.length<6) return {bad:true};
+      const f = u[1], s = unpack(u, 5); let k = 2;
+      const L = {e:f&1, lang:(f&2)?'en':'th', car:u[3], tpl:u[4], santa:cleanS(s[0],12), me:cleanS(s[1],12), msg:''};
+      if(!L.santa || !L.me) return {bad:true};
+      if(f&8) L.msg = cleanS(s[k++], MSG_MAX);
+      if(!byId(CARRIERS,L.car)) L.car = CARRIERS[0].id;
+      const li = L.lang==='en'?1:0;
+      if(f&4){ const it = linkItem(cleanS(s[k],30) || LT[L.lang].wishDefault, s[k+1]); if(!it) return {bad:true}; L.item = it; }
+      else { const p = byId(PICKS,u[2]); if(!p) return {bad:true}; const c = p.url ? checkUrl(p.url) : {};
+        L.item = {name:p.name[li], say:p.say[li], img:p.img, aff:!!(c.ok&&p.aff), url:c.ok?c.url:'', host:c.host||'', shop:c.shop||''}; }
+      return {kind:'l', L};
     }
-    if(!ANSWERS[u[0]]) return null;
-    const [pp,pc]=sp(u[2]);
-    return {kind:'r', R:{ans:u[0], e:u[1]&1, lang:(u[1]&2)?'en':'th', pp, pc, santa:cleanS(s[0],12), me:cleanS(s[1],12), gift:cleanS(s[2],30)}};
-  }catch(e){ return null; }
+    if(u.length<4 || !byId(ANSWERS,u[1])) return {bad:true};
+    const f = u[2], s = unpack(u, 3);
+    const R = {ans:u[1], e:f&1, lang:(f&2)?'en':'th', santa:cleanS(s[0],12), me:cleanS(s[1],12), gift:cleanS(s[2],30)};
+    if(f&4) R.item = linkItem(cleanS(s[3],30) || '...', s[4]);
+    return {kind:'s', R};
+  }catch(e){ return {bad:true}; }
 }
 
-/* ---------- ตัวจดหมาย (ใช้ภาษาที่คนเขียนเลือก) ---------- */
-function letterHtml(L, giftName){
-  const sn = esc(L.santa||'...'), me = esc(L.me||'...'), g = `<span class="gift">${esc(giftName||'...')}</span>`;
-  const body = L.lang==='en'
-    ? `<p class="to">Dear Santa ${sn},</p><p>This year I, ${me}, have been a good kid.</p><p>Could you please send me ${g}?</p><p>I promise to be good next year too!</p><p class="sign">Love,<br>${me}</p>`
-    : `<p class="to">ถึง ซานต้า${sn}</p><p>ปีนี้หนู${me}เป็นเด็กดี</p><p>ซานต้า${sn}ช่วยส่ง ${g} มาให้หนูหน่อยนะ${L.e?'ครับ':'คะ'}</p><p>หนูสัญญาว่าปีหน้าหนูก็จะเป็นเด็กดี${L.e?'ครับ':'ค่ะ'}</p><p class="sign">รักซานต้า<br>${me}</p>`;
-  return `<div class="letter" lang="${L.lang==='en'?'en':'th'}" style="${paperStyle(L.pp,L.pc)}">${body}</div>`;
+/* ---------- กระดาษจดหมาย ---------- */
+const tplText = (id, lang, e) => { const x = byId(TEMPLATES,id); return x ? (lang==='en' ? x.en : x.th(e)) : ''; };
+function letterHtml(L){
+  const T = LT[L.lang], it = L.item || {};
+  const msg = L.msg || tplText(L.tpl, L.lang, L.e);
+  const gn = it.say || it.name || '...';
+  const g = `<span class="g"${Array.from(gn).length<=18?' style="white-space:nowrap"':''}>${esc(gn)}</span>`;
+  return `<div class="paper" lang="${L.lang}"><div class="pin">
+    <p class="to">${esc(T.to(L.santa||'...'))}</p>
+    ${msg?`<p>${esc(msg)}</p>`:''}
+    <p>${L.lang==='en'?`This year, could I please have ${g}?`:`ปีนี้หนูขอ ${g} ได้ไหม${L.e?'ครับ':'คะ'}`}</p>
+    <p class="sg">${esc(T.love)}<br>${esc(T.me(L.me||'...'))}</p></div></div>`;
 }
+function replyHtml(R){
+  const T = LT[R.lang], A = byId(ANSWERS,R.ans), li = R.lang==='en'?1:0;
+  return `<div class="paper" lang="${R.lang}"><div class="pin">
+    <span class="stp" style="--c:${A.col}"><img src="${A.img}" alt=""><b>${esc(A.word[li])}</b></span>
+    <p class="to">${esc(T.rTo(R.me||'...'))}</p>
+    <p>${esc(A.line[li])}</p>
+    ${R.item?`<p>${esc(T.rAtt(R.item.name))}</p>`:''}
+    ${R.gift?`<p class="re">${esc(T.re)} ${esc(R.gift)}</p>`:''}
+    <p class="sg">${esc(T.rSign(R.santa||'...'))}</p></div></div>`;
+}
+/* ย่อตัวหนังสือจนพอดีกระดาษ */
+function fitAll(root){
+  (root||document).querySelectorAll('.pin').forEach(pin => {
+    pin.style.fontSize = ''; let fs = parseFloat(getComputedStyle(pin).fontSize), n = 0;
+    while(pin.scrollHeight > pin.clientHeight + 1 && n++ < 30){ fs *= .95; pin.style.fontSize = fs + 'px'; }
+  });
+  (root||document).querySelectorAll('.sign').forEach(el => {
+    el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    while(el.scrollWidth > el.clientWidth + 1 && n++ < 30){ fs *= .93; el.style.fontSize = fs + 'px'; }
+  });
+}
+addEventListener('resize', () => fitAll());
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitAll());
 
+/* ---------- ปุ่มแชร์ ---------- */
 async function copy(text, btn){
   const old = btn.textContent;
   try{ await navigator.clipboard.writeText(text); btn.textContent=t('copied'); }
@@ -392,69 +426,88 @@ function bindCopy(root){
     try{ await navigator.share({title:t('title'), text:b.dataset.msg, url:b.dataset.share}); }
     catch(e){ if(e && e.name!=='AbortError') copy(b.dataset.share, b); } });
 }
+function shopBlock(it, ownWarn){
+  if(!it.url) return `<p class="small" style="margin-top:8px">${t('noShop')}</p>`;
+  return `<div class="shop"><button class="btn sub wide" data-shopbtn>${t('shopBtn')}</button>
+    <div class="hide" data-shopgo><p style="margin:10px 0 4px">${t('leave')}</p><div class="dest"><code>${esc(it.host)}</code></div>
+    ${ownWarn?`<p class="warn" style="margin:0 0 8px">${t('ownWarn')}</p>`:''}
+    <div class="row"><a class="btn main" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">${esc(t('goShop',it.shop))}</a><button class="btn sub" data-shopno>${t('notYet')}</button></div></div>
+    ${it.aff?`<p class="disc">${t('aff')}</p>`:''}</div>`;
+}
+function bindShop(root){
+  root.querySelectorAll('.shop').forEach(s => { const b=s.querySelector('[data-shopbtn]'), g=s.querySelector('[data-shopgo]');
+    b.onclick = () => { g.classList.remove('hide'); b.classList.add('hide'); };
+    s.querySelector('[data-shopno]').onclick = () => { g.classList.add('hide'); b.classList.remove('hide'); }; });
+}
+const wishCard = (it, sub) => `<div class="wish"><span class="ic">${it.img?`<img src="${it.img}" alt="">`:BAG}</span><span><b>${esc(it.name)}</b>${sub?`<span class="price">${esc(sub)}</span>`:''}</span></div>`;
+
 let ownHash = '', view = 'maker', curCode = '';
 function setHash(c){ ownHash = c; try{ if(c) location.hash = c; else history.replaceState(null,'',BASE); }catch(e){} }
 
-/* ---------- คนเขียนจดหมาย ---------- */
-let S = {step:0, lang:UI, santa:'', me:'', e:0, mode:'pick', pick:-1, url:'', iname:'', pp:3, pc:0, ep:3, ec:0, same:true, code:''};
-const LL = () => S.lang==='th'?0:1;
-const giftNameS = () => S.mode==='link' ? cleanS(S.iname,30) : (PICKS[S.pick]?.name[LL()] || '');
+/* ====================== คนเขียนจดหมาย ====================== */
+const NEW_S = () => ({step:0, santa:'', me:'', e:0, mode:'pick', pick:0, url:'', iname:'', tpl:TEMPLATES[0].id, own:false, msg:'', car:CARRIERS[0].id, code:''});
+let S = NEW_S();
 const urlState = () => checkUrl(S.url);
-const curL = () => ({...S, santa:cleanS(S.santa,12), me:cleanS(S.me,12)});
+const curItem = () => {
+  if(S.mode==='link') return {name:cleanS(S.iname,30)||'...', own:true};
+  const p = byId(PICKS,S.pick); return p ? {name:p.name[LI()], say:p.say[LI()], img:p.img} : {name:'...'};
+};
+const curL = () => ({lang:UI, e:UI==='th'?S.e:0, santa:cleanS(S.santa,12), me:cleanS(S.me,12), tpl:S.own?0:S.tpl, msg:S.own?cleanS(S.msg,MSG_MAX):'', item:curItem()});
 const canNext = () => S.step===0 ? !!(cleanS(S.santa,12) && cleanS(S.me,12))
-  : S.step===1 ? (S.mode==='pick' ? S.pick>=0 : (urlState().ok && !!cleanS(S.iname,30))) : true;
+  : S.step===1 ? (S.mode==='pick' ? !!byId(PICKS,S.pick) : (urlState().ok && !!cleanS(S.iname,30)))
+  : S.step===2 ? (!S.own || !!cleanS(S.msg,MSG_MAX)) : true;
+const STEPS = 5;
 
 function maker(){
   view = 'maker';
-  const st = S.step, th = S.lang==='th';
-  const bar = `<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+  const st = S.step, th = UI==='th', li = LI();
+  const bar = `<div class="steps">${Array.from({length:STEPS},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
   let body = '';
   if(st===0){
-    body = `<h2>${t('s0h')}</h2><p>${t('s0p')}</p>
-    <label>${t('letLang')}</label><div class="seg">${[['th','ไทย'],['en','English']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${S.lang===k}">${n}</button>`).join('')}</div>
-    <label for="santa">${t('santaL')}</label><div class="pre"><span>${th?'ซานต้า':'Santa'}</span><input type="text" id="santa" maxlength="12" placeholder="${esc(t('phS'))}" value="${esc(S.santa)}"></div>
-    <label for="me">${t('meL')}</label><div class="pre">${th?'<span>หนู</span>':''}<input type="text" id="me" maxlength="12" placeholder="${esc(t('phM'))}" value="${esc(S.me)}"></div>
-    ${th?`<label>${UI==='th'?'ลงท้าย':'Ending'}</label><div class="seg">${['ค่ะ','ครับ'].map((x,i)=>`<button data-e="${i}" aria-pressed="${S.e===i}">${x}</button>`).join('')}</div>`:''}`;
+    body = `<h2>${t('s0h')}</h2><p class="lead">${t('s0p')}</p>
+    <label for="santa">${t('santaL')}</label><div class="pre"><span class="chip">${t('preS')}</span><input type="text" id="santa" maxlength="12" autocomplete="off" placeholder="${esc(t('phS'))}" value="${esc(S.santa)}"></div>
+    <label for="me">${t('meL')}</label><div class="pre">${th?`<span class="chip">${t('preM')}</span>`:''}<input type="text" id="me" maxlength="12" autocomplete="off" placeholder="${esc(t('phM'))}" value="${esc(S.me)}"></div>
+    ${th?`<label>${t('endL')}</label><div class="seg">${['ค่ะ','ครับ'].map((x,i)=>`<button data-e="${i}" aria-pressed="${S.e===i}">${x}</button>`).join('')}</div>`:''}`;
   } else if(st===1){
     const c = urlState();
-    body = `<h2>${t('s1h')}</h2><p>${t('s1p')}</p>
-    <div class="picks">${PICKS.map((p,i)=>`<button class="pk" data-pick="${i}" aria-pressed="${S.mode==='pick'&&S.pick===i}"><span class="ic">${icoHtml(p)}</span><b>${esc(p.name[LL()])}</b></button>`).join('')}</div>
+    body = `<h2>${t('s1h')}</h2><p class="lead">${t('s1p')}</p>
+    <div class="picks">${PICKS.map(p=>`<button class="pk" data-pick="${p.id}" aria-pressed="${S.mode==='pick'&&S.pick===p.id}"><span class="ic"><img src="${p.img}" alt=""></span><b>${esc(p.name[li])}</b></button>`).join('')}</div>
     <div class="or">${t('or')}</div>
     <div class="linkbox ${S.mode==='link'?'on':''}" id="lb">
       <label for="url">${t('urlL')}</label><input type="url" id="url" inputmode="url" autocomplete="off" placeholder="${esc(t('urlPh'))}" value="${esc(S.url)}">
       <p class="${c.ok?'okt':'warn'}" id="urlMsg">${c.ok?esc(t('urlOk',c.shop)):(c.err?esc(t(c.err)):'')}</p>
-      <label for="iname">${t('inameL')}</label><input type="text" id="iname" maxlength="30" placeholder="${esc(t('inamePh'))}" value="${esc(S.iname)}">
-      <p class="hint">${t('urlHint')}</p></div>`;
+      <label for="iname">${t('inameL')}</label><input type="text" id="iname" maxlength="30" autocomplete="off" placeholder="${esc(t('inamePh'))}" value="${esc(S.iname)}">
+      <p class="hint">${t('urlHint')}</p><p class="where">${t('where')}</p></div>`;
   } else if(st===2){
-    const sw = (kind,p,c) => kind==='p' ? paperStyle(p,c) : `background:${tileUrl(p,COLORS[c].env[1],COLORS[c].env[0])} 0 0/${PATS[p].w*.6}px ${PATS[p].h*.6}px`;
-    const rowP = (kind,cur,col) => `<div class="pats">${PATS.map((x,i)=>`<button class="pp" data-${kind}p="${i}" aria-pressed="${cur===i}" aria-label="${esc(nm(x))}" style="${sw(kind,i,col)}"></button>`).join('')}</div>`;
-    const rowC = (kind,cur) => `<div class="cols">${COLORS.map((x,i)=>`<button class="cc" data-${kind}c="${i}" aria-pressed="${cur===i}" aria-label="${esc(nm(x))}" style="background:${kind==='p'?x.paper[1]:x.env[0]}"></button>`).join('')}</div>`;
-    body = `<h2>${t('s2h')}</h2><p>${t('s2p')}</p>
-    <h3>${esc(t('paperH',nm(PATS[S.pp]),nm(COLORS[S.pc])))}</h3>${rowP('p',S.pp,S.pc)}${rowC('p',S.pc)}
-    <h3>${esc(t('envH',nm(PATS[S.ep]),nm(COLORS[S.ec])))}</h3>
-    <label class="chk"><input type="checkbox" id="same" ${S.same?'checked':''}> ${t('same')}</label>
-    ${S.same?'':rowP('e',S.ep,S.ec)+rowC('e',S.ec)}
-    <div class="prev"><div class="penv">${envBig(S.ep,S.ec)}</div>${letterHtml(curL(), giftNameS())}</div>`;
+    const e = th ? S.e : 0;
+    body = `<h2>${t('s2h')}</h2><p class="lead">${t('s2p')}</p>
+    <div class="tpls">${TEMPLATES.map(x=>`<button class="tp" data-tpl="${x.id}" aria-pressed="${!S.own&&S.tpl===x.id}">${esc(tplText(x.id,UI,e))}</button>`).join('')}
+      <button class="tp own" id="ownBtn" aria-pressed="${S.own}">${t('own')}</button></div>
+    <div id="ownBox" class="${S.own?'':'hide'}"><textarea id="msg" maxlength="${MSG_MAX}" placeholder="${esc(t('ownPh'))}">${esc(S.msg)}</textarea><p class="hint" id="cnt">${Array.from(S.msg).length}/${MSG_MAX}</p></div>
+    <h3>${t('prevL')}</h3><div id="prev">${letterHtml(curL())}</div>`;
+  } else if(st===3){
+    body = `<h2>${t('s3h')}</h2><p class="lead">${t('s3p')}</p>
+    <div class="picks cars">${CARRIERS.map(c=>`<button class="pk" data-car="${c.id}" aria-pressed="${S.car===c.id}"><span class="ic"><img src="${c.img}" alt=""></span><b>${esc(c.name[li])}</b>${c.note?`<small>${esc(c.note[li])}</small>`:''}</button>`).join('')}</div>`;
   } else {
-    const L = curL();
-    body = `<h2>${t('s3h')}</h2><p>${esc(t('s3p',L.santa))}</p>
-    ${letterHtml(L, giftNameS())}
-    ${shareRow(S.code, (S.lang==='en'?TX.en:TX.th).lineW(L.me, L.santa))}
+    const L = curL(), C = byId(CARRIERS,S.car);
+    body = `<h2>${t('s4h')}</h2><p class="lead">${esc(t('s4p',L.santa))}</p>
+    ${letterHtml(L)}
+    <div class="by"><img src="${C.img}" alt=""><span>${esc(t('by',C.name[li]))}${C.note?`<br>${esc(C.note[li])}`:''}</span></div>
+    ${shareRow(S.code, LT[UI].lineW(L.me, L.santa))}
     <div class="row" style="margin-top:10px"><button class="btn green" id="peek">${t('peek')}</button><button class="btn sub" id="again">${t('again')}</button></div>`;
   }
-  const nav = st<3 ? `<div class="nav">${st>0?`<button class="btn sub" id="back">${t('back')}</button>`:''}<button class="btn main" id="next" ${canNext()?'':'disabled'}>${st===2?t('seal'):t('next')}</button></div>` : '';
+  const nav = st<STEPS-1 ? `<div class="nav">${st>0?`<button class="btn sub" id="back">${t('back')}</button>`:''}<button class="btn main" id="next" ${canNext()?'':'disabled'}>${st===STEPS-2?t('seal'):t('next')}</button></div>` : '';
   app.innerHTML = `<section class="panel">${bar}${body}${nav}</section>`;
+  fitAll(app);
 
   const upd = () => { const n=$('#next'); if(n) n.disabled = !canNext(); };
-  app.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { S.lang=b.dataset.lang; maker(); });
+  const prev = () => { const p=$('#prev'); if(p){ p.innerHTML = letterHtml(curL()); fitAll(p); } };
   app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { S.e=+b.dataset.e; maker(); });
   app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { S.mode='pick'; S.pick=+b.dataset.pick; maker(); });
-  const sync = () => { if(S.same){ S.ep=S.pp; S.ec=S.pc; } };
-  app.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => { S.pp=+b.dataset.pp; sync(); maker(); });
-  app.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => { S.pc=+b.dataset.pc; sync(); maker(); });
-  app.querySelectorAll('[data-ep]').forEach(b => b.onclick = () => { S.ep=+b.dataset.ep; maker(); });
-  app.querySelectorAll('[data-ec]').forEach(b => b.onclick = () => { S.ec=+b.dataset.ec; maker(); });
-  const same=$('#same'); if(same) same.onchange = () => { S.same=same.checked; sync(); maker(); };
+  app.querySelectorAll('[data-car]').forEach(b => b.onclick = () => { S.car=+b.dataset.car; app.querySelectorAll('[data-car]').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false')); });
+  app.querySelectorAll('[data-tpl]').forEach(b => b.onclick = () => { S.tpl=+b.dataset.tpl; S.own=false; maker(); });
+  const ob=$('#ownBtn'); if(ob) ob.onclick = () => { S.own=true; maker(); const m=$('#msg'); if(m) m.focus(); };
+  const msg=$('#msg'); if(msg) msg.oninput = () => { S.msg=msg.value.replace(/\n/g,' '); $('#cnt').textContent=`${Array.from(S.msg).length}/${MSG_MAX}`; prev(); upd(); };
   ['santa','me'].forEach(id => { const e=$('#'+id); if(e) e.oninput = () => { S[id]=e.value; upd(); }; });
   const url=$('#url'), iname=$('#iname');
   const toLink = () => { if(S.mode!=='link'){ S.mode='link'; $('#lb').classList.add('on'); app.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed','false')); } };
@@ -463,35 +516,30 @@ function maker(){
   const back=$('#back'); if(back) back.onclick = () => { S.step--; maker(); scrollTo(0,0); };
   const next=$('#next'); if(next) next.onclick = () => {
     if(!canNext()) return;
-    if(S.step===2){
-      const c = urlState();
-      S.code = encLetter({pp:S.pp, pc:S.pc, ep:S.ep, ec:S.ec, e:S.lang==='th'?S.e:0, lang:S.lang, mode:S.mode, pick:S.pick, santa:cleanS(S.santa,12), me:cleanS(S.me,12), iname:cleanS(S.iname,30), store:c.ok?c.store:''});
+    if(S.step===STEPS-2){
+      const c = urlState(), L = curL();
+      S.code = encLetter({e:L.e, lang:UI, mode:S.mode, pick:S.pick, car:S.car, tpl:S.tpl, msg:L.msg, santa:L.santa, me:L.me, iname:cleanS(S.iname,30), store:c.ok?c.store:''});
       setHash(S.code);
     }
     S.step++; maker(); scrollTo(0,0);
   };
   const pk=$('#peek'); if(pk) pk.onclick = () => route(S.code);
-  const ag=$('#again'); if(ag) ag.onclick = () => { S={...S, step:0, code:''}; setHash(''); maker(); };
+  const ag=$('#again'); if(ag) ag.onclick = () => { S=NEW_S(); setHash(''); maker(); };
   bindCopy(app);
 }
-function toMaker(pre){ setHash(''); S = {...S, step:0, code:'', ...(pre||{})}; maker(); scrollTo(0,0); }
+function toMaker(pre){ setHash(''); S = {...NEW_S(), ...(pre||{})}; maker(); scrollTo(0,0); }
 
-/* ---------- ฉากขั้วโลกเหนือ ---------- */
-const stars = n => Array.from({length:n},(_,i)=>`<circle cx="${(i*73)%300}" cy="${(i*41)%180}" r="${i%3?1.2:2}" fill="#fff" opacity="${.4+(i%4)*.15}"/>`).join('');
-const poleBg = () => `<svg class="bg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${stars(30)}
- <path d="M-10 80 Q60 40 120 90 T300 70" stroke="#5be3a0" stroke-width="18" fill="none" opacity=".28"/><path d="M-10 110 Q80 70 160 120 T310 100" stroke="#7ad7ff" stroke-width="12" fill="none" opacity=".22"/>
- <path d="M-10 300 Q80 250 170 290 T310 270 L310 410 L-10 410Z" fill="#dfeaf7"/><path d="M-10 340 Q100 300 200 335 T310 320 L310 410 L-10 410Z" fill="#f4f8ff"/>
- ${[[30,250],[262,232],[230,262]].map(([x,y])=>`<path d="M${x} ${y-50} L${x-18} ${y} L${x+18} ${y}Z" fill="#1f7a4a"/><path d="M${x} ${y-50} L${x-12} ${y-22} L${x+12} ${y-22}Z" fill="#f4f8ff" opacity=".8"/>`).join('')}
- <rect x="52" y="250" width="6" height="80" fill="#7a4a2a"/><rect x="18" y="246" width="78" height="26" rx="4" fill="#94603a"/>
- <text x="57" y="264" text-anchor="middle" font-size="11" font-family="Mali,sans-serif" font-weight="700" fill="#fff7ea">${t('pole')}</text>
- <rect x="182" y="232" width="8" height="100" fill="#7a4a2a"/>
-</svg>`;
-const boxSvg = () => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M10 40 Q10 10 40 10 L80 10 Q110 10 110 40 L110 90 L10 90Z" fill="#d3303c"/><path d="M10 40 Q10 14 36 12 Q58 14 60 40 L60 90 L10 90Z" fill="#a51f2b"/><rect x="22" y="44" width="28" height="6" rx="3" fill="#2b1b14"/><text x="85" y="66" text-anchor="middle" font-size="12" font-family="Mali,sans-serif" font-weight="700" fill="#fff7ea">${t('boxLabel')}</text><path d="M8 8 Q20 0 40 6 Q60 0 80 6 Q100 0 112 10 Q100 14 60 12 Q20 14 8 8Z" fill="#f4f8ff"/><g class="flag"><rect x="84" y="20" width="4" height="40" fill="#7a4a2a"/><rect x="84" y="20" width="20" height="12" fill="#f2c14e"/></g></svg>`;
-const _unused = `<svg viewBox="0 0 100 70" aria-hidden="true"><rect x="2" y="8" width="96" height="60" rx="6" fill="#fff7ea" stroke="#e4b9a2" stroke-width="2"/><path d="M2 12 L50 44 L98 12" fill="none" stroke="#e4b9a2" stroke-width="2"/><circle cx="50" cy="42" r="8" fill="#d3303c"/></svg>`;
-const envBig = (p,c) => { const id='ep'+(pid++), t=PATS[p], [bg,fg]=COLORS[c].env;
-  return `<svg viewBox="0 0 100 70" aria-hidden="true"><defs><pattern id="${id}" width="${t.w}" height="${t.h}" patternUnits="userSpaceOnUse" patternTransform="scale(.32)"><rect width="${t.w}" height="${t.h}" fill="${bg}"/>${t.d(fg)}</pattern></defs><path d="M2 14 L98 14 L98 68 L2 68Z" fill="${bg}" filter="brightness(.8)"/><g class="lt"><rect x="12" y="10" width="76" height="52" rx="3" style="fill:#fffaf0"/>${[22,30,38,46].map(y=>`<path d="M20 ${y} L80 ${y}" stroke="#c9b8a4" stroke-width="2"/>`).join('')}</g><path d="M2 14 L50 46 L98 14 L98 68 L2 68Z" fill="url(#${id})" stroke="#0002" stroke-width="1.5"/><path d="M2 68 L42 40 M98 68 L58 40" stroke="#0002" stroke-width="1.5"/><path class="fc" d="M2 14 L50 46 L98 14Z" fill="url(#${id})" stroke="#0003" stroke-width="1.5"/><path class="fo" d="M2 14 L50 -14 L98 14Z" fill="url(#${id})" stroke="#0003" stroke-width="1.5"/><circle class="fc" cx="50" cy="44" r="8" fill="#f2c14e" stroke="#b8860b" stroke-width="1.5"/><path class="fc" d="M50 39 L51.6 42.6 L55 43 L52.4 45.2 L53.2 48.6 L50 46.8 L46.8 48.6 L47.6 45.2 L45 43 L48.4 42.6Z" fill="#fff6d0"/></svg>`; };
-
-
+/* ====================== ฉากขั้วโลกเหนือ ====================== */
+const CLIP = .685, SLOT_X = .531, SLOT_W = .125, ENV_R = 326/520;
+function stageHtml(signText, extra){
+  return `<div class="stage" id="stage"><img class="bg" src="img/scene.webp" alt="">
+    <div class="sign">${esc(signText)}</div>
+    <button class="mb" id="mb" aria-label="${t('boxA')}" tabindex="-1"></button>
+    <div class="above"><span class="env" id="denv" aria-hidden="true"><img src="img/envelope.webp" alt=""></span><button class="env" id="renv" aria-label="${t('envA')}" disabled><img src="img/envelope.webp" alt=""></button></div>
+    <div class="tip" id="tip"></div>${extra||''}</div>`;
+}
+const geo = st => { const r = st.getBoundingClientRect(); return {W:r.width, H:r.height}; };
+const loadImg = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(im); im.src = src; });
 function confetti(stage){
   const cols=['#d3303c','#f2c14e','#2c9a5f','#fff','#8fc3ec'];
   for(let i=0;i<34;i++){ const c=document.createElement('i'); c.className='conf'; c.style.background=cols[i%cols.length];
@@ -499,125 +547,181 @@ function confetti(stage){
     c.style.setProperty('--x',Math.cos(a)*r+'px'); c.style.setProperty('--y',Math.sin(a)*r-60+'px'); c.style.setProperty('--r',(Math.random()*720-360)+'deg');
     stage.appendChild(c); setTimeout(()=>c.remove(),1500); }
 }
+/* คนส่งวิ่งผ่านจอ แล้วโยนซองลงช่องตู้ */
+async function deliver(stage, C){
+  const {W,H} = geo(stage), cw = W*C.w/100;
+  const car = document.createElement('div'); car.className = 'car ' + C.move; car.style.width = cw+'px';
+  car.innerHTML = `<img src="${C.img}" alt="">`; stage.appendChild(car);
+  const im = car.querySelector('img'); if(!im.complete) await new Promise(r=>{ im.onload=im.onerror=r; });
+  const ch = car.offsetHeight || cw*.7;
+  const y = C.fly ? H*C.y - ch/2 : H*.585 - ch;
+  car.style.top = y+'px';
+  const dur = TT(C.ms), x0 = -cw-12, x1 = W+12;
+  car.animate([{transform:`translateX(${x0}px)`},{transform:`translateX(${x1}px)`}], {duration:dur, easing:'linear', fill:'forwards'});
+  setTimeout(() => car.remove(), dur+60);
+  const hx = W*.42, frac = Math.min(.9, Math.max(.1, (hx - C.hand[0]*cw - x0) / (x1 - x0)));
+  await wait(dur*frac);
+  const e = stage.querySelector('#denv'), w0 = Math.max(W*.07, cw*C.ew), h0 = w0*ENV_R, w1 = W*SLOT_W, h1 = w1*ENV_R, sx = W*SLOT_X, cy = H*CLIP;
+  const fy = y + C.hand[1]*ch;
+  e.style.opacity = 1;
+  await e.animate([
+    {left:(hx-w0/2)+'px', top:(fy-h0/2)+'px', width:w0+'px', transform:'rotate(-14deg)', offset:0, easing:'cubic-bezier(.35,0,.75,1)'},
+    {left:(sx-w1/2)+'px', top:(cy-h1-3)+'px', width:w1+'px', transform:'rotate(0deg)', offset:.72, easing:'ease-in'},
+    {left:(sx-w1/2)+'px', top:(cy+3)+'px', width:w1+'px', transform:'rotate(0deg)', offset:1}
+  ], {duration:TT(1150), fill:'forwards'}).finished;
+  e.style.opacity = 0;
+  await wait(TT(Math.max(0, dur*(1-frac) - 1150) * .4));
+}
+/* ซองลอยขึ้นจากช่องตู้ มาหยุดกลางจอ */
+async function riseUp(stage){
+  const {W,H} = geo(stage), e = stage.querySelector('#renv');
+  const w1 = W*SLOT_W, h1 = w1*ENV_R, sx = W*SLOT_X, cy = H*CLIP, w2 = W*.58, h2 = w2*ENV_R;
+  e.style.opacity = 1;
+  await e.animate([
+    {left:(sx-w1/2)+'px', top:(cy+3)+'px', width:w1+'px', offset:0, easing:'ease-out'},
+    {left:(sx-w1/2)+'px', top:(cy-h1-8)+'px', width:w1+'px', offset:.32, easing:'ease-in-out'},
+    {left:(W*.5-w2/2)+'px', top:(H*.36-h2/2)+'px', width:w2+'px', offset:1}
+  ], {duration:TT(1700), fill:'forwards'}).finished;
+  e.classList.add('float','glow'); e.disabled = false;
+  return e;
+}
+function popOpen(e){ e.classList.remove('glow'); return e.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.15)',opacity:1,offset:.4},{transform:'scale(.2)',opacity:0}], {duration:TT(550), fill:'forwards'}).finished; }
 
-/* ---------- ซานต้าเปิดจดหมาย ---------- */
+/* ====================== ซานต้าเปิดจดหมาย ====================== */
 function bad(){
-  app.innerHTML = `<section class="panel"><h2>${t('badH')}</h2><p>${t('badP')}</p>
+  view = 'route';
+  app.innerHTML = `<section class="panel"><h2>${t('badH')}</h2><p class="lead">${t('badP')}</p>
   <label for="paste">${t('pasteL')}</label><input type="text" id="paste" autocomplete="off"><div class="nav"><button class="btn main" id="op">${t('open')}</button></div><p class="warn hide" id="pe">${t('badE')}</p>
   <div class="nav"><button class="btn sub wide" id="mk">${t('writeOwn')}</button></div></section>`;
   $('#op').onclick = () => { const c=String($('#paste').value).trim().replace(/^.*#/,''); const d=decode(c); if(!d||d.bad){ $('#pe').classList.remove('hide'); return; } setHash(c); route(c); };
   $('#mk').onclick = () => toMaker();
 }
-function readLetter(L){
-  app.innerHTML = `<div class="stage pole" id="stage">${poleBg()}
-    <button class="box" id="box" aria-label="${t('boxA')}">${boxSvg()}</button>
-    <span class="fly" id="fly">${envBig(L.ep,L.ec)}</span>
-    <button class="env" id="env" aria-label="${t('envA')}">${envBig(L.ep,L.ec)}</button>
-    <div class="tip" id="tip"></div>
-    <div class="cover" id="cover"><div><h2>${esc(t('coverH',L.santa))}</h2><p>${t('coverP')}</p><button class="btn main" id="go" style="min-width:180px">${t('go')}</button></div></div>
-  </div><div id="out"></div>`;
-  const tip = x => $('#tip').textContent = x;
-  $('#go').onclick = () => {
-    $('#cover').remove(); $('#fly').classList.add('go'); tip(t('flying'));
-    setTimeout(() => { const b=$('#box'); if(!b) return; b.classList.add('up','wig','glow'); tip(t('tapBox')); arm(); }, TT(2050));
+let opened = false, RS = {ans:0, url:'', iname:''};
+function readLetter(L, skip){
+  const C = byId(CARRIERS,L.car), li = LI();
+  app.innerHTML = stageHtml(LT[L.lang].sign(L.santa),
+    skip ? '' : `<div class="cover" id="cover"><div><img src="${C.img}" alt=""><h2>${esc(t('coverH',L.santa))}</h2><p>${esc(t('coverP',C.name[li]))}</p><button class="btn main" id="go" style="min-width:180px">${t('go')}</button></div></div>`) + `<div id="out"></div>`;
+  fitAll(app);
+  const stage = $('#stage'), tip = x => { const el=$('#tip'); if(el) el.textContent = x; };
+  if(skip){ showLetter(L, true); return; }
+  loadImg(C.img); loadImg('img/envelope.webp');
+  $('#go').onclick = async () => {
+    $('#cover').remove(); tip(C.late ? C.note[li] : t('coming', C.name[li]));
+    await deliver(stage, C);
+    if(!stage.isConnected) return;
+    const mb = $('#mb'); mb.classList.add('glow'); mb.tabIndex = 0; tip(t('tapBox'));
+    mb.onclick = async () => {
+      mb.onclick = null; mb.classList.remove('glow'); mb.tabIndex = -1; tip('');
+      const e = await riseUp(stage); tip(t('tapEnv')); e.focus({preventScroll:true});
+      e.onclick = async () => { e.onclick = null; tip(''); confetti(stage); await popOpen(e); opened = true; showLetter(L); };
+    };
   };
-  function arm(){
-    const b=$('#box'); let done=false;
-    b.onclick = () => { if(done) return; done=true; b.classList.remove('glow');
-      $('#env').classList.add('on'); tip(t('tapEnv'));
-      const e=$('#env'); let opened=false;
-      e.onclick = () => { if(opened) return; opened=true; e.classList.add('open'); tip(''); confetti($('#stage')); setTimeout(()=>showLetter(L), TT(800)); }; };
-  }
 }
-function showLetter(L){
-  const it = L.item, out = $('#out');
+function showLetter(L, skip){
+  const it = L.item, out = $('#out'), li = LI(), C = byId(CARRIERS,L.car);
   if(!out) return;
-  const shop = it.url ? `<div class="shop"><button class="btn sub wide" id="shopBtn">${t('shopBtn')}</button>
-      <div class="hide" id="shopGo"><p style="margin:10px 0 4px">${t('leave')}</p><div class="dest"><code>${esc(it.host)}</code></div>
-      ${it.own?`<p class="warn" style="margin:0 0 8px">${t('ownWarn')}</p>`:''}
-      <div class="row"><a class="btn main" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">${esc(t('goShop',it.shop))}</a><button class="btn sub" id="shopNo">${t('notYet')}</button></div></div>
-      ${it.aff?`<p class="disc">${t('aff')}</p>`:''}</div>`
-    : `<p class="small" style="margin-top:8px">${t('noShop')}</p>`;
-  out.innerHTML = `<section class="panel reveal" id="rv"><h2>${esc(t('fromKid',L.me))}</h2>
-    ${letterHtml(L, it.name)}
-    <div class="wish"><span class="ic">${icoHtml(it)}</span><span><b>${esc(it.name)}</b>${it.own?`<span class="price">${esc(t('fromShop',it.shop))}</span>`:''}</span></div>
-    ${shop}
+  out.innerHTML = `<section class="panel ${skip?'':'reveal'}" id="rv"><h2>${esc(t('fromKid',L.me))}</h2>
+    ${letterHtml(L)}
+    ${wishCard(it, it.own ? t('fromShop',it.shop) : '')}
+    ${shopBlock(it, it.own)}
+    <div class="by"><img src="${C.img}" alt=""><span>${esc(t('by',C.name[li]))}${C.note?`<br>${esc(C.note[li])}`:''}</span></div>
     <h3>${t('ansH')}</h3>
-    <div class="ans">${ANSWERS.map((a,i)=>`<button data-ans="${i}" aria-pressed="false"><b>${esc(nmA(a.key))}</b><small>${esc(nmA(a.line))}</small></button>`).join('')}</div>
+    <div class="ans">${ANSWERS.map(a=>`<button data-ans="${a.id}" aria-pressed="${RS.ans===a.id}"><img src="${a.img}" alt=""><span><b>${esc(a.word[li])}</b><small>${esc(a.line[li])}</small></span></button>`).join('')}</div>
+    <div id="att" class="${RS.ans?'':'hide'}"><label for="rurl" id="attL">${RS.ans===3?t('attLmk'):t('attL')}</label>
+      <input type="url" id="rurl" inputmode="url" autocomplete="off" placeholder="${esc(t('urlPh'))}" value="${esc(RS.url)}"><p class="warn" id="rmsg"></p>
+      <label for="rname">${t('inameL')}</label><input type="text" id="rname" maxlength="30" autocomplete="off" placeholder="${esc(t('inamePh'))}" value="${esc(RS.iname)}">
+      <p class="where">${t('where')}</p></div>
     <div id="ansOut"></div>
     <div class="nav"><button class="btn sub wide" id="mk">${t('writeMine')}</button></div></section>`;
-  const sb=$('#shopBtn'); if(sb){ sb.onclick=()=>{ $('#shopGo').classList.remove('hide'); sb.classList.add('hide'); }; $('#shopNo').onclick=()=>{ $('#shopGo').classList.add('hide'); sb.classList.remove('hide'); }; }
-  app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
-    app.querySelectorAll('[data-ans]').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
-    const code = encReply({ans:+b.dataset.ans, e:L.e, lang:L.lang, pp:L.pp, pc:L.pc, santa:L.santa, me:L.me, gift:it.name});
-    const o=$('#ansOut'); o.innerHTML = shareRow(code, (L.lang==='en'?TX.en:TX.th).lineR(L.santa, L.me)); bindCopy(o);
-  });
-  $('#mk').onclick = () => toMaker({santa:'', me:L.santa, mode:'pick', pick:-1, url:'', iname:''});
-  setTimeout(() => $('#rv')?.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}), 50);
-}
-const nmA = arr => arr[LI()];
-
-/* ---------- หนูอ่านคำตอบของซานต้า (คำตอบใช้ภาษาของจดหมาย) ---------- */
-function readReply(R){
-  const A = ANSWERS[R.ans], li = R.lang==='en'?1:0;
-  app.innerHTML = `<div class="stage pole" id="stage">${poleBg()}<div class="who">${SANTA}<img class="simg" src="${IMAGES.santa}" alt="${esc(t('santaRead'))}"></div>
-    <button class="env on" id="env" style="top:72%;width:46%" aria-label="${t('envA')}">${envBig(R.pp,R.pc)}</button><div class="tip" id="tip">${t('tapReply')}</div></div><div id="out"></div>`;
-  $('#env').onclick = () => {
-    const e=$('#env'); if(e.classList.contains('open')) return; e.classList.add('open'); $('#tip').textContent=''; if(R.ans===0) confetti($('#stage'));
-    setTimeout(() => {
-      const sn = esc(R.santa), me = esc(R.me);
-      $('#out').innerHTML = `<section class="panel reveal" id="rv"><h2>${esc(t('replied',R.santa))}</h2>
-        <div class="letter" lang="${li?'en':'th'}" style="${paperStyle(R.pp,R.pc)}"><p class="to">${li?`Dear ${me},`:`ถึง หนู${me}`}</p><span class="sbadge" style="background-position:${R.ans*50}% 0" aria-hidden="true"></span><span class="stamp" style="color:${A.col}">${esc(A.stamp[li])}</span>
-        <p>${esc(A.line[li])}</p>${R.gift?`<p class="small">${li?'Re:':'เรื่อง:'} ${esc(R.gift)}</p>`:''}<p class="sign">${li?`Santa ${sn}`:`ซานต้า${sn}`}</p></div>
-        <div class="nav"><button class="btn green" id="again2">${t('writeAgain')}</button></div></section>`;
-      $('#again2').onclick = () => toMaker({santa:R.santa, me:R.me, e:R.e, lang:R.lang, mode:'pick', pick:-1, url:'', iname:''});
-      $('#rv').scrollIntoView({behavior:RM?'auto':'smooth', block:'start'});
-    }, TT(700));
+  fitAll(out); bindShop(out);
+  const outUpd = () => {
+    const o = $('#ansOut'), c = checkUrl(RS.url), m = $('#rmsg');
+    m.className = c.ok ? 'okt' : 'warn'; m.textContent = c.ok ? t('urlOk',c.shop) : (c.err ? t(c.err) : '');
+    if(!RS.ans){ o.innerHTML = ''; return; }
+    const nm = cleanS(RS.iname,30);
+    if(RS.url.trim() && !c.ok){ o.innerHTML = `<p class="warn">${t('attFix')}</p>`; return; }
+    if(c.ok && !nm){ o.innerHTML = `<p class="warn">${t('attNeed')}</p>`; return; }
+    const R = {ans:RS.ans, e:L.e, lang:L.lang, santa:L.santa, me:L.me, gift:it.name, iname:c.ok?nm:'', store:c.ok?c.store:''};
+    if(c.ok) R.item = {name:nm};
+    o.innerHTML = `<h3>${t('replyPrev')}</h3>${replyHtml(R)}${shareRow(encReply(R), LT[L.lang].lineR(L.santa, L.me))}`;
+    fitAll(o); bindCopy(o);
   };
+  app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
+    RS.ans = +b.dataset.ans;
+    app.querySelectorAll('[data-ans]').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    $('#att').classList.remove('hide'); $('#attL').textContent = RS.ans===3 ? t('attLmk') : t('attL');
+    outUpd();
+  });
+  $('#rurl').oninput = e => { RS.url = e.target.value; outUpd(); };
+  $('#rname').oninput = e => { RS.iname = e.target.value; outUpd(); };
+  outUpd();
+  $('#mk').onclick = () => toMaker({me:L.santa});
+  if(!skip) setTimeout(() => $('#rv')?.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}), 60);
 }
 
-/* ---------- เส้นทาง ---------- */
-function route(code){
+/* ====================== หนูอ่านคำตอบของซานต้า ====================== */
+function readReply(R, skip){
+  app.innerHTML = stageHtml(LT[R.lang].kid(R.me), `<img class="santa ${skip?'on':''}" id="santa" src="img/santa.webp" alt="${esc(t('santaRead'))}">`) + `<div id="out"></div>`;
+  fitAll(app);
+  const stage = $('#stage'), tip = x => { const el=$('#tip'); if(el) el.textContent = x; };
+  if(skip){ showReply(R, true); return; }
+  loadImg('img/santa.webp');
+  tip(t('replyComing'));
+  (async () => {
+    await loadImg('img/envelope.webp'); await wait(TT(700));
+    if(!stage.isConnected) return;
+    const e = await riseUp(stage); tip(t('tapReply'));
+    e.onclick = async () => { e.onclick = null; tip(''); $('#santa').classList.add('on'); if(R.ans===1) confetti(stage); await popOpen(e); opened = true; await wait(TT(250)); showReply(R); };
+  })();
+}
+function showReply(R, skip){
+  const out = $('#out'); if(!out) return;
+  out.innerHTML = `<section class="panel ${skip?'':'reveal'}" id="rv"><h2>${esc(t('replied',R.santa))}</h2>
+    ${replyHtml(R)}
+    ${R.item ? `<h3>${t('attached')}</h3>${wishCard(R.item, t('fromShop',R.item.shop))}${shopBlock(R.item, true)}` : ''}
+    <div class="nav"><button class="btn green" id="again2">${t('writeAgain')}</button></div></section>`;
+  fitAll(out); bindShop(out);
+  $('#again2').onclick = () => toMaker({santa:R.santa, me:R.me, e:R.e});
+  if(!skip) $('#rv').scrollIntoView({behavior:RM?'auto':'smooth', block:'start'});
+}
+
+/* ====================== เส้นทาง ====================== */
+function route(code, skip){
   const c = code ?? decodeURIComponent((location.hash||'').slice(1));
   if(!c){ maker(); return; }
+  if(c !== curCode){ opened = false; RS = {ans:0, url:'', iname:''}; }
   view = 'route'; curCode = c;
   const d = decode(c);
-  if(!d){ if(/^[wr]=/.test(c)) bad(); else maker(); return; }
-  if(d.kind==='w'){ d.bad ? bad() : readLetter(d.L); } else readReply(d.R);
-  scrollTo(0,0);
+  if(!d){ if(/^[a-z]=/.test(c)) bad(); else maker(); return; }
+  if(d.bad) bad(); else if(d.kind==='l') readLetter(d.L, skip && opened); else readReply(d.R, skip && opened);
+  if(!skip) scrollTo(0,0);
 }
 addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return; ownHash=c; route(c); });
 
-/* ---------- ปุ่มเปลี่ยนภาษาหน้าเว็บ ---------- */
+/* ---------- ปุ่มเปลี่ยนภาษา ไทย | EN ---------- */
 function applyUI(){
   document.documentElement.lang = UI;
   document.title = t('title');
   $('#hTitle').textContent = t('title');
   $('#foot').textContent = t('foot');
-  $('#langBtn').textContent = t('langBtn');
+  document.querySelectorAll('.langsw [data-ui]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ui===UI ? 'true' : 'false'));
 }
-$('#langBtn').onclick = () => {
-  UI = UI==='th' ? 'en' : 'th'; try{ localStorage.setItem('santaLang', UI); }catch(e){}
-  if(view==='maker' && S.step===0 && !S.santa && !S.me) S.lang = UI;
-  applyUI(); view==='maker' ? maker() : route(curCode);
-};
+document.querySelectorAll('.langsw [data-ui]').forEach(b => b.onclick = () => {
+  if(b.dataset.ui === UI) return;
+  UI = b.dataset.ui; try{ localStorage.setItem('santaLang', UI); }catch(e){}
+  applyUI();
+  if(view==='maker') maker(); else route(curCode, true);
+});
 
 const fl = $('#flakes');
 for(let i=0;i<34;i++){ const f=document.createElement('i'); f.className='fl'; const s=2+Math.random()*4;
   f.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s`;
   fl.appendChild(f); }
 
-/* ลองโหลดรูปที่วางไว้ ถ้ามีก็สลับไปใช้ */
-const VARS = {scene:'--scene', stamps:'--stamps'};
-Object.entries(IMAGES).forEach(([k,f]) => { const im = new Image(); im.onload = () => {
-  const r = document.documentElement; r.classList.add('has-'+k);
-  if(VARS[k]) r.style.setProperty(VARS[k], `url("${f}")`); }; im.src = f; });
-
 applyUI();
 ownHash = decodeURIComponent((location.hash||'').slice(1));
 route(ownHash);
 }
 </script>
-
 </body>
 </html>
