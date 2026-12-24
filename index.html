@@ -99,8 +99,8 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 .by{display:flex;align-items:center;gap:10px;background:#f6efe4;border-radius:14px;padding:6px 12px;margin:8px 0 0;font-size:14px;color:var(--soft)}
 .by img{width:64px;height:44px;object-fit:contain;flex:none}
 /* กระดาษจดหมาย */
-.paper{position:relative;width:100%;max-width:360px;margin:12px auto;aspect-ratio:3/4;background:url(img/paper.webp) center/100% 100% no-repeat;container-type:inline-size;color:#2b1b14;filter:drop-shadow(0 4px 10px #0003)}
-.pin{position:absolute;left:12.5%;right:12.5%;top:9.5%;bottom:9%;overflow:visible;font-size:6.4cqw;line-height:1.7;overflow-wrap:anywhere}
+.paper{position:relative;width:100%;max-width:360px;margin:12px auto;border-style:solid;border-width:38px 32px;border-image:url(img/paper.webp) 9% 10% fill / 38px 32px round;container-type:inline-size;color:#2b1b14;filter:drop-shadow(0 4px 10px #0003)}
+.pin{position:relative;padding:2px 2px 4px;min-height:58cqw;overflow:visible;font-size:7.2cqw;line-height:1.7;overflow-wrap:anywhere}
 .panel .pin p,.pin p{margin:0 0 .4em;color:#2b1b14}
 .pin .to{font-weight:700}
 .pin .g{font-weight:700;color:#a51f2b}
@@ -316,21 +316,27 @@ const endNote = () => `<div class="endnote"><p>${ex(t('endP'))}</p><div class="r
 function bindEnd(root){ root.querySelectorAll('[data-sharehome]').forEach(b => b.onclick = async () => {
   if(navigator.share){ try{ await navigator.share({title:t('title'), url:BASE}); return; }catch(e){ if(e && e.name==='AbortError') return; } }
   const old=b.textContent; try{ await navigator.clipboard.writeText(BASE); b.textContent=t('copied'); }catch(e){ b.textContent=BASE; } setTimeout(()=>b.textContent=old, 2500); }); }
-/* ป้าย "เลื่อนลง" บนหน้าที่ยาว หายเมื่อเลื่อน */
-let moreEl = null;
-function moreHint(){
-  if(moreEl){ moreEl.remove(); moreEl = null; }
-  setTimeout(() => {
+/* ป้าย "เลื่อนลง" ทุกหน้า: ขึ้นเมื่อยังมีเนื้อหาด้านล่างจอ หายเมื่อใกล้สุดหน้า */
+const moreEl = document.createElement('button'); moreEl.id = 'more'; moreEl.className = 'hide'; moreEl.type = 'button';
+moreEl.onclick = () => scrollBy({top:innerHeight*.7, behavior:RM?'auto':'smooth'});
+document.body.appendChild(moreEl);
+let moreRaf = 0;
+function checkMore(){
+  cancelAnimationFrame(moreRaf);
+  moreRaf = requestAnimationFrame(() => {
     const left = document.documentElement.scrollHeight - (scrollY + innerHeight);
-    if(left < 160) return;
-    moreEl = document.createElement('button'); moreEl.id = 'more'; moreEl.textContent = t('more');
-    const nv = document.querySelector('.nav.stick'); if(nv) moreEl.style.bottom = `calc(${nv.offsetHeight + 10}px + env(safe-area-inset-bottom))`;
-    moreEl.onclick = () => scrollBy({top:innerHeight*.7, behavior:RM?'auto':'smooth'});
-    document.body.appendChild(moreEl);
-    const y0 = scrollY, off = () => { if(Math.abs(scrollY - y0) > 40 && moreEl){ moreEl.remove(); moreEl = null; removeEventListener('scroll', off); } };
-    addEventListener('scroll', off, {passive:true});
-  }, 900);
+    const show = left > (moreEl.classList.contains('hide') ? 200 : 120) && !document.querySelector('.cover');
+    moreEl.textContent = t('more');
+    const nv = document.querySelector('.nav.stick');
+    moreEl.style.bottom = nv ? `calc(${nv.offsetHeight + 10}px + env(safe-area-inset-bottom))` : '';
+    moreEl.classList.toggle('hide', !show);
+  });
 }
+function moreHint(){ setTimeout(checkMore, 300); setTimeout(checkMore, 1200); }
+addEventListener('scroll', checkMore, {passive:true});
+addEventListener('resize', checkMore);
+document.addEventListener('load', checkMore, true);
+new MutationObserver(() => { checkMore(); setTimeout(checkMore, 700); }).observe(document.getElementById('app'), {childList:true, subtree:true});
 const credit = () => `<p class="credit"><a href="https://www.facebook.com/hewhewstudio" target="_blank" rel="noopener">${esc(t('credit'))}</a></p>`;
 const BAG = `<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 30 L86 30 L80 74 L20 74Z" fill="#d3303c"/><path d="M34 30 Q34 8 50 8 Q66 8 66 30" fill="none" stroke="#2b1b14" stroke-width="5"/><circle cx="36" cy="44" r="4" fill="#fff"/><circle cx="64" cy="44" r="4" fill="#fff"/></svg>`;
 
@@ -833,7 +839,6 @@ function showReply(R, skip){
 function route(code, skip){
   const c = code ?? decodeURIComponent((location.hash||'').slice(1));
   if(!c){ maker(); return; }
-  if(moreEl){ moreEl.remove(); moreEl = null; }
   if(c !== curCode){ opened = false; RS = {ans:0, url:'', iname:''}; }
   view = 'route'; curCode = c;
   const d = decode(c);
@@ -864,21 +869,28 @@ const Music = (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
   const btn = $('#snd');
   if(!AC || !btn) return null;
-  const N = {G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46};
-  /* [โน้ต, จังหวะ] จังหวะ 3/4 */
-  const SONG = [['G4',1],
+  const N = {G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99};
+  /* [โน้ต, จังหวะ] 3/4: ท่อน We wish you a merry Christmas แล้วต่อ Good tidings we bring แล้ววนใหม่ */
+  const VERSE = [['G4',1],
     ['C5',1],['C5',.5],['D5',.5],['C5',.5],['B4',.5], ['A4',1],['A4',1],['A4',1],
     ['D5',1],['D5',.5],['E5',.5],['D5',.5],['C5',.5], ['B4',1],['G4',1],['G4',1],
     ['E5',1],['E5',.5],['F5',.5],['E5',.5],['D5',.5], ['C5',1],['A4',1],['G4',.5],['G4',.5],
-    ['A4',1],['D5',1],['B4',1], ['C5',3]];
-  const BEAT = .42, GAP = 2.6;
+    ['A4',1],['D5',1],['B4',1], ['C5',2]];
+  const TIDINGS = [['G4',1],
+    ['C5',1],['C5',1],['C5',1], ['B4',2],['B4',1], ['C5',1],['B4',1],['A4',1], ['G4',2],['D5',1],
+    ['E5',1],['D5',1],['C5',1], ['G5',1],['G4',1],['G4',.5],['G4',.5], ['A4',1],['D5',1],['B4',1], ['C5',3], ['',2]];
+  const SONG = VERSE.concat(TIDINGS);
+  const BEAT = .4;
+  /* เปลี่ยนเป็นรายการโน้ตพร้อมเวลา (นับจังหวะจากต้นเพลง) */
+  const SEQ = []; let LOOP = 0;
+  SONG.forEach(([n,d]) => { if(n){ SEQ.push({t:LOOP, f:N[n], d, v:1}); if(Math.abs((LOOP-1)%3) < .01 && d >= 1) SEQ.push({t:LOOP, f:N[n]/2, d, v:.4}); } LOOP += d; });
   let on = true; try{ on = localStorage.getItem('iwishMusic') !== 'off'; }catch(e){}
-  let ctx = null, out = null, bus = null, timer = 0, started = false;
+  let ctx = null, out = null, bus = null, timer = 0, started = false, idx = 0, t0 = 0;
   const ui = () => { btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
   function setup(){
     ctx = new AC();
     const comp = ctx.createDynamicsCompressor(); comp.connect(ctx.destination);
-    out = ctx.createGain(); out.gain.value = .32; out.connect(comp);
+    out = ctx.createGain(); out.gain.value = .16; out.connect(comp);
     const dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
     dl.delayTime.value = .27; fb.gain.value = .25; wet.gain.value = .28;
     out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(comp);
@@ -891,13 +903,18 @@ const Music = (() => {
     [[1,1,'sine'],[2,.3,'sine'],[3,.12,'triangle']].forEach(([m,a,ty]) => { const o = ctx.createOscillator(), og = ctx.createGain();
       o.type = ty; o.frequency.value = f*m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(end + .05); });
   }
-  function loop(){
+  /* ตัวตั้งเวลาโน้ตล่วงหน้า: เพลงต่อเนื่อง ไม่เริ่มใหม่เมื่อแตะหรือเปลี่ยนหน้า */
+  function tick(){
     if(!on || !ctx || !bus || ctx.state !== 'running') return;
-    let t = ctx.currentTime + .08, beat = 0;
-    SONG.forEach(([n,d]) => { note(N[n], t, d*BEAT, 1); if(beat % 3 === 0 && d >= 1) note(N[n]/2, t, d*BEAT, .45); t += d*BEAT; beat += d; });
-    timer = setTimeout(loop, (t - ctx.currentTime + GAP) * 1000);
+    const now = ctx.currentTime, ahead = now + .3;
+    for(let guard = 0; guard < 64; guard++){
+      const ev = SEQ[idx], at = t0 + ev.t*BEAT;
+      if(at > ahead) break;
+      if(at >= now - .05) note(ev.f, at, ev.d*BEAT, ev.v);
+      if(++idx >= SEQ.length){ idx = 0; t0 += LOOP*BEAT; }
+    }
   }
-  function begin(){ if(started) return; started = true; clearTimeout(timer); bus = ctx.createGain(); bus.connect(out); loop(); }
+  function begin(){ if(started) return; started = true; clearInterval(timer); bus = ctx.createGain(); bus.connect(out); idx = 0; t0 = ctx.currentTime + .12; tick(); timer = setInterval(tick, 50); }
   /* ต้องเรียกตรงในจังหวะที่ผู้ใช้แตะ (มือถือไม่ยอมให้เปิดเสียงทีหลัง) */
   function unlock(){
     if(!on) return;
@@ -906,7 +923,7 @@ const Music = (() => {
     if(ctx.state !== 'running'){ const r = ctx.resume(); if(r && r.then) r.then(() => { if(ctx.state === 'running' && !document.hidden) begin(); }, ()=>{}); }
     else begin();
   }
-  function stop(){ clearTimeout(timer); timer = 0; started = false; if(bus){ bus.disconnect(); bus = null; } if(ctx && ctx.state === 'running') ctx.suspend().catch(()=>{}); }
+  function stop(){ clearInterval(timer); timer = 0; started = false; if(bus){ bus.disconnect(); bus = null; } if(ctx && ctx.state === 'running') ctx.suspend().catch(()=>{}); }
   btn.classList.remove('hide'); ui();
   btn.onclick = ev => { ev.stopPropagation(); on = !on; try{ localStorage.setItem('iwishMusic', on ? 'on' : 'off'); }catch(e){} ui(); on ? unlock() : stop(); };
   /* แตะครั้งแรก (นิ้ว เมาส์ หรือคีย์บอร์ด) ฟังจนกว่าเสียงจะเริ่มจริง */
