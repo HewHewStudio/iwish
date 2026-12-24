@@ -337,6 +337,11 @@ const KEEP = ['ซานต้า','วันหยุด','อาทิตย�
 const KEEP_RE = new RegExp([...new Set(KEEP)].sort((a,b)=>b.length-a.length).join('|'),'g');
 const nw = h => String(h).replace(KEEP_RE, m=>`<span class="nw">${m}</span>`);
 const ex = s => nw(esc(s));
+/* ชื่อของขวัญ: ตัดบรรทัดได้แค่ระหว่างกลุ่มคำเหล่านี้ (เช่น ไม่ตามงาน | ในวันหยุด) */
+const GW = ['ไม่ตามงาน','ในวันหยุด','นอนตื่นสาย','โดยไม่โดนปลุก','ชานมไข่มุก','หวาน 100%','ล้างจานแทน','คนล้างจาน','แทน 1 อาทิตย์','1 อาทิตย์','ขออ้อมกอด','อ้อมกอด','1 ครั้ง','หมูกระทะ','1 มื้อ','นวดไหล่','10 นาที','วันหยุดที่','ไม่มีใคร','ตามงาน','รุ่นล่าสุด','iPhone Pro Max','Nintendo Switch 2','Switch 2','เก้าอี้นวด']
+  .sort((a,b)=>b.length-a.length);
+const GW_RE = new RegExp(GW.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+const gname = s => esc(s).replace(GW_RE, m=>`<wbr><span class="nw">${m.replace(/ /g,'\u00a0')}</span><wbr>`);
 /* เลขติดกับคำหน้า-หลัง เช่น 1 อาทิตย์, Switch 2 */
 const exn = s => ex(String(s).replace(/ (?=\d)/g,'\u00a0').replace(/(\d) (?=\S)/g,'$1\u00a0'));
 const byId = (arr,id) => arr.find(x=>x.id===id);
@@ -508,7 +513,7 @@ function letterHtml(L){
   const T = LT[L.lang], it = L.item || {};
   const msg = L.msg || tplText(L.tpl, L.lang, L.e);
   const gn = it.say || it.name || '...';
-  const g = `<span class="g"${Array.from(gn).length<=18?' style="white-space:nowrap"':''}>${esc(gn)}</span>`;
+  const g = `<span class="g"${Array.from(gn).length<=18?' style="white-space:nowrap"':''}>${gname(gn)}</span>`;
   return `<div class="paper" lang="${L.lang}"><div class="pin">
     <p class="to">${ex(T.to(L.santa||'...'))}</p>
     ${msg?`<p>${ex(msg)}</p>`:''}
@@ -522,7 +527,7 @@ function replyHtml(R){
     <p class="to">${esc(T.rTo(R.me||'...'))}</p>
     <p>${ex(A.line[li])}</p>
     ${R.item?`<p>${ex(T.rAtt(R.item.name))}</p>`:''}
-    ${R.gift?`<p class="re">${esc(T.re)} ${esc(R.gift)}</p>`:''}
+    ${R.gift?`<p class="re">${esc(T.re)} ${gname(R.gift)}</p>`:''}
     <p class="sg">${ex(T.rSign(R.santa||'...'))}</p></div></div>`;
 }
 /* ย่อตัวหนังสือจนพอดีกระดาษ */
@@ -572,7 +577,7 @@ function bindShop(root){
     b.onclick = () => { g.classList.remove('hide'); b.classList.add('hide'); };
     s.querySelector('[data-shopno]').onclick = () => { g.classList.add('hide'); b.classList.remove('hide'); }; });
 }
-const wishCard = (it, sub) => `<div class="wish"><span class="ic">${it.emo?`<span class="emo">${it.emo}</span>`:it.img?`<img src="${it.img}" alt="">`:`<span class="emo">🎁</span>`}</span><span><b>${esc(it.name)}</b>${sub?`<span class="price">${esc(sub)}</span>`:''}</span></div>`;
+const wishCard = (it, sub) => `<div class="wish"><span class="ic">${it.emo?`<span class="emo">${it.emo}</span>`:it.img?`<img src="${it.img}" alt="">`:`<span class="emo">🎁</span>`}</span><span><b>${gname(it.name)}</b>${sub?`<span class="price">${esc(sub)}</span>`:''}</span></div>`;
 
 let ownHash = '', view = 'maker', curCode = '';
 function setHash(c){ ownHash = c; try{ if(c) location.hash = c; else history.replaceState(null,'',BASE); }catch(e){} }
@@ -607,7 +612,7 @@ function maker(){
   } else if(st===1){
     const c = urlState();
     body = `<h2>${t('s1h')}</h2><p class="lead">${t('s1p')}</p>
-    ${[['small',t('gSmall')],['big',t('gBig')]].map(([g,h]) => `<h3 class="gh">${h}</h3><div class="picks">${PICKS.filter(p=>p.grp===g && !p.hide).map(p=>`<button class="pk" data-pick="${p.id}" aria-pressed="${S.mode==='pick'&&S.pick===p.id}"><span class="ic">${p.emo?`<span class="emo">${p.emo}</span>`:`<img src="${p.img}" alt="">`}</span><b>${exn(p.name[li])}</b></button>`).join('')}</div>`).join('')}
+    ${[['small',t('gSmall')],['big',t('gBig')]].map(([g,h]) => `<h3 class="gh">${h}</h3><div class="picks">${PICKS.filter(p=>p.grp===g && !p.hide).map(p=>`<button class="pk" data-pick="${p.id}" aria-pressed="${S.mode==='pick'&&S.pick===p.id}"><span class="ic">${p.emo?`<span class="emo">${p.emo}</span>`:`<img src="${p.img}" alt="">`}</span><b>${gname(p.name[li])}</b></button>`).join('')}</div>`).join('')}
     <div class="or">${t('or')}</div>
     <div class="linkbox ${S.mode==='link'?'on':''}" id="lb">
       <label for="url">${t('urlL')}</label><input type="url" id="url" inputmode="url" autocomplete="off" placeholder="${esc(t('urlPh'))}" value="${esc(S.url)}">
@@ -698,7 +703,9 @@ const loadImg = src => new Promise(res => { const im = new Image(); im.onload = 
 function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 function wrapText(g, text, maxW, maxLines){
   let parts;
-  try{ parts = Array.from(new Intl.Segmenter(undefined,{granularity:'word'}).segment(text), x=>x.segment); }catch(e){ parts = Array.from(text); }
+  const seg = t => { try{ return Array.from(new Intl.Segmenter(undefined,{granularity:'word'}).segment(t), x=>x.segment); }catch(e){ return Array.from(t); } };
+  parts = []; let last = 0; text.replace(GW_RE, (m, i) => { if(i > last) parts.push(...seg(text.slice(last, i))); parts.push(m); last = i + m.length; return m; });
+  if(last < text.length) parts.push(...seg(text.slice(last)));
   /* คำที่ห้ามตัด (เช่น ซานต้า) รวมกลับเป็นก้อนเดียว */
   const joined = []; let buf = '';
   for(const p of parts){ buf += p; if(!KEEP.some(k => k.startsWith(buf.trim()) && k !== buf.trim()) || /\s$/.test(buf)){ joined.push(buf); buf = ''; } }
