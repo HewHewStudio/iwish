@@ -152,6 +152,11 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 .hide{display:none!important}
 .nw{white-space:nowrap}
+.themes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.themes .tl{font-weight:600;font-size:14px;color:var(--soft)}
+.themes .seg button{padding:6px 12px;min-height:36px;font-size:14px}
+.themes .soon{opacity:.55;cursor:default}
+.themes .soon small{font-size:11px}
 .credit{text-align:center;font-size:13px;margin:14px 0 0}
 .credit a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .car.stop img{animation:none}
@@ -228,7 +233,7 @@ const SHOPS = [
 
 /* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', foot:'หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน',
   s0h:'จะเขียนถึงซานต้าคนไหน?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'พิมพ์ชื่อเพื่อน', phM:'พิมพ์ชื่อเรา', preS:'ซานต้า', preM:'หนู',
   s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
   urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
@@ -243,7 +248,7 @@ const TX = {
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
   ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
   writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะซองเพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
- en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', foot:'Nothing is saved anywhere. Everything lives in the link you send.',
+ en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:'Nothing is saved anywhere. Everything lives in the link you send.',
   s0h:'Which Santa are you writing to?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:"Type your friend's name", phM:'Type your name', preS:'Santa', preM:'',
   s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
   urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
@@ -340,45 +345,90 @@ function unpack(u, i){
 const b64 = arr => { let bin=''; arr.forEach(x=>bin+=String.fromCharCode(x)); return btoa(bin).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_'); };
 function unb64(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; const bin=atob(s), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
 
-/* จดหมาย  l= [รุ่น 1, ธง(ลงท้าย|อังกฤษ<<1|ลิงก์เอง<<2|พิมพ์เอง<<3), id ของ, id คนส่ง, id ข้อความ] ซานต้า\0 ชื่อเรา [\0 ข้อความ] [\0 ชื่อของ \0 host/path] */
+/* =====================================================================
+   ลิงก์จดหมาย (ทุกอย่างอยู่ในลิงก์ ไม่เก็บข้อมูลที่ไหน ไม่ใช้เว็บย่อลิงก์)
+   รุ่น 2 (ใช้ตอนนี้): บีบเป็นบิต  #<base64url>
+   ห้ามแก้ HUFF_LEN และ HOSTS ของเดิม เพราะลิงก์ที่ส่งไปแล้วอ่านด้วยตารางนี้ (เพิ่ม HOSTS ต่อท้ายได้)
+   ===================================================================== */
+const HUFF_LEN = '7e3abg8gg8aagg9a8cbaaa9b9gcaafbcb9f9a9abafb9aa999b8fd78af9caccfcfff577658866c767556f665787a798f8f67f7ff67b88f9fffffb6797c577af8ac677f6f7bb76c5cf765976a888ffffff67977fb865bc8fffffffffffffff';
+const SYMS = ['END','ESC'];
+for(let c=32;c<=126;c++) SYMS.push(String.fromCharCode(c));
+for(let c=TH0;c<=TH1;c++) SYMS.push(String.fromCharCode(c));
+const HENC = new Map(), HDEC = new Map();
+(() => { const order = SYMS.map((sym,i)=>({sym, i, len:parseInt(HUFF_LEN[i],36)})).sort((x,y)=>x.len-y.len||x.i-y.i);
+  let code = 0, prev = order[0].len;
+  order.forEach(o => { code <<= (o.len-prev); prev = o.len; HENC.set(o.sym,[code,o.len]); HDEC.set(o.len+':'+code, o.sym); code++; }); })();
+const HOSTS = ['', 's.shopee.co.th','th.shp.ee','shope.ee','shopee.co.th','s.lazada.co.th','c.lazada.co.th','www.lazada.co.th','lazada.co.th',
+  'vt.tiktok.com','vm.tiktok.com','www.tiktok.com','shop.tiktok.com','amzn.to','a.co','www.amazon.com','www.amazon.co.jp','www.amazon.co.uk','www.amazon.de',
+  'amzn.asia','amzn.eu','s.shopee.sg','s.shopee.com.my','s.shopee.ph','s.shopee.vn','s.shopee.co.id','s.lazada.sg','s.lazada.com.my','s.lazada.com.ph',
+  's.lazada.vn','s.lazada.co.id','www.amazon.sg','www.amazon.com.au','www.amazon.ca','www.amazon.fr','shopee.sg','shopee.com.my','shopee.ph','shopee.vn','shopee.co.id'];
+class BitW{ constructor(){ this.b=[]; } put(v,n){ for(let i=n-1;i>=0;i--) this.b.push((v>>>i)&1); }
+  str(s){ for(const ch of String(s)){ const h=HENC.get(ch); if(h) this.put(h[0],h[1]); else { const e=HENC.get('ESC'); this.put(e[0],e[1]); this.put(ch.codePointAt(0),21); } } const e=HENC.get('END'); this.put(e[0],e[1]); }
+  store(st){ const host=st.split('/')[0], path=st.slice(host.length), k=HOSTS.indexOf(host); this.put(k>0?k:0,6); if(!(k>0)) this.str(host); this.str(path); }
+  out(){ const u=[]; for(let i=0;i<this.b.length;i+=8){ let v=0; for(let j=0;j<8;j++) v=v*2+(this.b[i+j]||0); u.push(v); } return b64(u); } }
+class BitR{ constructor(u){ this.u=u; this.i=0; } bit(){ if(this.i>=this.u.length*8) throw 0; const v=(this.u[this.i>>3]>>(7-(this.i&7)))&1; this.i++; return v; }
+  get(n){ let v=0; for(let k=0;k<n;k++) v=v*2+this.bit(); return v; }
+  str(max){ let s='', n=0; for(;;){ let code=0, len=0, sym;
+      do{ code=code*2+this.bit(); len++; if(len>24) throw 0; sym=HDEC.get(len+':'+code); }while(sym===undefined);
+      if(sym==='END') return s; if(sym==='ESC'){ const c=this.get(21); if(c>0x10FFFF) throw 0; s+=String.fromCodePoint(c); } else s+=sym;
+      if(++n>max) throw 0; } }
+  store(){ const k=this.get(6); const host = k ? HOSTS[k] : this.str(60); if(host===undefined) throw 0; return host + this.str(200); } }
+const VER = 1;
 function encLetter(L){
-  const own = !!L.msg, link = L.mode==='link';
-  const head = [1, (L.e&1)|(L.lang==='en'?2:0)|(link?4:0)|(own?8:0), link?0:L.pick, L.car, own?0:L.tpl];
-  const strs = [L.santa, L.me]; if(own) strs.push(L.msg); if(link) strs.push(L.iname, L.store);
-  return 'l=' + b64(head.concat(pack(strs)));
+  const own = !!L.msg, link = L.mode==='link', w = new BitW();
+  w.put(VER,3); w.put(0,1); w.put(THEME.id,4);
+  w.put(L.e&1,1); w.put(L.lang==='en'?1:0,1); w.put(link?1:0,1); w.put(own?1:0,1);
+  w.put(L.car,5); if(!link) w.put(L.pick,6); if(!own) w.put(L.tpl,5);
+  w.str(L.santa); w.str(L.me); if(own) w.str(L.msg); if(link){ w.str(L.iname); w.store(L.store); }
+  return w.out();
 }
-/* คำตอบ  s= [รุ่น 1, id คำตอบ, ธง(ลงท้าย|อังกฤษ<<1|ลิงก์<<2)] ซานต้า\0 ชื่อเรา\0 ชื่อของ [\0 ชื่อของที่แนบ \0 host/path] */
 function encReply(R){
-  const link = !!R.store;
-  const strs = [R.santa, R.me, R.gift]; if(link) strs.push(R.iname, R.store);
-  return 's=' + b64([1, R.ans, (R.e&1)|(R.lang==='en'?2:0)|(link?4:0)].concat(pack(strs)));
+  const link = !!R.store, w = new BitW();
+  w.put(VER,3); w.put(1,1); w.put(THEME.id,4);
+  w.put(R.e&1,1); w.put(R.lang==='en'?1:0,1); w.put(link?1:0,1); w.put(R.ans,4);
+  w.str(R.santa); w.str(R.me); w.str(R.gift); if(link){ w.str(R.iname); w.store(R.store); }
+  return w.out();
+}
+/* อ่านลิงก์ -> ค่าดิบ (รุ่น 2 และรุ่นเก่า l= / s=) */
+function rawOf(code){
+  const c = String(code||'').trim().replace(/^.*#/,'');
+  const old = /^([ls])=([A-Za-z0-9_-]+)$/.exec(c);
+  if(old){
+    const u = unb64(old[2]); if(u[0]!==1) throw 0;
+    if(old[1]==='l'){ if(u.length<6) throw 0; const f=u[1], s=unpack(u,5); let k=2;
+      const R = {kind:'l', theme:0, e:f&1, en:!!(f&2), link:!!(f&4), pick:u[2], car:u[3], tpl:u[4], santa:s[0], me:s[1], msg:''};
+      if(f&8) R.msg = s[k++]; if(R.link){ R.iname = s[k]; R.store = s[k+1]; } return R; }
+    if(u.length<4) throw 0; const f=u[2], s=unpack(u,3);
+    return {kind:'s', theme:0, ans:u[1], e:f&1, en:!!(f&2), link:!!(f&4), santa:s[0], me:s[1], gift:s[2], iname:s[3], store:s[4]};
+  }
+  if(!/^[A-Za-z0-9_-]{3,}$/.test(c)) return null;
+  const r = new BitR(unb64(c));
+  if(r.get(3)!==VER) throw 0;
+  const kind = r.get(1) ? 's' : 'l', theme = r.get(4), e = r.get(1), en = !!r.get(1), link = !!r.get(1);
+  if(kind==='l'){ const own = r.get(1), R = {kind, theme, e, en, link, car:r.get(5), msg:''};
+    R.pick = link ? 0 : r.get(6); R.tpl = own ? 0 : r.get(5);
+    R.santa = r.str(20); R.me = r.str(20); if(own) R.msg = r.str(MSG_MAX+20); if(link){ R.iname = r.str(40); R.store = r.store(); } return R; }
+  const R = {kind, theme, e, en, link, ans:r.get(4)};
+  R.santa = r.str(20); R.me = r.str(20); R.gift = r.str(40); if(link){ R.iname = r.str(40); R.store = r.store(); } return R;
 }
 function linkItem(name, store){ const c = checkUrl('https://'+(store||'')); return c.ok ? {name, url:c.url, host:c.host, shop:c.shop, own:true} : null; }
 function decode(code){
-  const m = /^([ls])=([A-Za-z0-9_-]+)$/.exec(String(code||'').trim().replace(/^.*#/,''));
-  if(!m) return null;
-  try{
-    const u = unb64(m[2]);
-    if(u[0]!==1) return {bad:true};
-    if(m[1]==='l'){
-      if(u.length<6) return {bad:true};
-      const f = u[1], s = unpack(u, 5); let k = 2;
-      const L = {e:f&1, lang:(f&2)?'en':'th', car:u[3], tpl:u[4], santa:cleanS(s[0],12), me:cleanS(s[1],12), msg:''};
-      if(!L.santa || !L.me) return {bad:true};
-      if(f&8) L.msg = cleanS(s[k++], MSG_MAX);
-      if(!byId(CARRIERS,L.car)) L.car = CARRIERS[0].id;
-      const li = L.lang==='en'?1:0;
-      if(f&4){ const it = linkItem(cleanS(s[k],30) || LT[L.lang].wishDefault, s[k+1]); if(!it) return {bad:true}; L.item = it; }
-      else { const p = byId(PICKS,u[2]); if(!p) return {bad:true}; const c = p.url ? checkUrl(p.url) : {};
-        L.item = {name:p.name[li], say:p.say[li], img:p.img, aff:!!(c.ok&&p.aff), url:c.ok?c.url:'', host:c.host||'', shop:c.shop||''}; }
-      return {kind:'l', L};
-    }
-    if(u.length<4 || !byId(ANSWERS,u[1])) return {bad:true};
-    const f = u[2], s = unpack(u, 3);
-    const R = {ans:u[1], e:f&1, lang:(f&2)?'en':'th', santa:cleanS(s[0],12), me:cleanS(s[1],12), gift:cleanS(s[2],30)};
-    if(f&4) R.item = linkItem(cleanS(s[3],30) || '...', s[4]);
-    return {kind:'s', R};
-  }catch(e){ return {bad:true}; }
+  let x; try{ x = rawOf(code); }catch(e){ return {bad:true}; }
+  if(!x) return null;
+  const lang = x.en ? 'en' : 'th', li = x.en ? 1 : 0;
+  if(x.kind==='l'){
+    const L = {e:x.e, lang, car:x.car, tpl:x.tpl, theme:x.theme, santa:cleanS(x.santa,12), me:cleanS(x.me,12), msg:x.msg?cleanS(x.msg,MSG_MAX):''};
+    if(!L.santa || !L.me) return {bad:true};
+    if(!byId(CARRIERS,L.car)) L.car = CARRIERS[0].id;
+    if(x.link){ const it = linkItem(cleanS(x.iname,30) || LT[lang].wishDefault, x.store); if(!it) return {bad:true}; L.item = it; }
+    else { const p = byId(PICKS,x.pick); if(!p) return {bad:true}; const c = p.url ? checkUrl(p.url) : {};
+      L.item = {name:p.name[li], say:p.say[li], img:p.img, aff:!!(c.ok&&p.aff), url:c.ok?c.url:'', host:c.host||'', shop:c.shop||''}; }
+    return {kind:'l', L};
+  }
+  if(!byId(ANSWERS,x.ans)) return {bad:true};
+  const R = {ans:x.ans, e:x.e, lang, theme:x.theme, santa:cleanS(x.santa,12), me:cleanS(x.me,12), gift:cleanS(x.gift,30)};
+  if(x.link){ R.item = linkItem(cleanS(x.iname,30) || '...', x.store); if(!R.item) delete R.item; }
+  return {kind:'s', R};
 }
 
 /* ---------- กระดาษจดหมาย ---------- */
@@ -476,7 +526,9 @@ function maker(){
   const bar = `<div class="steps">${Array.from({length:STEPS},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
   let body = '';
   if(st===0){
-    body = `<h2>${t('s0h')}</h2><p class="lead">${t('s0p')}</p>
+    body = `<div class="themes" role="group" aria-label="${esc(t('themeL'))}"><span class="tl">${t('themeL')}</span><div class="seg"><button aria-pressed="true">${t('thXmas')}</button><button id="nyBtn" aria-disabled="true" class="soon">${t('thNy')} <small>(${t('soon')})</small></button></div></div>
+    <p class="hint hide" id="nyHint" role="status">${t('thNy')}: ${t('soon')}</p>
+    <h2>${t('s0h')}</h2><p class="lead">${t('s0p')}</p>
     <label for="santa">${t('santaL')}</label><div class="pre"><span class="chip">${t('preS')}</span><input type="text" id="santa" maxlength="12" autocomplete="off" placeholder="${esc(t('phS'))}" value="${esc(S.santa)}"></div>
     <label for="me">${t('meL')}</label><div class="pre">${th?`<span class="chip">${t('preM')}</span>`:''}<input type="text" id="me" maxlength="12" autocomplete="off" placeholder="${esc(t('phM'))}" value="${esc(S.me)}"></div>
     ${th?`<label>${t('endL')}</label><div class="seg">${['ค่ะ','ครับ'].map((x,i)=>`<button data-e="${i}" aria-pressed="${S.e===i}">${x}</button>`).join('')}</div>`:''}`;
@@ -513,6 +565,7 @@ function maker(){
   fitAll(app);
 
   const upd = () => { const n=$('#next'); if(n) n.disabled = !canNext(); };
+  const ny=$('#nyBtn'); if(ny) ny.onclick = () => { const h=$('#nyHint'); h.classList.remove('hide'); clearTimeout(ny._t); ny._t=setTimeout(()=>h.classList.add('hide'),2200); };
   const prev = () => { const p=$('#prev'); if(p){ p.innerHTML = letterHtml(curL()); fitAll(p); } };
   app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { S.e=+b.dataset.e; maker(); });
   app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { S.mode='pick'; S.pick=+b.dataset.pick; maker(); });
@@ -545,7 +598,7 @@ function toMaker(pre){ setHash(''); S = {...NEW_S(), ...(pre||{})}; maker(); scr
 /* ธีมฉาก: ตำแหน่งต่างๆ เป็นสัดส่วนของรูปฉาก (กว้าง x, สูง y) วัดจากรูป 1080x1920
    จะเพิ่มธีมใหม่ (เช่น ปีใหม่) ให้เพิ่มก้อนใหม่ในนี้ แล้วเปลี่ยน THEME */
 const THEMES = {
-  christmas: {
+  christmas: { id:0,
     scene: 'img/scene.webp',
     slot:  {x:.58, y:.557, w:.15},                          // ช่องจดหมาย: กลาง x, เส้นขอบช่อง y, ความกว้างซองตอนลงช่อง
     box:   {l:.435, t:.46, w:.285, h:.185},                 // ตัวตู้ (จุดแตะ + แสงเรือง)
@@ -738,7 +791,7 @@ function route(code, skip){
   if(c !== curCode){ opened = false; RS = {ans:0, url:'', iname:''}; }
   view = 'route'; curCode = c;
   const d = decode(c);
-  if(!d){ if(/^[a-z]=/.test(c)) bad(); else maker(); return; }
+  if(!d){ maker(); return; }
   if(d.bad) bad(); else if(d.kind==='l') readLetter(d.L, skip && opened); else readReply(d.R, skip && opened);
   if(!skip) scrollTo(0,0);
 }
