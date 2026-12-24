@@ -876,36 +876,45 @@ const Music = (() => {
   let ctx = null, out = null, bus = null, timer = 0, started = false;
   const ui = () => { btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
   function setup(){
-    ctx = new AC(); out = ctx.createGain(); out.gain.value = .055; out.connect(ctx.destination);
+    ctx = new AC();
+    const comp = ctx.createDynamicsCompressor(); comp.connect(ctx.destination);
+    out = ctx.createGain(); out.gain.value = .32; out.connect(comp);
     const dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
-    dl.delayTime.value = .27; fb.gain.value = .28; wet.gain.value = .3;
-    out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(ctx.destination);
+    dl.delayTime.value = .27; fb.gain.value = .25; wet.gain.value = .28;
+    out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(comp);
+    ctx.onstatechange = () => { if(ctx.state === 'running' && on && !document.hidden) begin(); };
   }
-  function note(f, t, len){
+  function note(f, t, len, vol){
     const g = ctx.createGain(); g.connect(bus);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t+.006); g.gain.exponentialRampToValueAtTime(.001, t + Math.max(.9, len*2.2));
-    [[1,1],[2,.22],[4.2,.05]].forEach(([m,a]) => { const o = ctx.createOscillator(), og = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = f*m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + Math.max(1, len*2.4)); });
+    const end = t + Math.max(.9, len*2.2);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol||1, t+.006); g.gain.exponentialRampToValueAtTime(.001, end);
+    [[1,1,'sine'],[2,.3,'sine'],[3,.12,'triangle']].forEach(([m,a,ty]) => { const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = ty; o.frequency.value = f*m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(end + .05); });
   }
   function loop(){
     if(!on || !ctx || !bus || ctx.state !== 'running') return;
     let t = ctx.currentTime + .08, beat = 0;
-    SONG.forEach(([n,d]) => { note(N[n], t, d*BEAT); if(beat % 3 === 0 && d >= 1) note(N[n]/2, t, d*BEAT); t += d*BEAT; beat += d; });
+    SONG.forEach(([n,d]) => { note(N[n], t, d*BEAT, 1); if(beat % 3 === 0 && d >= 1) note(N[n]/2, t, d*BEAT, .45); t += d*BEAT; beat += d; });
     timer = setTimeout(loop, (t - ctx.currentTime + GAP) * 1000);
   }
-  function start(){
+  function begin(){ if(started) return; started = true; clearTimeout(timer); bus = ctx.createGain(); bus.connect(out); loop(); }
+  /* ต้องเรียกตรงในจังหวะที่ผู้ใช้แตะ (มือถือไม่ยอมให้เปิดเสียงทีหลัง) */
+  function unlock(){
     if(!on) return;
     try{ if(!ctx) setup(); }catch(e){ return; }
-    const go = () => { if(!started || !timer){ started = true; clearTimeout(timer); timer = 0; bus = ctx.createGain(); bus.connect(out); loop(); } };
-    if(ctx.state === 'suspended') ctx.resume().then(go, ()=>{}); else go();
+    try{ const src = ctx.createBufferSource(); src.buffer = ctx.createBuffer(1, 1, 22050); src.connect(ctx.destination); src.start(0); }catch(e){}
+    if(ctx.state !== 'running'){ const r = ctx.resume(); if(r && r.then) r.then(() => { if(ctx.state === 'running' && !document.hidden) begin(); }, ()=>{}); }
+    else begin();
   }
-  function stop(){ clearTimeout(timer); timer = 0; started = false; if(bus){ bus.disconnect(); bus = null; } if(ctx) ctx.suspend().catch(()=>{}); }
+  function stop(){ clearTimeout(timer); timer = 0; started = false; if(bus){ bus.disconnect(); bus = null; } if(ctx && ctx.state === 'running') ctx.suspend().catch(()=>{}); }
   btn.classList.remove('hide'); ui();
-  btn.onclick = ev => { ev.stopPropagation(); on = !on; try{ localStorage.setItem('iwishMusic', on ? 'on' : 'off'); }catch(e){} ui(); on ? start() : stop(); };
-  const first = () => { removeEventListener('pointerdown', first, true); removeEventListener('keydown', first, true); start(); };
-  addEventListener('pointerdown', first, true); addEventListener('keydown', first, true);
-  document.addEventListener('visibilitychange', () => { if(document.hidden) stop(); else if(on && ctx) start(); });
-  return {start, stop};
+  btn.onclick = ev => { ev.stopPropagation(); on = !on; try{ localStorage.setItem('iwishMusic', on ? 'on' : 'off'); }catch(e){} ui(); on ? unlock() : stop(); };
+  /* แตะครั้งแรก (นิ้ว เมาส์ หรือคีย์บอร์ด) ฟังจนกว่าเสียงจะเริ่มจริง */
+  const EVS = ['touchend','pointerup','click','keydown'];
+  const first = () => { unlock(); if(ctx && ctx.state === 'running') EVS.forEach(e => removeEventListener(e, first, true)); };
+  EVS.forEach(e => addEventListener(e, first, true));
+  document.addEventListener('visibilitychange', () => { if(document.hidden) stop(); else if(on && ctx) unlock(); });
+  return {unlock, stop};
 })();
 
 const fl = $('#flakes');
