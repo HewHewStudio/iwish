@@ -170,6 +170,9 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 .hide{display:none!important}
 .nw{white-space:nowrap}
+.pvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.pvbar .btn{min-height:40px;font-size:15px;padding:6px 14px}
+.pvbar span{font-size:13px;color:#ffe39a;font-weight:700}
 .themes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .themes .tl{font-weight:600;font-size:14px;color:var(--soft)}
 .themes .seg button{padding:6px 12px;min-height:36px;font-size:14px}
@@ -252,7 +255,7 @@ const SHOPS = [
 
 /* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน',
   s0h:'จะเขียนถึงซานต้าคนไหน?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'พิมพ์ชื่อเพื่อน', phM:'พิมพ์ชื่อเรา', preS:'ซานต้า', preM:'หนู',
   s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
   urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
@@ -267,7 +270,7 @@ const TX = {
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
   ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
   writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะที่ไหนก็ได้เพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
- en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:'Nothing is saved anywhere. Everything lives in the link you send.',
+ en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:'Nothing is saved anywhere. Everything lives in the link you send.',
   s0h:'Which Santa are you writing to?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:"Type your friend's name", phM:'Type your name', preS:'Santa', preM:'',
   s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
   urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
@@ -632,7 +635,7 @@ function maker(){
     }
     S.step++; maker(); scrollTo(0,0);
   };
-  const pk=$('#peek'); if(pk) pk.onclick = () => route(S.code);
+  const pk=$('#peek'); if(pk) pk.onclick = () => { preview = true; route(S.code); };
   const ag=$('#again'); if(ag) ag.onclick = () => { S=NEW_S(); setHash(''); maker(); };
   bindCopy(app); bindEnd(app); moreHint();
 }
@@ -745,12 +748,14 @@ function bad(){
   $('#op').onclick = () => { const c=String($('#paste').value).trim().replace(/^.*#/,''); const d=decode(c); if(!d||d.bad){ $('#pe').classList.remove('hide'); return; } setHash(c); route(c); };
   $('#mk').onclick = () => toMaker();
 }
-let opened = false, RS = {ans:0, url:'', iname:''};
+let opened = false, preview = false, RS = {ans:0, url:'', iname:''};
+const pvBar = () => preview ? `<div class="pvbar"><button class="btn sub" data-pvback>${t('pvBack')}</button><span>${t('pvLabel')}</span></div>` : '';
+function bindPv(root){ root.querySelectorAll('[data-pvback]').forEach(b => b.onclick = () => { preview = false; opened = false; S.step = STEPS-1; maker(); scrollTo(0,0); }); }
 function readLetter(L, skip){
   const C = byId(CARRIERS,L.car), li = LI();
-  app.innerHTML = stageHtml(L.santa,
+  app.innerHTML = pvBar() + stageHtml(L.santa,
     skip ? '' : `<div class="cover" id="cover"><div><img src="${C.img}" alt=""><h2>${esc(t('coverH',L.santa))}</h2><p>${esc(t('coverP',C.name[li]))}</p><button class="btn main" id="go" style="min-width:180px">${t('go')}</button></div></div>`) + `<div id="out"></div>`;
-  fitAll(app);
+  fitAll(app); bindPv(app);
   const stage = $('#stage'), tip = x => { const el=$('#tip'); if(el) el.textContent = x; };
   if(skip){ showLetter(L, true); return; }
   loadImg(C.img); loadImg('img/envelope.webp');
@@ -782,7 +787,7 @@ function showLetter(L, skip){
       <label for="rname">${t('inameL')}</label><input type="text" id="rname" maxlength="30" autocomplete="off" placeholder="${esc(t('inamePh'))}" value="${esc(RS.iname)}">
       <p class="where">${t('where')}</p></div>
     <div id="ansOut"></div>
-    <div class="nav"><button class="btn sub wide" id="mk">${t('writeMine')}</button></div></section>`;
+    ${preview ? `<div class="nav"><button class="btn main wide" data-pvback>${t('pvBack')}</button></div>` : `<div class="nav"><button class="btn sub wide" id="mk">${t('writeMine')}</button></div>`}</section>`;
   fitAll(out); bindShop(out); bindEnd(out); moreHint();
   const outUpd = () => {
     const o = $('#ansOut'), c = checkUrl(RS.url), m = $('#rmsg');
@@ -793,7 +798,7 @@ function showLetter(L, skip){
     if(c.ok && !nm){ o.innerHTML = `<p class="warn">${t('attNeed')}</p>`; return; }
     const R = {ans:RS.ans, e:L.e, lang:L.lang, santa:L.santa, me:L.me, gift:it.name, iname:c.ok?nm:'', store:c.ok?c.store:''};
     if(c.ok) R.item = {name:nm};
-    o.innerHTML = `<h3>${t('replyPrev')}</h3>${replyHtml(R)}${shareRow(encReply(R), LT[L.lang].lineR(L.santa, L.me))}${endNote()}`;
+    o.innerHTML = `<h3>${t('replyPrev')}</h3>${replyHtml(R)}${preview ? '' : shareRow(encReply(R), LT[L.lang].lineR(L.santa, L.me)) + endNote()}`;
     fitAll(o); bindCopy(o); bindEnd(o);
   };
   app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
@@ -805,7 +810,8 @@ function showLetter(L, skip){
   $('#rurl').oninput = e => { RS.url = e.target.value; outUpd(); };
   $('#rname').oninput = e => { RS.iname = e.target.value; outUpd(); };
   outUpd();
-  $('#mk').onclick = () => toMaker({me:L.santa});
+  const mk=$('#mk'); if(mk) mk.onclick = () => toMaker({me:L.santa});
+  bindPv(app);
   if(!skip) setTimeout(() => $('#rv')?.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}), 60);
 }
 
@@ -846,7 +852,7 @@ function route(code, skip){
   if(d.bad) bad(); else if(d.kind==='l') readLetter(d.L, skip && opened); else readReply(d.R, skip && opened);
   if(!skip) scrollTo(0,0);
 }
-addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return; ownHash=c; route(c); });
+addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return; ownHash=c; preview = false; route(c); });
 
 /* ---------- ปุ่มเปลี่ยนภาษา ไทย | EN ---------- */
 function applyUI(){
