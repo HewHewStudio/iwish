@@ -170,6 +170,10 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 .hide{display:none!important}
 .nw{white-space:nowrap}
+.cardov{position:fixed;inset:0;z-index:60;background:#050b1e;overflow:auto;padding:16px;display:flex;align-items:flex-start;justify-content:center}
+.cardbox{max-width:420px;width:100%;text-align:center}
+.cardbox img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;box-shadow:0 8px 30px #000a;-webkit-touch-callout:default}
+.cardbox p{color:#fff7ea;font-weight:700;margin:12px 0}
 .pvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .pvbar .btn{min-height:40px;font-size:15px;padding:6px 14px}
 .pvbar span{font-size:13px;color:#ffe39a;font-weight:700}
@@ -255,7 +259,7 @@ const SHOPS = [
 
 /* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardDl:'ดาวน์โหลดรูป', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
   s0h:'จะเขียนถึงซานต้าคนไหน?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'พิมพ์ชื่อเพื่อน', phM:'พิมพ์ชื่อเรา', preS:'ซานต้า', preM:'หนู',
   s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
   urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
@@ -270,7 +274,7 @@ const TX = {
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
   ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
   writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะที่ไหนก็ได้เพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
- en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
+ en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardDl:'Download image', close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
   s0h:'Which Santa are you writing to?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:"Type your friend's name", phM:'Type your name', preS:'Santa', preM:'',
   s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
   urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
@@ -289,9 +293,9 @@ const TX = {
 /* ภาษาในตัวจดหมาย (ใช้ภาษาของคนเขียน) */
 const LT = {
  th:{to:s=>`ถึง ซานต้า ${s}`, wish:(g,e)=>`ปีนี้หนูขอ ${g} ได้ไหม${e?'ครับ':'คะ'}`, love:'รักซานต้า', me:m=>`หนู ${m}`, rTo:m=>`ถึง หนู ${m}`, re:'เรื่อง:', rSign:s=>`ซานต้า ${s}`, rAtt:n=>`ซานต้าแนบ ${n} มาให้ดูด้วย`,
-     lineW:(m,s)=>`💌✨ หนู ${m} เขียนจดหมายถึงซานต้า ${s} 🎄🎅 เปิดอ่านหน่อยน้า`, lineR:(s,m)=>`🎅🎁 ซานต้า ${s} ตอบจดหมายหนู ${m} แล้ว ❄️✨`, sign:s=>`ซานต้า ${s}`, kid:m=>`หนู ${m}`, wishDefault:'ของที่อยากได้'},
+     lineW:(m,s)=>`💌✨ หนู ${m} เขียนจดหมายถึงซานต้า ${s} 🎄🎅 เปิดอ่านหน่อยน้า`, lineR:(s,m)=>`🎅🎁 ซานต้า ${s} ตอบจดหมายหนู ${m} แล้ว ❄️✨`, sign:s=>`ซานต้า ${s}`, kid:m=>`หนู ${m}`, wishDefault:'ของที่อยากได้', cSub:'จดหมายถึงซานต้า', cFrom:s=>`จาก ซานต้า ${s}`, cTo:m=>`ถึง หนู ${m}`, cWish:'ของขวัญที่ขอ', cBy:c=>`ส่งโดย ${c}`, cMade:'สร้างโดย HewHewStudio'},
  en:{to:s=>`Dear Santa ${s},`, wish:g=>`This year, could I please have ${g}?`, love:'Love,', me:m=>m, rTo:m=>`Dear ${m},`, re:'Re:', rSign:s=>`Santa ${s}`, rAtt:n=>`Santa attached: ${n}`,
-     lineW:(m,s)=>`💌✨ ${m} wrote a letter to Santa ${s} 🎄🎅 Open it!`, lineR:(s,m)=>`🎅🎁 Santa ${s} replied to ${m}'s letter ❄️✨`, sign:s=>`Santa ${s}`, kid:m=>m, wishDefault:'something special'}
+     lineW:(m,s)=>`💌✨ ${m} wrote a letter to Santa ${s} 🎄🎅 Open it!`, lineR:(s,m)=>`🎅🎁 Santa ${s} replied to ${m}'s letter ❄️✨`, sign:s=>`Santa ${s}`, kid:m=>m, wishDefault:'something special', cSub:'Letter to Santa', cFrom:s=>`From Santa ${s}`, cTo:m=>`To ${m}`, cWish:'The wish', cBy:c=>`Delivered by ${c}`, cMade:'Made by HewHewStudio'}
 };
 
 /* ---------- ภาษาหน้าเว็บ: ตามเครื่อง สลับเองได้ ---------- */
@@ -669,6 +673,88 @@ function stageHtml(signText, extra){
 }
 const geo = st => { const r = st.getBoundingClientRect(); return {W:r.width, H:r.height}; };
 const loadImg = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(im); im.src = src; });
+
+/* ====================== การ์ดรูปแนวตั้ง 1080x1920 สำหรับลงสตอรี่ ======================
+   มีแค่ตราคำตอบ ชื่อสองฝั่ง ชื่อของขวัญ คนส่ง และชื่อเว็บ (ไม่มีข้อความในจดหมาย ไม่มีลิงก์ร้าน) */
+function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+function wrapText(g, text, maxW, maxLines){
+  let parts;
+  try{ parts = Array.from(new Intl.Segmenter(undefined,{granularity:'word'}).segment(text), x=>x.segment); }catch(e){ parts = Array.from(text); }
+  /* คำที่ห้ามตัด (เช่น ซานต้า) รวมกลับเป็นก้อนเดียว */
+  const joined = []; let buf = '';
+  for(const p of parts){ buf += p; if(!KEEP.some(k => k.startsWith(buf.trim()) && k !== buf.trim()) || /\s$/.test(buf)){ joined.push(buf); buf = ''; } }
+  if(buf) joined.push(buf);
+  const lines = []; let line = '';
+  for(const w of joined){ const test = line + w;
+    if(g.measureText(test.trim()).width > maxW && line){ lines.push(line.trim()); line = w.trimStart(); } else line = test; }
+  if(line.trim()) lines.push(line.trim());
+  if(lines.length > maxLines){ lines.length = maxLines; lines[maxLines-1] = lines[maxLines-1].replace(/.{0,2}$/,'…'); }
+  return lines;
+}
+async function makeCard(R, carId){
+  const T = LT[R.lang], li = R.lang==='en' ? 1 : 0, A = byId(ANSWERS,R.ans), C = carId ? byId(CARRIERS,carId) : null;
+  const pick = R.gift ? PICKS.find(p => p.name.includes(R.gift)) : null;
+  const [bg, st, gi, ci] = await Promise.all([THEME.scene, A.img, pick && pick.img, C && C.img].map(x => x ? loadImg(x) : null));
+  try{ await Promise.all([document.fonts.load('700 60px Mali','ซานต้า Aa'), document.fonts.load('600 40px Mali','ซานต้า Aa')]); }catch(e){}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), F = (w,px) => `${w} ${px}px Mali, "Noto Sans Thai", sans-serif`;
+  g.fillStyle = '#0b1638'; g.fillRect(0,0,W,H);
+  if(bg && bg.naturalWidth) g.drawImage(bg, 0, 0, W, H);
+  let gr = g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'rgba(6,14,40,.82)'); gr.addColorStop(.45,'rgba(6,14,40,.45)'); gr.addColorStop(1,'rgba(6,14,40,.85)');
+  g.fillStyle = gr; g.fillRect(0,0,W,H);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#fff7ea'; g.font = F(700,76); g.fillText('I Wish ✉', W/2, 150);
+  g.fillStyle = '#f2c14e'; g.font = F(700,50); g.fillText(T.cSub, W/2, 222);
+  /* ตราคำตอบ */
+  if(st && st.naturalWidth){ const sw = 500, sh = sw*st.naturalHeight/st.naturalWidth; g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40; g.drawImage(st, (W-sw)/2, 270, sw, sh); g.restore(); }
+  g.save(); g.translate(W/2, 830); g.rotate(-.07);
+  g.font = F(700,96); const ww = g.measureText(A.word[li]).width + 90;
+  rr(g, -ww/2, -88, ww, 124, 30); g.fillStyle = A.col; g.fill(); g.lineWidth = 8; g.strokeStyle = '#fff'; g.stroke();
+  g.fillStyle = '#fff'; g.fillText(A.word[li], 0, 4); g.restore();
+  /* แผ่นกระดาษ: ชื่อสองฝั่ง + ของขวัญ */
+  const px = 90, py = 960, pw = W-180, ph = 530;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 30; rr(g, px, py, pw, ph, 44); g.fillStyle = '#fff7ea'; g.fill(); g.restore();
+  g.fillStyle = '#2b1b14'; g.textAlign = 'left';
+  g.font = F(700,54); wrapText(g, T.cFrom(R.santa), pw-120, 1).forEach((l,i) => g.fillText(l, px+60, py+100));
+  g.font = F(600,48); g.fillStyle = '#6e5a4c'; wrapText(g, T.cTo(R.me), pw-120, 1).forEach(l => g.fillText(l, px+60, py+170));
+  g.strokeStyle = '#eadbc6'; g.lineWidth = 4; g.beginPath(); g.moveTo(px+60, py+215); g.lineTo(px+pw-60, py+215); g.stroke();
+  const bx = px+60, by = py+250, bw = 260, bh = 230;
+  rr(g, bx, by, bw, bh, 28); g.fillStyle = '#f6efe4'; g.fill();
+  if(gi && gi.naturalWidth){ const s = Math.min((bw-30)/gi.naturalWidth, (bh-30)/gi.naturalHeight), iw = gi.naturalWidth*s, ih = gi.naturalHeight*s; g.drawImage(gi, bx+(bw-iw)/2, by+(bh-ih)/2, iw, ih); }
+  else { g.textAlign = 'center'; g.font = '130px "Noto Color Emoji", sans-serif'; g.fillText('🎁', bx+bw/2, by+bh/2+45); g.textAlign = 'left'; }
+  const tx = bx+bw+40, tw = px+pw-60-tx;
+  g.fillStyle = '#6e5a4c'; g.font = F(600,38); g.fillText(T.cWish, tx, by+60);
+  g.fillStyle = '#a51f2b'; g.font = F(700,52); wrapText(g, R.gift || '...', tw, 3).forEach((l,i) => g.fillText(l, tx, by+130+i*64));
+  /* คนส่ง (ถ้ารู้) */
+  g.textAlign = 'center';
+  if(ci && ci.naturalWidth){ const cw = 210, chh = cw*ci.naturalHeight/ci.naturalWidth, cy = 1560 + Math.max(0, 170-chh)/2;
+    g.drawImage(ci, W/2-cw/2-150, cy, cw, chh); g.fillStyle = '#fff7ea'; g.font = F(600,40); g.textAlign = 'left'; g.fillText(T.cBy(C.name[li]), W/2-20, 1660); g.textAlign = 'center'; }
+  g.fillStyle = '#fff7ea'; g.font = F(700,44); g.fillText('I Wish ✉ hewhewstudio.github.io/iwish', W/2, 1810);
+  g.fillStyle = '#d7e1ff'; g.font = F(600,36); g.fillText(T.cMade, W/2, 1866);
+  return c;
+}
+const cardBtn = () => `<div class="nav"><button class="btn sub wide" data-card>${t('cardBtn')}</button></div>`;
+function bindCard(root, getR, carId){
+  root.querySelectorAll('[data-card]').forEach(b => b.onclick = async () => {
+    const label = b.textContent; b.disabled = true; b.textContent = t('cardMaking');
+    try{
+      const c = await makeCard(getR(), carId);
+      const url = c.toDataURL('image/png');
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      track('card-saved');
+      const file = blob && typeof File === 'function' ? new File([blob], 'iwish-card.png', {type:'image/png'}) : null;
+      const inLine = /\bLine\//i.test(navigator.userAgent);
+      if(file && !inLine && navigator.canShare && navigator.canShare({files:[file]})){
+        try{ await navigator.share({files:[file], title:t('title')}); return; }catch(e){ if(e && e.name==='AbortError') return; }
+      }
+      const ov = document.createElement('div'); ov.className = 'cardov';
+      ov.innerHTML = `<div class="cardbox"><img src="${url}" alt=""><p>${t('cardHold')}</p><div class="row"><a class="btn main" download="iwish-card.png" href="${url}">${t('cardDl')}</a><button class="btn sub" data-x>${t('close')}</button></div></div>`;
+      ov.onclick = e => { if(e.target === ov || e.target.closest('[data-x]')) ov.remove(); };
+      document.body.appendChild(ov);
+    }catch(e){ console.error(e); }
+    finally{ b.disabled = false; b.textContent = label; }
+  });
+}
 function confetti(stage){
   const cols=['#d3303c','#f2c14e','#2c9a5f','#fff','#8fc3ec'];
   for(let i=0;i<34;i++){ const c=document.createElement('i'); c.className='conf'; c.style.background=cols[i%cols.length];
@@ -800,8 +886,8 @@ function showLetter(L, skip){
     if(c.ok && !nm){ o.innerHTML = `<p class="warn">${t('attNeed')}</p>`; return; }
     const R = {ans:RS.ans, e:L.e, lang:L.lang, santa:L.santa, me:L.me, gift:it.name, iname:c.ok?nm:'', store:c.ok?c.store:''};
     if(c.ok) R.item = {name:nm};
-    o.innerHTML = `<h3>${t('replyPrev')}</h3>${replyHtml(R)}${preview ? '' : shareRow(encReply(R), LT[L.lang].lineR(L.santa, L.me)) + endNote()}`;
-    fitAll(o); bindCopy(o); bindEnd(o);
+    o.innerHTML = `<h3>${t('replyPrev')}</h3>${replyHtml(R)}${preview ? '' : shareRow(encReply(R), LT[L.lang].lineR(L.santa, L.me)) + cardBtn() + endNote()}`;
+    fitAll(o); bindCopy(o); bindEnd(o); bindCard(o, () => R, L.car);
   };
   app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
     if(!RS.ans && !preview) track('reply-made');
@@ -837,9 +923,10 @@ function showReply(R, skip){
   const out = $('#out'); if(!out) return;
   out.innerHTML = `<section class="panel ${skip?'':'reveal'}" id="rv"><h2>${esc(t('replied',R.santa))}</h2>
     ${replyHtml(R)}
+    ${cardBtn()}
     ${R.item ? `<h3>${t('attached')}</h3>${wishCard(R.item, t('fromShop',R.item.shop))}${shopBlock(R.item, true)}` : ''}
     <div class="nav"><button class="btn green" id="again2">${t('writeAgain')}</button></div>${endNote()}</section>`;
-  fitAll(out); bindShop(out); bindEnd(out); moreHint();
+  fitAll(out); bindShop(out); bindEnd(out); bindCard(out, () => R); moreHint();
   $('#again2').onclick = () => toMaker({santa:R.santa, me:R.me, e:R.e});
   if(!skip) $('#rv').scrollIntoView({behavior:RM?'auto':'smooth', block:'start'});
 }
