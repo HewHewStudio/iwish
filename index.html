@@ -34,7 +34,9 @@ img{max-width:100%}
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:12px 14px 40px}
 header{display:flex;align-items:center;gap:10px;padding:2px 2px 12px}
 header .logo{width:40px;height:auto;flex:none}
-header h1{font-size:19px;line-height:1.2;margin:0;font-weight:700;flex:1}
+header h1{font-size:clamp(15px,4.4vw,19px);line-height:1.2;margin:0;font-weight:700;flex:1}
+.snd{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid #fff7ea77;background:#ffffff14;color:#fff;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.snd[aria-pressed=false]{opacity:.6}
 .langsw{display:flex;align-items:center;flex:none;border:2px solid #fff7ea77;border-radius:999px;background:#ffffff14;padding:3px}
 .langsw button{border:0;background:none;color:#fff7eab0;font-weight:700;min-height:34px;min-width:44px;border-radius:999px;cursor:pointer;padding:2px 10px}
 .langsw button[aria-pressed=true]{background:#fff7ea;color:var(--red2)}
@@ -184,6 +186,7 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 <div id="flakes" aria-hidden="true"></div>
 <main>
   <header><img class="logo" src="img/envelope.webp" alt=""><h1 id="hTitle">I Wish ✉ จดหมายถึงซานต้า</h1>
+    <button class="snd hide" id="snd" aria-pressed="true" aria-label="เพลง / Music">🔊</button>
     <div class="langsw" role="group" aria-label="ภาษา / Language"><button data-ui="th" lang="th" aria-pressed="true">ไทย</button><span aria-hidden="true">|</span><button data-ui="en" lang="en" aria-pressed="false">EN</button></div></header>
   <div id="app"></div>
   <footer id="foot">หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน</footer>
@@ -854,6 +857,56 @@ document.querySelectorAll('.langsw [data-ui]').forEach(b => b.onclick = () => {
   applyUI();
   if(view==='maker') maker(); else route(curCode, true);
 });
+
+/* ---------- เพลงกล่องดนตรี We Wish You a Merry Christmas (ทำนองเป็นสาธารณสมบัติ สังเคราะห์ในโค้ด ไม่มีไฟล์เสียง)
+   เริ่มหลังแตะครั้งแรกเท่านั้น เบาๆ วนซ้ำ พักเมื่อสลับแอป ---------- */
+const Music = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const btn = $('#snd');
+  if(!AC || !btn) return null;
+  const N = {G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46};
+  /* [โน้ต, จังหวะ] จังหวะ 3/4 */
+  const SONG = [['G4',1],
+    ['C5',1],['C5',.5],['D5',.5],['C5',.5],['B4',.5], ['A4',1],['A4',1],['A4',1],
+    ['D5',1],['D5',.5],['E5',.5],['D5',.5],['C5',.5], ['B4',1],['G4',1],['G4',1],
+    ['E5',1],['E5',.5],['F5',.5],['E5',.5],['D5',.5], ['C5',1],['A4',1],['G4',.5],['G4',.5],
+    ['A4',1],['D5',1],['B4',1], ['C5',3]];
+  const BEAT = .42, GAP = 2.6;
+  let on = true; try{ on = localStorage.getItem('iwishMusic') !== 'off'; }catch(e){}
+  let ctx = null, out = null, bus = null, timer = 0, started = false;
+  const ui = () => { btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  function setup(){
+    ctx = new AC(); out = ctx.createGain(); out.gain.value = .055; out.connect(ctx.destination);
+    const dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
+    dl.delayTime.value = .27; fb.gain.value = .28; wet.gain.value = .3;
+    out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(ctx.destination);
+  }
+  function note(f, t, len){
+    const g = ctx.createGain(); g.connect(bus);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t+.006); g.gain.exponentialRampToValueAtTime(.001, t + Math.max(.9, len*2.2));
+    [[1,1],[2,.22],[4.2,.05]].forEach(([m,a]) => { const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f*m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + Math.max(1, len*2.4)); });
+  }
+  function loop(){
+    if(!on || !ctx || !bus || ctx.state !== 'running') return;
+    let t = ctx.currentTime + .08, beat = 0;
+    SONG.forEach(([n,d]) => { note(N[n], t, d*BEAT); if(beat % 3 === 0 && d >= 1) note(N[n]/2, t, d*BEAT); t += d*BEAT; beat += d; });
+    timer = setTimeout(loop, (t - ctx.currentTime + GAP) * 1000);
+  }
+  function start(){
+    if(!on) return;
+    try{ if(!ctx) setup(); }catch(e){ return; }
+    const go = () => { if(!started || !timer){ started = true; clearTimeout(timer); timer = 0; bus = ctx.createGain(); bus.connect(out); loop(); } };
+    if(ctx.state === 'suspended') ctx.resume().then(go, ()=>{}); else go();
+  }
+  function stop(){ clearTimeout(timer); timer = 0; started = false; if(bus){ bus.disconnect(); bus = null; } if(ctx) ctx.suspend().catch(()=>{}); }
+  btn.classList.remove('hide'); ui();
+  btn.onclick = ev => { ev.stopPropagation(); on = !on; try{ localStorage.setItem('iwishMusic', on ? 'on' : 'off'); }catch(e){} ui(); on ? start() : stop(); };
+  const first = () => { removeEventListener('pointerdown', first, true); removeEventListener('keydown', first, true); start(); };
+  addEventListener('pointerdown', first, true); addEventListener('keydown', first, true);
+  document.addEventListener('visibilitychange', () => { if(document.hidden) stop(); else if(on && ctx) start(); });
+  return {start, stop};
+})();
 
 const fl = $('#flakes');
 for(let i=0;i<34;i++){ const f=document.createElement('i'); f.className='fl'; const s=2+Math.random()*4;
