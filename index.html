@@ -116,10 +116,11 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 .ans button small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
 .ans button[aria-pressed=true]{border-color:var(--red);background:#fff1ee}
 /* ฉากขั้วโลกเหนือ */
-.stage{position:relative;width:min(100%,420px,calc((100vh - 96px)*.5625));aspect-ratio:9/16;margin:0 auto 14px;border-radius:22px;overflow:hidden;background:#0b1638;box-shadow:0 10px 30px #0007;container-type:inline-size;-webkit-user-select:none;user-select:none}
-.stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.sign{position:absolute;left:39.6%;width:21.4%;top:80.9%;height:4.6%;display:flex;align-items:center;justify-content:center;color:#5a3417;font-weight:700;white-space:nowrap;font-size:3.8cqw;line-height:1;pointer-events:none}
-.above{position:absolute;left:0;top:0;width:100%;height:68.5%;overflow:hidden;pointer-events:none}
+.stage{--sw:min(100vw,520px,calc((100vh - 64px)*.5625));position:relative;width:var(--sw);aspect-ratio:9/16;margin:0 0 12px calc(50% - var(--sw)/2);overflow:hidden;background:#0b1638;container-type:inline-size;-webkit-user-select:none;user-select:none}
+.stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 90%,transparent);mask-composite:intersect}
+.stage{background:none}
+.sign{position:absolute;display:flex;align-items:center;justify-content:center;color:#5a3417;font-weight:700;white-space:nowrap;font-size:3.6cqw;line-height:1;pointer-events:none}
+.above{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none}
 .car{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;z-index:2}
 .car img{width:100%;display:block}
 .car.walk img{animation:walk .45s ease-in-out infinite alternate}
@@ -131,16 +132,17 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 .env{position:absolute;left:0;top:0;width:10%;border:0;padding:0;background:none;opacity:0;pointer-events:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .env img{width:100%;display:block}
 .env.float{pointer-events:auto}
+.fenv{z-index:3}
 .env.float img{animation:bob 1.6s ease-in-out infinite alternate}
 .env.glow img{filter:drop-shadow(0 0 8px #ffe39a) drop-shadow(0 0 20px #ffd36acc)}
-.mb{position:absolute;left:32.5%;top:60.5%;width:33%;height:17.5%;border:0;background:none;padding:0;border-radius:46% 46% 10% 10%/34% 34% 10% 10%;pointer-events:none;-webkit-tap-highlight-color:transparent}
+.mb{position:absolute;border:0;background:none;padding:0;border-radius:46% 46% 10% 10%/34% 34% 10% 10%;pointer-events:none;-webkit-tap-highlight-color:transparent}
 .mb.glow{pointer-events:auto;cursor:pointer;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #ffe39a88,0 0 24px 6px #ffe39a55}50%{box-shadow:0 0 0 5px #ffe39acc,0 0 44px 16px #ffe39a99}}
 .santa{position:absolute;left:11%;width:78%;top:7%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transform:translateY(14px) scale(.94);transition:opacity .8s,transform .8s;pointer-events:none}
 .santa.on{opacity:1;transform:none}
 .tip{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:92%;background:#fff7eaee;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;line-height:1.3;text-align:center;box-shadow:0 4px 12px #0005;transition:opacity .3s;z-index:3}
 .tip:empty{opacity:0;padding:0}
-.cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#06102acc;z-index:5}
+.cover{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;text-align:center;padding:24px;background:#06102acc;z-index:5}
 .cover h2{font-size:28px;line-height:1.2;margin:0 0 8px}
 .cover p{margin:0 0 18px;color:#d7e1ff}
 .cover img{width:58%;margin:0 auto 10px;display:block}
@@ -149,6 +151,10 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 .reveal{animation:rise .6s ease-out}
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 .hide{display:none!important}
+.nw{white-space:nowrap}
+.credit{text-align:center;font-size:13px;margin:14px 0 0}
+.credit a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.car.stop img{animation:none}
 footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#flakes{display:none}}
 </style>
@@ -174,20 +180,20 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
    say = ชื่อที่ใช้ในประโยคจดหมาย */
 const PICKS = [
   {id:1, name:['PS5','PS5'], say:['PS5','a PS5'], img:'img/pick-ps5.webp', url:'https://s.shopee.co.th/4LLy86UC9T', aff:true},
-  {id:2, name:['iPhone Pro Max รุ่นล่าสุด','Latest iPhone Pro Max'], say:['iPhone Pro Max รุ่นล่าสุด','the latest iPhone Pro Max'], img:'img/pick-iphone.webp', url:'', aff:false},
+  {id:2, name:['iPhone Pro Max รุ่นล่าสุด','Latest iPhone Pro Max'], say:['iPhone Pro Max รุ่นล่าสุด','the latest iPhone Pro Max'], img:'img/pick-iphone.webp', url:'https://s.shopee.co.th/6fjszMJC6r', aff:true},
   {id:3, name:['Nintendo Switch 2','Nintendo Switch 2'], say:['Nintendo Switch 2','a Nintendo Switch 2'], img:'img/pick-switch2.webp', url:'https://s.shopee.co.th/4fyoWpvn34', aff:true},
   {id:4, name:['เก้าอี้นวด','Massage chair'], say:['เก้าอี้นวด','a massage chair'], img:'img/pick-massage-chair.webp', url:'https://s.shopee.co.th/9fNUTwunD2', aff:true}
 ];
 
-/* คนส่งจดหมาย: w = กว้างกี่ % ของฉาก, fly = บิน (ไม่เดินบนพื้น), y = ความสูงตอนบิน (สัดส่วนของฉาก)
-   ms = เวลาวิ่งผ่านจอ, hand = ตำแหน่งซองในมือบนรูป [ซ้ายไปขวา, บนลงล่าง], ew = ขนาดซองในมือเทียบกับความกว้างรูป */
+/* คนส่งจดหมาย: h = สูงกี่ส่วนของฉาก, fly = บินต่ำ (fb = ระดับขอบล่างตอนบิน), ms = เวลาเดินจากขอบซ้ายมาถึงตู้
+   env = กรอบซองในมือบนรูป [ซ้าย, บน, ขวา, ล่าง] เป็นสัดส่วนของรูป (ซองจะหลุดจากมือตรงนี้) */
 const CARRIERS = [
-  {id:1, name:['นกฮูกไปรษณีย์','Post Owl'], img:'img/carrier-owl.webp', w:44, fly:true, y:.30, ms:2800, hand:[.86,.66], ew:.28, move:'flyb'},
-  {id:2, name:['รถไฟไทย','Thai Train'], note:['อาจถึงช้ากว่ากำหนดนิดหน่อย','May arrive a little later than planned'], late:true, img:'img/carrier-train.webp', w:64, ms:5600, hand:[.76,.46], ew:.08, move:'roll'},
-  {id:3, name:['ไรเดอร์','Delivery Rider'], img:'img/carrier-rider.webp', w:36, ms:2300, hand:[.68,.15], ew:.24, move:'roll'},
-  {id:4, name:['ป้าข้างบ้าน','Auntie Next Door'], img:'img/carrier-auntie.webp', w:27, ms:3600, hand:[.83,.17], ew:.3, move:'walk'},
-  {id:5, name:['The Fart','The Fart'], note:['ฮีโร่พลังตด','Fart-powered hero'], img:'img/carrier-thefart.webp', w:42, fly:true, y:.34, ms:2500, hand:[.88,.16], ew:.24, move:'flyb'},
-  {id:6, name:['ลุงรถไอติม','Ice-Cream Uncle'], img:'img/carrier-icecream.webp', w:42, ms:3400, hand:[.73,.22], ew:.16, move:'roll'}
+  {id:1, name:['นกฮูกไปรษณีย์','Post Owl'], img:'img/carrier-owl.webp', h:.15, fly:true, fb:.70, ms:2000, env:[.71,.49,1,.85], move:'flyb'},
+  {id:2, name:['รถไฟไทย','Thai Train'], note:['อาจถึงช้ากว่ากำหนดนิดหน่อย','May arrive a little later than planned'], late:true, img:'img/carrier-train.webp', h:.12, ms:4200, env:[.73,.40,.82,.52], move:'roll'},
+  {id:3, name:['ไรเดอร์','Delivery Rider'], img:'img/carrier-rider.webp', h:.18, ms:1800, env:[.61,.07,.81,.22], move:'roll'},
+  {id:4, name:['ป้าข้างบ้าน','Auntie Next Door'], img:'img/carrier-auntie.webp', h:.17, ms:2600, env:[.67,.07,.99,.24], move:'walk'},
+  {id:5, name:['The Fart','The Fart'], note:['ฮีโร่พลังตด','Fart-powered hero'], img:'img/carrier-thefart.webp', h:.16, fly:true, fb:.745, ms:1700, env:[.79,.14,1,.34], move:'flyb'},
+  {id:6, name:['ลุงรถไอติม','Ice-Cream Uncle'], img:'img/carrier-icecream.webp', h:.16, ms:2400, env:[.66,.19,.82,.32], move:'roll'}
 ];
 
 /* ข้อความสำเร็จรูป: th รับค่า e (0 = ค่ะ, 1 = ครับ) */
@@ -222,8 +228,8 @@ const SHOPS = [
 
 /* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', foot:'หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน',
-  s0h:'จะเขียนถึงซานต้าคนไหน?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'แก้ว', phM:'ทิป', preS:'ซานต้า', preM:'หนู',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', foot:'หน้านี้ไม่เก็บข้อมูลไว้ที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่งต่อกัน',
+  s0h:'จะเขียนถึงซานต้าคนไหน?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'พิมพ์ชื่อเพื่อน', phM:'พิมพ์ชื่อเรา', preS:'ซานต้า', preM:'หนู',
   s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
   urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
   eNo:'ไม่เจอลิงก์ในข้อความนี้ ลองกดแชร์ในแอปร้านแล้วคัดลอกลิงก์มาใหม่', eRead:'ลิงก์นี้อ่านไม่ออก', eHttps:'รับเฉพาะลิงก์ที่ขึ้นต้นด้วย https', eBad:'ลิงก์นี้ใช้ไม่ได้', eShop:'รับเฉพาะลิงก์จาก Shopee, Lazada, TikTok Shop และ Amazon', eChar:'ลิงก์นี้มีตัวอักษรแปลก ลองคัดลอกลิงก์สั้นจากปุ่มแชร์ในแอป', eLong:'ลิงก์ยาวเกินไป ลองใช้ปุ่มแชร์ในแอปร้านเพื่อเอาลิงก์สั้น',
@@ -237,8 +243,8 @@ const TX = {
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
   ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
   writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะซองเพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
- en:{title:'I Wish ✉ Letter to Santa', foot:'Nothing is saved anywhere. Everything lives in the link you send.',
-  s0h:'Which Santa are you writing to?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:'Kaew', phM:'Tip', preS:'Santa', preM:'',
+ en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', foot:'Nothing is saved anywhere. Everything lives in the link you send.',
+  s0h:'Which Santa are you writing to?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:"Type your friend's name", phM:'Type your name', preS:'Santa', preM:'',
   s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
   urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
   eNo:"Couldn't find a link here. Try the Share button in the shop app and copy the link again", eRead:"Can't read this link", eHttps:'Only links starting with https', eBad:"This link can't be used", eShop:'Only Shopee, Lazada, TikTok Shop and Amazon links', eChar:'This link has odd characters. Copy the short link from the Share button in the app', eLong:'This link is too long. Use the Share button in the shop app to get a short link',
@@ -276,7 +282,13 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASE = location.origin + location.pathname;
+/* ไม่ให้ตัดคำไทยกลางคำ (เช่น ซาน/ต้า) */
+const KEEP = ['ซานต้า','ของขวัญ','เด็กดี','ที่อยู่','จัดให้','ขอคิดก่อน','ง้อก่อน','รายชื่อ','ปีหน้า','ปีนี้','ใจดี','ชิ้นเดียว','ทั้งปี','แก้ตัว','ว่ากัน','อีกรอบ','ได้รับ','จดหมาย','ทำงาน','งอแง','สัญญา','บอกทุกคน','ที่สุด','ในโลก','เหนื่อย','โอกาส','เปิดสมุด','เช็ก','ได้ไหม','หน่อย','ใจดี'];
+const KEEP_RE = new RegExp([...new Set(KEEP)].sort((a,b)=>b.length-a.length).join('|'),'g');
+const nw = h => String(h).replace(KEEP_RE, m=>`<span class="nw">${m}</span>`);
+const ex = s => nw(esc(s));
 const byId = (arr,id) => arr.find(x=>x.id===id);
+const credit = () => `<p class="credit"><a href="https://www.facebook.com/hewhewstudio" target="_blank" rel="noopener">${esc(t('credit'))}</a></p>`;
 const BAG = `<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 30 L86 30 L80 74 L20 74Z" fill="#d3303c"/><path d="M34 30 Q34 8 50 8 Q66 8 66 30" fill="none" stroke="#2b1b14" stroke-width="5"/><circle cx="36" cy="44" r="4" fill="#fff"/><circle cx="64" cy="44" r="4" fill="#fff"/></svg>`;
 
 /* ---------- กันลิงก์และเบอร์ในข้อความ ---------- */
@@ -377,20 +389,20 @@ function letterHtml(L){
   const gn = it.say || it.name || '...';
   const g = `<span class="g"${Array.from(gn).length<=18?' style="white-space:nowrap"':''}>${esc(gn)}</span>`;
   return `<div class="paper" lang="${L.lang}"><div class="pin">
-    <p class="to">${esc(T.to(L.santa||'...'))}</p>
-    ${msg?`<p>${esc(msg)}</p>`:''}
-    <p>${L.lang==='en'?`This year, could I please have ${g}?`:`ปีนี้หนูขอ ${g} ได้ไหม${L.e?'ครับ':'คะ'}`}</p>
-    <p class="sg">${esc(T.love)}<br>${esc(T.me(L.me||'...'))}</p></div></div>`;
+    <p class="to">${ex(T.to(L.santa||'...'))}</p>
+    ${msg?`<p>${ex(msg)}</p>`:''}
+    <p>${L.lang==='en'?`This year, could I please have ${g}?`:`${nw('ปีนี้')}หนูขอ ${g} <span class="nw">ได้ไหม${L.e?'ครับ':'คะ'}</span>`}</p>
+    <p class="sg">${ex(T.love)}<br>${esc(T.me(L.me||'...'))}</p></div></div>`;
 }
 function replyHtml(R){
   const T = LT[R.lang], A = byId(ANSWERS,R.ans), li = R.lang==='en'?1:0;
   return `<div class="paper" lang="${R.lang}"><div class="pin">
     <span class="stp" style="--c:${A.col}"><img src="${A.img}" alt=""><b>${esc(A.word[li])}</b></span>
     <p class="to">${esc(T.rTo(R.me||'...'))}</p>
-    <p>${esc(A.line[li])}</p>
-    ${R.item?`<p>${esc(T.rAtt(R.item.name))}</p>`:''}
+    <p>${ex(A.line[li])}</p>
+    ${R.item?`<p>${ex(T.rAtt(R.item.name))}</p>`:''}
     ${R.gift?`<p class="re">${esc(T.re)} ${esc(R.gift)}</p>`:''}
-    <p class="sg">${esc(T.rSign(R.santa||'...'))}</p></div></div>`;
+    <p class="sg">${ex(T.rSign(R.santa||'...'))}</p></div></div>`;
 }
 /* ย่อตัวหนังสือจนพอดีกระดาษ */
 function fitAll(root){
@@ -481,7 +493,7 @@ function maker(){
   } else if(st===2){
     const e = th ? S.e : 0;
     body = `<h2>${t('s2h')}</h2><p class="lead">${t('s2p')}</p>
-    <div class="tpls">${TEMPLATES.map(x=>`<button class="tp" data-tpl="${x.id}" aria-pressed="${!S.own&&S.tpl===x.id}">${esc(tplText(x.id,UI,e))}</button>`).join('')}
+    <div class="tpls">${TEMPLATES.map(x=>`<button class="tp" data-tpl="${x.id}" aria-pressed="${!S.own&&S.tpl===x.id}">${ex(tplText(x.id,UI,e))}</button>`).join('')}
       <button class="tp own" id="ownBtn" aria-pressed="${S.own}">${t('own')}</button></div>
     <div id="ownBox" class="${S.own?'':'hide'}"><textarea id="msg" maxlength="${MSG_MAX}" placeholder="${esc(t('ownPh'))}">${esc(S.msg)}</textarea><p class="hint" id="cnt">${Array.from(S.msg).length}/${MSG_MAX}</p></div>
     <h3>${t('prevL')}</h3><div id="prev">${letterHtml(curL())}</div>`;
@@ -497,7 +509,7 @@ function maker(){
     <div class="row" style="margin-top:10px"><button class="btn green" id="peek">${t('peek')}</button><button class="btn sub" id="again">${t('again')}</button></div>`;
   }
   const nav = st<STEPS-1 ? `<div class="nav">${st>0?`<button class="btn sub" id="back">${t('back')}</button>`:''}<button class="btn main" id="next" ${canNext()?'':'disabled'}>${st===STEPS-2?t('seal'):t('next')}</button></div>` : '';
-  app.innerHTML = `<section class="panel">${bar}${body}${nav}</section>`;
+  app.innerHTML = `<section class="panel">${bar}${body}${nav}${st===0||st===STEPS-1?credit():''}</section>`;
   fitAll(app);
 
   const upd = () => { const n=$('#next'); if(n) n.disabled = !canNext(); };
@@ -530,13 +542,28 @@ function maker(){
 function toMaker(pre){ setHash(''); S = {...NEW_S(), ...(pre||{})}; maker(); scrollTo(0,0); }
 
 /* ====================== ฉากขั้วโลกเหนือ ====================== */
-const CLIP = .685, SLOT_X = .531, SLOT_W = .125, ENV_R = 326/520;
+/* ธีมฉาก: ตำแหน่งต่างๆ เป็นสัดส่วนของรูปฉาก (กว้าง x, สูง y) วัดจากรูป 1080x1920
+   จะเพิ่มธีมใหม่ (เช่น ปีใหม่) ให้เพิ่มก้อนใหม่ในนี้ แล้วเปลี่ยน THEME */
+const THEMES = {
+  christmas: {
+    scene: 'img/scene.webp',
+    slot:  {x:.58, y:.557, w:.15},                          // ช่องจดหมาย: กลาง x, เส้นขอบช่อง y, ความกว้างซองตอนลงช่อง
+    box:   {l:.435, t:.46, w:.285, h:.185},                 // ตัวตู้ (จุดแตะ + แสงเรือง)
+    sign:  {l:.50, t:.661, w:.155, h:.029},                 // ป้ายไม้ใต้ตู้ (เขียนชื่อคนรับ)
+    ground: .762,                                           // ระดับทางเรืองแสงที่คนส่งเดิน
+    stop:   .47                                             // คนส่งหยุดให้ขอบขวาอยู่ตรงนี้
+  }
+};
+const THEME = THEMES.christmas;
+const CLIP = THEME.slot.y, SLOT_X = THEME.slot.x, SLOT_W = THEME.slot.w, ENV_R = 326/520;
+const pc = v => (v*100).toFixed(2)+'%';
+const box = b => `left:${pc(b.l)};top:${pc(b.t)};width:${pc(b.w)};height:${pc(b.h)}`;
 function stageHtml(signText, extra){
-  return `<div class="stage" id="stage"><img class="bg" src="img/scene.webp" alt="">
-    <div class="sign">${esc(signText)}</div>
-    <button class="mb" id="mb" aria-label="${t('boxA')}" tabindex="-1"></button>
-    <div class="above"><span class="env" id="denv" aria-hidden="true"><img src="img/envelope.webp" alt=""></span><button class="env" id="renv" aria-label="${t('envA')}" disabled><img src="img/envelope.webp" alt=""></button></div>
-    <div class="tip" id="tip"></div>${extra||''}</div>`;
+  return `<div class="stage" id="stage"><img class="bg" src="${THEME.scene}" alt="">
+    <div class="sign" style="${box(THEME.sign)}">${esc(signText)}</div>
+    <button class="mb" id="mb" style="${box(THEME.box)}" aria-label="${t('boxA')}" tabindex="-1"></button>
+    <div class="above" style="height:${pc(CLIP)}"><span class="env" id="denv" aria-hidden="true"><img src="img/envelope.webp" alt=""></span><button class="env" id="renv" aria-label="${t('envA')}" disabled><img src="img/envelope.webp" alt=""></button></div>
+    <span class="env fenv" id="fenv" aria-hidden="true"><img src="img/envelope.webp" alt=""></span><div class="tip" id="tip"></div>${extra||''}</div>`;
 }
 const geo = st => { const r = st.getBoundingClientRect(); return {W:r.width, H:r.height}; };
 const loadImg = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(im); im.src = src; });
@@ -549,28 +576,47 @@ function confetti(stage){
 }
 /* คนส่งวิ่งผ่านจอ แล้วโยนซองลงช่องตู้ */
 async function deliver(stage, C){
-  const {W,H} = geo(stage), cw = W*C.w/100;
-  const car = document.createElement('div'); car.className = 'car ' + C.move; car.style.width = cw+'px';
+  const {W,H} = geo(stage);
+  const car = document.createElement('div'); car.className = 'car ' + C.move;
   car.innerHTML = `<img src="${C.img}" alt="">`; stage.appendChild(car);
   const im = car.querySelector('img'); if(!im.complete) await new Promise(r=>{ im.onload=im.onerror=r; });
-  const ch = car.offsetHeight || cw*.7;
-  const y = C.fly ? H*C.y - ch/2 : H*.585 - ch;
+  const ratio = (im.naturalWidth && im.naturalHeight) ? im.naturalWidth/im.naturalHeight : 1.4;
+  const ch = H*C.h, cw = ch*ratio;
+  car.style.width = cw+'px';
+  const y = (C.fly ? H*C.fb : H*THEME.ground) - ch;              // เท้า/ล้อแตะทางเรืองแสง
   car.style.top = y+'px';
-  const dur = TT(C.ms), x0 = -cw-12, x1 = W+12;
-  car.animate([{transform:`translateX(${x0}px)`},{transform:`translateX(${x1}px)`}], {duration:dur, easing:'linear', fill:'forwards'});
-  setTimeout(() => car.remove(), dur+60);
-  const hx = W*.42, frac = Math.min(.9, Math.max(.1, (hx - C.hand[0]*cw - x0) / (x1 - x0)));
-  await wait(dur*frac);
-  const e = stage.querySelector('#denv'), w0 = Math.max(W*.07, cw*C.ew), h0 = w0*ENV_R, w1 = W*SLOT_W, h1 = w1*ENV_R, sx = W*SLOT_X, cy = H*CLIP;
-  const fy = y + C.hand[1]*ch;
-  e.style.opacity = 1;
-  await e.animate([
-    {left:(hx-w0/2)+'px', top:(fy-h0/2)+'px', width:w0+'px', transform:'rotate(-14deg)', offset:0, easing:'cubic-bezier(.35,0,.75,1)'},
-    {left:(sx-w1/2)+'px', top:(cy-h1-3)+'px', width:w1+'px', transform:'rotate(0deg)', offset:.72, easing:'ease-in'},
-    {left:(sx-w1/2)+'px', top:(cy+3)+'px', width:w1+'px', transform:'rotate(0deg)', offset:1}
-  ], {duration:TT(1150), fill:'forwards'}).finished;
-  e.style.opacity = 0;
-  await wait(TT(Math.max(0, dur*(1-frac) - 1150) * .4));
+  const x0 = -cw-12, xs = W*THEME.stop - cw;               // หยุดหน้าตู้
+  const go = (a,b) => [{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}];
+  const xm = x0 + (xs-x0)*.45;
+  const path = C.late
+    ? [{transform:`translateX(${x0}px)`},{transform:`translateX(${xm}px)`,offset:.35},{transform:`translateX(${xm}px)`,offset:.62},{transform:`translateX(${xs}px)`}]
+    : go(x0, xs);
+  await car.animate(path, {duration:TT(C.ms), easing:C.late?'linear':'cubic-bezier(.2,.6,.4,1)', fill:'forwards'}).finished;
+  if(!stage.isConnected) return;
+  car.classList.add('stop');
+  await wait(TT(250));
+  /* ซองหลุดจากมือ: เจาะรูตรงซองบนรูป แล้วปล่อยซองจริงบินจากจุดเดียวกัน */
+  const [ex1,ey1,ex2,ey2] = C.env, pad = .01;
+  const hole = `${ex1-pad} ${ey1-pad}, ${ex2+pad} ${ey1-pad}, ${ex2+pad} ${ey2+pad}, ${ex1-pad} ${ey2+pad}, ${ex1-pad} ${ey1-pad}`.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,a,b)=>`${(Math.min(1.02,Math.max(-.02,+a))*100).toFixed(1)}% ${(Math.min(1.02,Math.max(-.02,+b))*100).toFixed(1)}%`);
+  im.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${hole})`;
+  const w0 = (ex2-ex1)*cw, h0 = w0*ENV_R, l0 = xs + ex1*cw, t0 = y + ((ey1+ey2)/2)*ch - h0/2;
+  const w1 = W*SLOT_W, h1 = w1*ENV_R, sx = W*SLOT_X, cy = H*CLIP, peak = Math.min(t0, cy-h1) - H*.015;
+  const f = stage.querySelector('#fenv');
+  f.style.opacity = 1;
+  await f.animate([
+    {left:l0+'px', top:t0+'px', width:w0+'px', transform:'rotate(-6deg)', offset:0, easing:'ease-out'},
+    {left:((l0+sx-w1/2)/2)+'px', top:peak+'px', width:((w0+w1)/2)+'px', transform:'rotate(-2deg)', offset:.5, easing:'ease-in'},
+    {left:(sx-w1/2)+'px', top:(cy-h1-2)+'px', width:w1+'px', transform:'rotate(0deg)', offset:1}
+  ], {duration:TT(800), fill:'forwards'}).finished;
+  f.style.opacity = 0;
+  const e = stage.querySelector('#denv'); e.style.opacity = 1;
+  const into = e.animate([{left:(sx-w1/2)+'px', top:(cy-h1-2)+'px', width:w1+'px'},{left:(sx-w1/2)+'px', top:(cy+2)+'px', width:w1+'px'}], {duration:TT(350), easing:'ease-in', fill:'forwards'});
+  /* คนส่งหันกลับ เดินออกไปทางซ้าย */
+  car.classList.remove('stop');
+  car.animate([{transform:`translateX(${xs}px) scaleX(-1)`, opacity:1},{transform:`translateX(${x0}px) scaleX(-1)`, opacity:0}], {duration:TT(1500), easing:'ease-in', fill:'forwards'})
+    .finished.then(() => car.remove());
+  await into.finished; e.style.opacity = 0;
+  await wait(TT(250));
 }
 /* ซองลอยขึ้นจากช่องตู้ มาหยุดกลางจอ */
 async function riseUp(stage){
@@ -599,7 +645,7 @@ function bad(){
 let opened = false, RS = {ans:0, url:'', iname:''};
 function readLetter(L, skip){
   const C = byId(CARRIERS,L.car), li = LI();
-  app.innerHTML = stageHtml(LT[L.lang].sign(L.santa),
+  app.innerHTML = stageHtml(L.santa,
     skip ? '' : `<div class="cover" id="cover"><div><img src="${C.img}" alt=""><h2>${esc(t('coverH',L.santa))}</h2><p>${esc(t('coverP',C.name[li]))}</p><button class="btn main" id="go" style="min-width:180px">${t('go')}</button></div></div>`) + `<div id="out"></div>`;
   fitAll(app);
   const stage = $('#stage'), tip = x => { const el=$('#tip'); if(el) el.textContent = x; };
@@ -626,7 +672,7 @@ function showLetter(L, skip){
     ${shopBlock(it, it.own)}
     <div class="by"><img src="${C.img}" alt=""><span>${esc(t('by',C.name[li]))}${C.note?`<br>${esc(C.note[li])}`:''}</span></div>
     <h3>${t('ansH')}</h3>
-    <div class="ans">${ANSWERS.map(a=>`<button data-ans="${a.id}" aria-pressed="${RS.ans===a.id}"><img src="${a.img}" alt=""><span><b>${esc(a.word[li])}</b><small>${esc(a.line[li])}</small></span></button>`).join('')}</div>
+    <div class="ans">${ANSWERS.map(a=>`<button data-ans="${a.id}" aria-pressed="${RS.ans===a.id}"><img src="${a.img}" alt=""><span><b>${ex(a.word[li])}</b><small>${ex(a.line[li])}</small></span></button>`).join('')}</div>
     <div id="att" class="${RS.ans?'':'hide'}"><label for="rurl" id="attL">${RS.ans===3?t('attLmk'):t('attL')}</label>
       <input type="url" id="rurl" inputmode="url" autocomplete="off" placeholder="${esc(t('urlPh'))}" value="${esc(RS.url)}"><p class="warn" id="rmsg"></p>
       <label for="rname">${t('inameL')}</label><input type="text" id="rname" maxlength="30" autocomplete="off" placeholder="${esc(t('inamePh'))}" value="${esc(RS.iname)}">
@@ -661,7 +707,7 @@ function showLetter(L, skip){
 
 /* ====================== หนูอ่านคำตอบของซานต้า ====================== */
 function readReply(R, skip){
-  app.innerHTML = stageHtml(LT[R.lang].kid(R.me), `<img class="santa ${skip?'on':''}" id="santa" src="img/santa.webp" alt="${esc(t('santaRead'))}">`) + `<div id="out"></div>`;
+  app.innerHTML = stageHtml(R.me, `<img class="santa ${skip?'on':''}" id="santa" src="img/santa.webp" alt="${esc(t('santaRead'))}">`) + `<div id="out"></div>`;
   fitAll(app);
   const stage = $('#stage'), tip = x => { const el=$('#tip'); if(el) el.textContent = x; };
   if(skip){ showReply(R, true); return; }
@@ -679,7 +725,7 @@ function showReply(R, skip){
   out.innerHTML = `<section class="panel ${skip?'':'reveal'}" id="rv"><h2>${esc(t('replied',R.santa))}</h2>
     ${replyHtml(R)}
     ${R.item ? `<h3>${t('attached')}</h3>${wishCard(R.item, t('fromShop',R.item.shop))}${shopBlock(R.item, true)}` : ''}
-    <div class="nav"><button class="btn green" id="again2">${t('writeAgain')}</button></div></section>`;
+    <div class="nav"><button class="btn green" id="again2">${t('writeAgain')}</button></div>${credit()}</section>`;
   fitAll(out); bindShop(out);
   $('#again2').onclick = () => toMaker({santa:R.santa, me:R.me, e:R.e});
   if(!skip) $('#rv').scrollIntoView({behavior:RM?'auto':'smooth', block:'start'});
