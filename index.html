@@ -256,7 +256,7 @@ const MSG_MAX = 90;
 /* คำตอบของซานต้า (รูปตราไม่มีตัวหนังสือ โค้ดเขียนคำให้) */
 const ANSWERS = [
   {id:1, img:'img/stamp-yes.webp', word:['จัดให้!','YES!'], col:'#1f7a4a',
-   line:['ซานต้าได้รับจดหมายแล้ว ปีนี้หนูเป็นเด็กดีจริงๆ ซานต้าจัดให้! ส่งที่อยู่มาเลย!','Santa got your letter. You really were good this year. Consider it done! Send me your address!']},
+   line:['ซานต้าได้รับจดหมายแล้ว ปีนี้หนูเป็นเด็กดีจริงๆ จัดให้! ตามที่ขอเลย','Santa got your letter. You really were good this year. Wish granted!']},
   {id:2, img:'img/stamp-maybe.webp', word:['ขอคิดก่อน','MAYBE'], col:'#b8860b',
    line:['ซานต้าอ่านแล้วนะ ขอเปิดสมุดรายชื่อเด็กดีเช็กอีกรอบก่อน','Santa read it! Checking the nice list one more time first.']},
   {id:3, img:'img/stamp-makeup.webp', word:['ง้อก่อน','MAKE UP'], col:'#c62a35',
@@ -333,7 +333,7 @@ const BASE = location.origin + location.pathname;
 /* นับเหตุการณ์แบบไม่มีชื่อหรือข้อความ */
 const track = name => { try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:name, title:name, event:true}); }catch(e){} };
 /* ไม่ให้ตัดคำไทยกลางคำ (เช่น ซาน/ต้า) */
-const KEEP = ['ซานต้า','วันหยุด','อาทิตย์','ตื่นสาย','อ้อมกอด','ไข่มุก','ล้างจาน','หมูกระทะ','ของขวัญ','เด็กดี','ที่อยู่','จัดให้','ขอคิดก่อน','ง้อก่อน','รายชื่อ','ปีหน้า','ปีนี้','ใจดี','ชิ้นเดียว','ทั้งปี','แก้ตัว','ว่ากัน','อีกรอบ','ได้รับ','จดหมาย','ทำงาน','งอแง','สัญญา','บอกทุกคน','ที่สุด','ในโลก','เหนื่อย','โอกาส','เปิดสมุด','เช็ก','ได้ไหม','หน่อย','ใจดี'];
+const KEEP = ['ซานต้า','ตามที่ขอเลย','วันหยุด','อาทิตย์','ตื่นสาย','อ้อมกอด','ไข่มุก','ล้างจาน','หมูกระทะ','ของขวัญ','เด็กดี','ที่อยู่','จัดให้','ขอคิดก่อน','ง้อก่อน','รายชื่อ','ปีหน้า','ปีนี้','ใจดี','ชิ้นเดียว','ทั้งปี','แก้ตัว','ว่ากัน','อีกรอบ','ได้รับ','จดหมาย','ทำงาน','งอแง','สัญญา','บอกทุกคน','ที่สุด','ในโลก','เหนื่อย','โอกาส','เปิดสมุด','เช็ก','ได้ไหม','หน่อย','ใจดี'];
 const KEEP_RE = new RegExp([...new Set(KEEP)].sort((a,b)=>b.length-a.length).join('|'),'g');
 const nw = h => String(h).replace(KEEP_RE, m=>`<span class="nw">${m}</span>`);
 const ex = s => nw(esc(s));
