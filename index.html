@@ -182,6 +182,9 @@ h3.gh{margin:14px 0 8px}
 .nw{white-space:nowrap}
 .cardov{position:fixed;inset:0;z-index:60;background:#050b1e;overflow:auto;padding:16px;display:flex;align-items:flex-start;justify-content:center}
 .cardbox{max-width:420px;width:100%;text-align:center}
+.cardwait{padding:40vh 0 0;color:#fff7ea;font-weight:700}
+.gauge{height:12px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:12px auto 0;max-width:260px}
+.gauge i{display:block;height:100%;width:5%;background:linear-gradient(90deg,#f2c14e,#d3303c);border-radius:99px;transition:width .3s}
 .cardbox img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;box-shadow:0 8px 30px #000a;-webkit-touch-callout:default}
 .cardbox p{color:#fff7ea;font-weight:700;margin:12px 0}
 .pvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
@@ -719,11 +722,15 @@ function wrapText(g, text, maxW, maxLines){
   if(lines.length > maxLines){ lines.length = maxLines; lines[maxLines-1] = lines[maxLines-1].replace(/.{0,2}$/,'…'); }
   return lines;
 }
-async function makeCard(R, carId){
+async function makeCard(R, carId, step){
+  step = step || (()=>{}); step(.1);
   const T = LT[R.lang], li = R.lang==='en' ? 1 : 0, A = byId(ANSWERS,R.ans), C = carId ? byId(CARRIERS,carId) : null;
   const pick = R.gift ? PICKS.find(p => p.name.includes(R.gift) || p.say.includes(R.gift)) : null;
   const [bg, st, gi, ci] = await Promise.all([THEME.scene, A.img, pick && pick.img, C && C.img].map(x => x ? loadImg(x) : null));
-  try{ await Promise.all([document.fonts.load('700 60px Mali','ซานต้า Aa'), document.fonts.load('600 40px Mali','ซานต้า Aa')]); }catch(e){}
+  step(.35);
+  /* รอฟอนต์ไม่เกิน 1.5 วิ ถ้าเน็ตช้าก็ใช้ฟอนต์สำรองไปก่อน */
+  try{ await Promise.race([Promise.all([document.fonts.load('700 60px Mali','ซานต้า Aa'), document.fonts.load('600 40px Mali','ซานต้า Aa')]), wait(1500)]); }catch(e){}
+  step(.5);
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), F = (w,px) => `${w} ${px}px Mali, "Noto Sans Thai", sans-serif`;
   g.fillStyle = '#0b1638'; g.fillRect(0,0,W,H);
@@ -759,34 +766,59 @@ async function makeCard(R, carId){
     g.drawImage(ci, W/2-cw/2-150, cy, cw, chh); g.fillStyle = '#fff7ea'; g.font = F(600,40); g.textAlign = 'left'; g.fillText(T.cBy(C.name[li]), W/2-20, 1660); g.textAlign = 'center'; }
   g.fillStyle = '#fff7ea'; g.font = F(700,44); g.fillText('I Wish ✉ hewhewstudio.github.io/iwish', W/2, 1810);
   g.fillStyle = '#d7e1ff'; g.font = F(600,36); g.fillText(T.cMade, W/2, 1866);
+  step(.75);
   return c;
+}
+/* ทำการ์ดเป็นไฟล์ JPEG (เร็วและเล็กกว่า PNG มาก) เก็บไว้ใช้ซ้ำตามรหัสคำตอบ */
+const cardCache = new Map();
+function buildCard(R, carId, code, step){
+  const key = code + '|' + (carId||0);
+  if(cardCache.has(key)){ const e = cardCache.get(key); if(step) e.subs.push(step), step(e.last); return e.p; }
+  const e = {subs: step ? [step] : [], last: 0};
+  const go = v => { e.last = v; e.subs.forEach(f => f(v)); };
+  e.p = (async () => {
+    const c = await makeCard(R, carId, go);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
+    go(1);
+    return {blob, url: URL.createObjectURL(blob)};
+  })();
+  e.p.catch(() => cardCache.delete(key));
+  cardCache.set(key, e);
+  return e.p;
+}
+/* เตรียมการ์ดไว้ก่อนตอนเครื่องว่าง (หลังรู้คำตอบแล้ว) */
+let preT = 0;
+function preCard(R, carId, code){
+  clearTimeout(preT);
+  preT = setTimeout(() => { const run = () => buildCard(R, carId, code).catch(()=>{}); (window.requestIdleCallback || (f => setTimeout(f, 50)))(run, {timeout: 2000}); }, 700);
 }
 const cardBtn = () => `<div class="nav"><button class="btn sub wide" data-card>${t('cardBtn')}</button></div>`;
 const IN_LINE = /\bLine\//i.test(navigator.userAgent);
-/* ทำการ์ดแล้วโชว์ในหน้าต่าง: แชร์ / บันทึก / ใน LINE ให้เปิดในเบราว์เซอร์ (LINE โหลดไฟล์ไม่ได้) */
+/* โชว์หน้าต่างการ์ด: ระหว่างทำมีแถบความคืบหน้า เสร็จแล้วมีปุ่มแชร์ / บันทึก / ใน LINE ให้เปิดในเบราว์เซอร์ (LINE โหลดไฟล์ไม่ได้) */
 async function openCard(R, carId, code){
-  const c = await makeCard(R, carId);
-  const url = c.toDataURL('image/png');
-  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const ov = document.createElement('div'); ov.className = 'cardov';
+  ov.innerHTML = `<div class="cardbox"><div class="cardwait"><p>${t('cardMaking')}</p><div class="gauge"><i></i></div></div></div>`;
+  ov.onclick = e => { if(e.target === ov || e.target.closest('[data-x]')) ov.remove(); };
+  document.body.appendChild(ov);
+  const bar = ov.querySelector('.gauge i');
+  const done = await buildCard(R, carId, code, v => { if(bar) bar.style.width = Math.round(v*100) + '%'; });
+  if(!ov.isConnected) return;
   track('card-saved');
-  const file = blob && typeof File === 'function' ? new File([blob], 'iwish-card.png', {type:'image/png'}) : null;
+  const file = typeof File === 'function' ? new File([done.blob], 'iwish-card.jpg', {type:'image/jpeg'}) : null;
   let canFile = false; try{ canFile = !!(file && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
   const ext = BASE + '?openExternalBrowser=1&card=1#' + code;
-  const ov = document.createElement('div'); ov.className = 'cardov';
   const btns = IN_LINE
     ? `<p>${t('cardLine')}</p><div class="row"><a class="btn main" href="${esc(ext)}">${t('cardExt')}</a><button class="btn sub" data-x>${t('close')}</button></div>`
-    : `${canFile ? '' : `<p>${t('cardHold')}</p>`}<div class="row">${canFile ? `<button class="btn main" data-sh>${t('cardShare')}</button>` : ''}<a class="btn ${canFile?'sub':'main'}" download="iwish-card.png" href="${url}">${t('cardDl')}</a><button class="btn sub" data-x>${t('close')}</button></div>`;
-  ov.innerHTML = `<div class="cardbox"><img src="${url}" alt="">${btns}</div>`;
-  ov.onclick = e => { if(e.target === ov || e.target.closest('[data-x]')) ov.remove(); };
+    : `${canFile ? '' : `<p>${t('cardHold')}</p>`}<div class="row">${canFile ? `<button class="btn main" data-sh>${t('cardShare')}</button>` : ''}<a class="btn ${canFile?'sub':'main'}" download="iwish-card.jpg" href="${done.url}">${t('cardDl')}</a><button class="btn sub" data-x>${t('close')}</button></div>`;
+  ov.querySelector('.cardbox').innerHTML = `<img src="${done.url}" alt="">${btns}`;
   const sh = ov.querySelector('[data-sh]');
   if(sh) sh.onclick = async () => { try{ await navigator.share({files:[file], title:t('title')}); }catch(e){} };
-  document.body.appendChild(ov);
 }
 function bindCard(root, getR, carId, getCode){
   root.querySelectorAll('[data-card]').forEach(b => b.onclick = async () => {
-    const label = b.textContent; b.disabled = true; b.textContent = t('cardMaking');
-    try{ await openCard(getR(), carId, getCode()); }catch(e){ console.error(e); }
-    finally{ b.disabled = false; b.textContent = label; }
+    b.disabled = true;
+    try{ await openCard(getR(), carId, getCode()); }catch(e){ console.error(e); document.querySelector('.cardov')?.remove(); }
+    finally{ b.disabled = false; }
   });
 }
 function confetti(stage){
@@ -930,7 +962,7 @@ function showLetter(L, skip){
     const R = {ans:RS.ans, e:L.e, lang:L.lang, santa:L.santa, me:L.me, gift:it.name, iname:c.ok?nm:'', store:c.ok?c.store:''};
     if(c.ok) R.item = {name:nm};
     o.innerHTML = `<h3>${t('replyPrev')}</h3>${replyHtml(R)}${preview ? '' : shareRow(encReply(R), LT[L.lang].lineR(L.santa, L.me)) + cardBtn() + endNote()}`;
-    fitAll(o); bindCopy(o); bindEnd(o); bindCard(o, () => R, L.car, () => encReply(R));
+    fitAll(o); bindCopy(o); bindEnd(o); bindCard(o, () => R, L.car, () => encReply(R)); preCard(R, L.car, encReply(R));
   };
   app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
     if(!RS.ans && !preview) track('reply-made');
@@ -972,7 +1004,7 @@ function showReply(R, skip){
     ${cardBtn()}
     ${R.item ? `<h3>${t('attached')}</h3>${wishCard(R.item, t('fromShop',R.item.shop))}${shopBlock(R.item, true)}` : ''}
     <div class="nav"><button class="btn green" id="again2">${t('writeAgain')}</button></div>${endNote()}</section>`;
-  fitAll(out); bindShop(out); bindEnd(out); bindCard(out, () => R, 0, () => curCode); moreHint();
+  fitAll(out); bindShop(out); bindEnd(out); bindCard(out, () => R, 0, () => curCode); preCard(R, 0, curCode); moreHint();
   $('#again2').onclick = () => toMaker({santa:R.santa, me:R.me, e:R.e});
   if(!skip) $('#rv').scrollIntoView({behavior:RM?'auto':'smooth', block:'start'});
 }
