@@ -1026,7 +1026,7 @@ addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash
 function applyUI(){
   document.documentElement.lang = UI;
   document.title = t('title');
-  $('#hTitle').textContent = t('title');
+  $('#hTitle').innerHTML = ex(t('title'));
   $('#foot').textContent = t('foot');
   document.querySelectorAll('.langsw [data-ui]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ui===UI ? 'true' : 'false'));
 }
