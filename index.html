@@ -128,6 +128,8 @@ h3.gh{margin:14px 0 8px}
 .ans button img{width:52px;height:52px;flex:none}
 .ans button b{display:block;font-size:17px}
 .ans button small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+.pvans button{cursor:default;opacity:.6}
+.pvnote{margin:0 0 8px}
 .ans button[aria-pressed=true]{border-color:var(--red);background:#fff1ee}
 /* ฉากขั้วโลกเหนือ */
 .stage{--sw:min(100vw,520px,calc((100vh - 64px)*.5625));--sw:min(100vw,520px,calc((100svh - 64px)*.5625));position:relative;width:var(--sw);aspect-ratio:9/16;margin:0 0 12px calc(50% - var(--sw)/2);overflow:hidden;background:#0b1638;container-type:inline-size;-webkit-user-select:none;user-select:none}
@@ -215,14 +217,14 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
    จะสลับลำดับที่แสดงก็ได้ เพิ่มของใหม่ให้ใช้ id ใหม่ที่ไม่ซ้ำ (1-250)
    ===================================================================== */
 
-/* ของยอดฮิต: url = ลิงก์ร้าน (เว้นว่าง = ไม่มีปุ่มไปร้าน), aff:true = ลิงก์นายหน้า จะขึ้นบรรทัดแจ้งให้เอง
+/* ของยอดฮิต: ไม่ใส่ลิงก์ร้านแล้ว (เลิกใช้ลิงก์นายหน้า) / url = ลิงก์ร้าน (เว้นว่าง = ไม่มีปุ่มไปร้าน), aff:true = ลิงก์นายหน้า จะขึ้นบรรทัดแจ้งให้เอง
    say = ชื่อที่ใช้ในประโยคจดหมาย */
 const PICKS = [
   /* id 1 และ 4 เลิกให้เลือกแล้ว (hide) แต่ลิงก์เก่ายังเปิดได้ ห้ามเปลี่ยนเลข id */
-  {id:1, hide:true, grp:'big', name:['PS5','PS5'], say:['PS5','a PS5'], img:'img/pick-ps5.webp', url:'https://s.shopee.co.th/4LLy86UC9T', aff:true},
-  {id:2, name:['iPhone Pro Max รุ่นล่าสุด','Latest iPhone Pro Max'], say:['iPhone Pro Max รุ่นล่าสุด','the latest iPhone Pro Max'], grp:'big', img:'img/pick-iphone.webp', url:'https://s.shopee.co.th/6fjszMJC6r', aff:true},
-  {id:3, name:['Nintendo Switch 2','Nintendo Switch 2'], say:['Nintendo Switch 2','a Nintendo Switch 2'], grp:'big', img:'img/pick-switch2.webp', url:'https://s.shopee.co.th/4fyoWpvn34', aff:true},
-  {id:4, hide:true, grp:'big', name:['เก้าอี้นวด','Massage chair'], say:['เก้าอี้นวด','a massage chair'], img:'img/pick-massage-chair.webp', url:'https://s.shopee.co.th/9fNUTwunD2', aff:true},
+  {id:1, hide:true, grp:'big', name:['PS5','PS5'], say:['PS5','a PS5'], img:'img/pick-ps5.webp'},
+  {id:2, name:['iPhone Pro Max รุ่นล่าสุด','Latest iPhone Pro Max'], say:['iPhone Pro Max รุ่นล่าสุด','the latest iPhone Pro Max'], grp:'big', img:'img/pick-iphone.webp'},
+  {id:3, name:['Nintendo Switch 2','Nintendo Switch 2'], say:['Nintendo Switch 2','a Nintendo Switch 2'], grp:'big', img:'img/pick-switch2.webp'},
+  {id:4, hide:true, grp:'big', name:['เก้าอี้นวด','Massage chair'], say:['เก้าอี้นวด','a massage chair'], img:'img/pick-massage-chair.webp'},
   /* หมวด "ขอแค่นี้เอง": ใช้อีโมจิ ไม่มีลิงก์ร้าน */
   {id:5, grp:'small', emo:'🥓', name:['หมูกระทะ 1 มื้อ','Thai BBQ pork dinner'], say:['หมูกระทะ 1 มื้อ','a Thai BBQ pork dinner']},
   {id:6, grp:'small', emo:'🧋', name:['ชานมไข่มุกหวาน 100%','Bubble tea, 100% sweet'], say:['ชานมไข่มุกหวาน 100%','a 100%-sweet bubble tea']},
@@ -276,7 +278,7 @@ const SHOPS = [
 
 /* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', gSmall:'ขอแค่นี้เอง', gBig:'ฝันให้ไกล', giftH:'ของที่อยากได้', skip:'ข้าม ›', trust:'เกมขอของขวัญเล่นกับเพื่อน ฟรี ไม่ต้องสมัคร ไม่ต้องซื้อจริง', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardDl:'ดาวน์โหลดรูป', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', pvAns:'ตรงนี้ซานต้าเป็นคนกดตอบ ตอนนี้แค่ให้ดูว่ามีคำตอบแบบไหน', gSmall:'ขอแค่นี้เอง', gBig:'ฝันให้ไกล', giftH:'ของที่อยากได้', skip:'ข้าม ›', trust:'เกมขอของขวัญเล่นกับเพื่อน ฟรี ไม่ต้องสมัคร ไม่ต้องซื้อจริง', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardDl:'ดาวน์โหลดรูป', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
   s0h:'ปีนี้อยากขอของขวัญจากใคร?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'พิมพ์ชื่อเพื่อน', phM:'พิมพ์ชื่อเรา', preS:'ซานต้า', preM:'หนู',
   s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
   urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
@@ -291,7 +293,7 @@ const TX = {
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
   ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
   writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะที่ไหนก็ได้เพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
- en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', gSmall:'Just a little thing', gBig:'Dream big', giftH:'The wish', skip:'Skip ›', trust:'A gift-wish game to play with friends. Free, no sign-up, no real purchase needed.', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardDl:'Download image', close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
+ en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', pvAns:'Santa picks the answer here. This is just a look at the choices.', gSmall:'Just a little thing', gBig:'Dream big', giftH:'The wish', skip:'Skip ›', trust:'A gift-wish game to play with friends. Free, no sign-up, no real purchase needed.', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardDl:'Download image', close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
   s0h:'Who do you want a gift from this year?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:"Type your friend's name", phM:'Type your name', preS:'Santa', preM:'',
   s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
   urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
@@ -900,21 +902,24 @@ function showLetter(L, skip){
     ${letterHtml(L)}
     <div class="by"><img src="${C.img}" alt=""><span>${esc(t('by',C.name[li]))}${C.note?`<br>${esc(C.note[li])}`:''}</span></div>
     <h3>${t('ansH')}</h3>
-    <div class="ans">${ANSWERS.map(a=>`<button data-ans="${a.id}" aria-pressed="${RS.ans===a.id}"><img src="${a.img}" alt=""><span><b>${ex(a.word[li])}</b><small>${ex(a.line[li])}</small></span></button>`).join('')}</div>
-    <div id="att" class="${RS.ans?'':'hide'}"><label for="rurl" id="attL">${RS.ans===3?t('attLmk'):t('attL')}</label>
+    ${preview ? `<p class="small pvnote">${t('pvAns')}</p><div class="ans pvans">${ANSWERS.map(a=>`<button type="button" disabled aria-disabled="true"><img src="${a.img}" alt=""><span><b>${ex(a.word[li])}</b><small>${ex(a.line[li])}</small></span></button>`).join('')}</div>` :
+    `<div class="ans">${ANSWERS.map(a=>`<button data-ans="${a.id}" aria-pressed="${RS.ans===a.id}"><img src="${a.img}" alt=""><span><b>${ex(a.word[li])}</b><small>${ex(a.line[li])}</small></span></button>`).join('')}</div>`}
+    <div id="att" class="${RS.ans===3 && !preview?'':'hide'}"><label for="rurl" id="attL">${RS.ans===3?t('attLmk'):t('attL')}</label>
       <input type="url" id="rurl" inputmode="url" autocomplete="off" placeholder="${esc(t('urlPh'))}" value="${esc(RS.url)}"><p class="warn" id="rmsg"></p>
       <label for="rname">${t('inameL')}</label><input type="text" id="rname" maxlength="30" autocomplete="off" placeholder="${esc(t('inamePh'))}" value="${esc(RS.iname)}">
       <p class="where">${t('where')}</p></div>
-    <div id="ansOut"></div>
-    ${it.emo ? '' : `<h3>${t('giftH')}</h3>${wishCard(it, it.own ? t('fromShop',it.shop) : '')}${shopBlock(it, it.own)}`}
+    ${preview ? '' : '<div id="ansOut"></div>'}
+    ${(it.emo || !it.url) ? '' : `<h3>${t('giftH')}</h3>${wishCard(it, it.own ? t('fromShop',it.shop) : '')}${shopBlock(it, it.own)}`}
     ${preview ? `<div class="nav"><button class="btn main wide" data-pvback>${t('pvBack')}</button></div>` : `<div class="nav"><button class="btn sub wide" id="mk">${t('writeMine')}</button></div>`}</section>`;
   fitAll(out); bindShop(out); bindEnd(out); moreHint();
   const outUpd = () => {
-    const o = $('#ansOut'), c = checkUrl(RS.url), m = $('#rmsg');
+    if(preview) return;
+    /* แนบลิงก์ได้เฉพาะคำตอบ ง้อก่อน */
+    const mk = RS.ans===3, o = $('#ansOut'), c = mk ? checkUrl(RS.url) : {}, m = $('#rmsg');
     m.className = c.ok ? 'okt' : 'warn'; m.textContent = c.ok ? t('urlOk',c.shop) : (c.err ? t(c.err) : '');
     if(!RS.ans){ o.innerHTML = ''; return; }
     const nm = cleanS(RS.iname,30);
-    if(RS.url.trim() && !c.ok){ o.innerHTML = `<p class="warn">${t('attFix')}</p>`; return; }
+    if(mk && RS.url.trim() && !c.ok){ o.innerHTML = `<p class="warn">${t('attFix')}</p>`; return; }
     if(c.ok && !nm){ o.innerHTML = `<p class="warn">${t('attNeed')}</p>`; return; }
     const R = {ans:RS.ans, e:L.e, lang:L.lang, santa:L.santa, me:L.me, gift:it.name, iname:c.ok?nm:'', store:c.ok?c.store:''};
     if(c.ok) R.item = {name:nm};
@@ -925,11 +930,13 @@ function showLetter(L, skip){
     if(!RS.ans && !preview) track('reply-made');
     RS.ans = +b.dataset.ans;
     app.querySelectorAll('[data-ans]').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
-    $('#att').classList.remove('hide'); $('#attL').textContent = RS.ans===3 ? t('attLmk') : t('attL');
+    $('#att').classList.toggle('hide', RS.ans!==3); $('#attL').textContent = t('attLmk');
     outUpd();
   });
+  if(!preview){
   $('#rurl').oninput = e => { RS.url = e.target.value; outUpd(); };
   $('#rname').oninput = e => { RS.iname = e.target.value; outUpd(); };
+  }
   outUpd();
   const mk=$('#mk'); if(mk) mk.onclick = () => toMaker({me:L.santa});
   bindPv(app);
