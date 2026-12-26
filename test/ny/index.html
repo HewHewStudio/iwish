@@ -268,6 +268,8 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .nyfrom{font-weight:700;text-align:right;margin:0!important}
 .nymini{position:relative;width:min(100%,270px);margin:6px auto 4px;aspect-ratio:820/1282;container-type:inline-size}
 .nymini>img{width:100%;height:100%;display:block}
+.nymini.big{width:min(100%,340px)}
+.intext.still .nyg{cursor:default}
 .nygifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
 .nygw{display:flex;flex-direction:column;align-items:stretch}
 .nyg{background:#fff;border:3px solid #eadbc6;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;color:var(--ink);cursor:pointer;text-align:center;font:inherit;line-height:1.3}
@@ -422,7 +424,7 @@ const SHOPS = [
 
 /* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', tpGo:'เริ่มเขียนจดหมายถึงซานต้า', pvAns:'ตรงนี้ซานต้าเป็นคนกดตอบ ตอนนี้แค่ให้ดูว่ามีคำตอบแบบไหน', gSmall:'ขอแค่นี้เอง', gBig:'ฝันให้ไกล', giftH:'ของที่อยากได้', skip:'ข้าม ›', trust:'เกมขอของขวัญเล่นกับเพื่อน ฟรี ไม่ต้องสมัคร ไม่ต้องซื้อจริง', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardDl:'บันทึกรูป', cardShare:'แชร์รูป', cardExt:'เปิดใน Chrome / Safari', cardLine:'ใน LINE บันทึกรูปไม่ได้ กดปุ่มนี้เพื่อเปิดหน้านี้ในเบราว์เซอร์ แล้วการ์ดจะขึ้นให้บันทึกหรือแชร์', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', tpGo:'เริ่มเขียนจดหมายถึงซานต้า', pvAns:'ตรงนี้ซานต้าเป็นคนกดตอบ ตอนนี้แค่ให้ดูว่ามีคำตอบแบบไหน', gSmall:'ขอแค่นี้เอง', gBig:'ฝันให้ไกล', giftH:'ของที่อยากได้', skip:'ข้าม ›', trust:'เกมขอของขวัญเล่นกับเพื่อน ฟรี ไม่ต้องสมัคร ไม่ต้องซื้อจริง', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardFb:'หรือแตะ ⋯ มุมขวาบน แล้วเลือกเปิดในเบราว์เซอร์', copiedChat:'คัดลอกลิงก์แล้ว วางในแชทได้เลย', cardDl:'บันทึกรูป', cardShare:'แชร์รูป', cardExt:'เปิดใน Chrome / Safari', cardLine:'ใน LINE บันทึกรูปไม่ได้ กดปุ่มนี้เพื่อเปิดหน้านี้ในเบราว์เซอร์ แล้วการ์ดจะขึ้นให้บันทึกหรือแชร์', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
   s0h:'ปีนี้อยากขอของขวัญจากใคร?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'พิมพ์ชื่อเพื่อน', phM:'พิมพ์ชื่อเรา', preS:'ซานต้า', preM:'หนู',
   s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
   urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
@@ -437,7 +439,7 @@ const TX = {
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
   ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
   writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะที่ไหนก็ได้เพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
- en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', tpGo:'Write to Santa', pvAns:'Santa picks the answer here. This is just a look at the choices.', gSmall:'Just a little thing', gBig:'Dream big', giftH:'The wish', skip:'Skip ›', trust:'A gift-wish game to play with friends. Free, no sign-up, no real purchase needed.', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardDl:'Save image', cardShare:'Share image', cardExt:'Open in Chrome / Safari', cardLine:"LINE can't save images. Tap this to open the page in your browser, where the card will be ready to save or share.", close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
+ en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', tpGo:'Write to Santa', pvAns:'Santa picks the answer here. This is just a look at the choices.', gSmall:'Just a little thing', gBig:'Dream big', giftH:'The wish', skip:'Skip ›', trust:'A gift-wish game to play with friends. Free, no sign-up, no real purchase needed.', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardFb:'Or tap ⋯ at the top right and choose Open in browser', copiedChat:'Link copied. Paste it in the chat', cardDl:'Save image', cardShare:'Share image', cardExt:'Open in Chrome / Safari', cardLine:"LINE can't save images. Tap this to open the page in your browser, where the card will be ready to save or share.", close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
   s0h:'Who do you want a gift from this year?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:"Type your friend's name", phM:'Type your name', preS:'Santa', preM:'',
   s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
   urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
@@ -944,6 +946,8 @@ function preCard(R, carId, code){
 }
 const cardBtn = () => `<div class="nav"><button class="btn sub wide" data-card>${t('cardBtn')}</button></div>`;
 const IN_LINE = /\bLine\//i.test(navigator.userAgent);
+const IN_APP = IN_LINE || /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);   /* เบราว์เซอร์ในแอป: ดาวน์โหลดไฟล์ไม่ได้ */
+const blobData = b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); });
 /* โชว์หน้าต่างการ์ด: ระหว่างทำมีแถบความคืบหน้า เสร็จแล้วมีปุ่มแชร์ / บันทึก / ใน LINE ให้เปิดในเบราว์เซอร์ (LINE โหลดไฟล์ไม่ได้) */
 async function openCard(R, carId, code){
   const ov = document.createElement('div'); ov.className = 'cardov';
@@ -957,10 +961,12 @@ async function openCard(R, carId, code){
   const file = typeof File === 'function' ? new File([done.blob], 'iwish-card.jpg', {type:'image/jpeg'}) : null;
   let canFile = false; try{ canFile = !!(file && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
   const ext = (R.nyQ ? NYBASE : BASE) + '?openExternalBrowser=1&card=1#' + code;
-  const btns = IN_LINE
-    ? `<p>${t('cardLine')}</p><div class="row"><a class="btn main" href="${esc(ext)}">${t('cardExt')}</a><button class="btn sub" data-x>${t('close')}</button></div>`
+  const btns = IN_APP
+    ? `<p class="cardhold">${t('cardHold')}</p><div class="row">${IN_LINE ? `<a class="btn sub" href="${esc(ext)}">${t('cardExt')}</a>` : ''}<button class="btn sub" data-x>${t('close')}</button></div>${IN_LINE ? '' : `<p class="small">${t('cardFb')}</p>`}`
     : `${canFile ? '' : `<p>${t('cardHold')}</p>`}<div class="row">${canFile ? `<button class="btn main" data-sh>${t('cardShare')}</button>` : ''}<a class="btn ${canFile?'sub':'main'}" download="iwish-card.jpg" href="${done.url}">${t('cardDl')}</a><button class="btn sub" data-x>${t('close')}</button></div>`;
-  ov.querySelector('.cardbox').innerHTML = `<img src="${done.url}" alt="">${btns}`;
+  /* ในแอป LINE/FB/IG กดค้างที่รูปเพื่อบันทึกได้เมื่อรูปเป็น data: (blob: บันทึกไม่ได้) */
+  let src = done.url; if(IN_APP){ try{ src = await blobData(done.blob); }catch(e){} if(!ov.isConnected) return; }
+  ov.querySelector('.cardbox').innerHTML = `<img src="${src}" alt="">${btns}`;
   const sh = ov.querySelector('[data-sh]');
   if(sh) sh.onclick = async () => { try{ await navigator.share({files:[file], title: R.nyQ ? nt('title') : t('title')}); }catch(e){} };
 }
@@ -1358,6 +1364,14 @@ function nyGreetHtml(N){
 }
 /* อีโมจิซ้าย (ใหญ่) ข้อความขวา / มีอย่างเดียวก็อยู่กลาง */
 const nyRow = (emo, msg) => (emo||msg) ? `<div class="nyrow${emo&&msg?'':' one'}">${emo?`<span class="nyre">${NY_EMO[emo-1]}</span>`:''}${msg?`<span class="nyrq">“${esc(msg)}”</span>`:''}</div>` : '';
+/* ด้านในการ์ด: คำอวยพร + ของให้เลือก (หน้าที่คนส่งดูก่อนส่ง ใช้แบบเดียวกันแต่กดไม่ได้) */
+function nyInsideHtml(N, live){
+  const tag = live ? 'button' : 'div', dis = live ? '' : ' aria-disabled="true"';
+  return `<div class="intext withg${live?'':' still'}" style="${box(NY_TEXT)}">${nyGreetHtml(N)}
+    <div class="nyin"><p class="nyinh">${nt('pickIn')}</p>
+    <div class="nyig n${N.items.length}">${N.items.map((it,i)=>`<div class="nygw"><${tag} class="nyg" ${live?`data-g="${i}" aria-pressed="${RN.pick===i}"`:dis}>${nyIcon(it)}<b>${gname(it.name)}</b></${tag}>${N.showLink&&it.url?(live?`<a class="nylink" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">${esc(it.shop)} ↗</a>`:`<span class="nylink">${esc(it.shop)} ↗</span>`):''}</div>`).join('')}</div>
+    <${tag} class="nyg nywish" ${live?`data-g="3" aria-pressed="${RN.pick===3}"`:dis}>${nt('justWish')}</${tag}></div></div>`;
+}
 function nyCardMini(N){ return `<div class="nymini"><img src="${NYIMG.inside}" alt=""><div class="intext" style="${box(NY_TEXT)}">${nyGreetHtml(N)}</div></div>`; }
 function makerNY(){
   view = 'makerNY'; lastMaker = 'ny'; song('ny');
@@ -1384,14 +1398,13 @@ function makerNY(){
   } else {
     const N = nsN();
     body = `<h2>${nt('s3h')}</h2><p class="lead">${esc(nt('s3p',N.to))}</p>
-    ${nyCardMini(N)}
-    <div class="nygifts mini n${N.gifts.length}">${N.gifts.map((g,i)=>{ const it = nyItem(g, li, i); return `<div class="nyg">${nyIcon(it)}<b>${gname(it.name)}</b></div>`; }).join('')}</div>
+    <div class="nymini big"><img src="${NYIMG.inside}" alt="">${nyInsideHtml({...N, items: N.gifts.map((g,i) => nyItem(g, N.lang==='en'?1:0, i))}, false)}</div>
     ${shareRow(NS.code, NYL[UI].lineW(N.from, N.to), NYBASE)}
     <div class="row" style="margin-top:10px"><button class="btn green" id="nypeek">${nt('peek')}</button><button class="btn sub" id="nyagain">${nt('again')}</button></div>`;
   }
   const nav = st<NY_STEPS-1 ? `<div class="nav${st>0?' stick':''}">${st>0?`<button class="btn sub" id="back">${t('back')}</button>`:''}<button class="btn main" id="next" ${nyCanNext()?'':'disabled'}>${st===NY_STEPS-2?t('seal'):t('next')}</button></div>` : '';
   app.innerHTML = `<section class="panel nyp">${bar}${body}${nav}${st===0?credit():''}${st===NY_STEPS-1?endNote():''}</section>`;
-  fitAll(app);
+  fitAll(app); fitNY(app);
   const upd = () => { const n=$('#next'); if(n) n.disabled = !nyCanNext(); };
   [['nyto','to'],['nyfrom','from']].forEach(([id,k]) => { const e=$('#'+id); if(e){ e.oninput = () => { NS[k]=capLen(e,12); upd(); }; e.addEventListener('compositionend', () => e.oninput()); } });
   app.querySelectorAll('[data-nytpl]').forEach(b => b.onclick = () => { NS.tpl=+b.dataset.nytpl; NS.own=false; makerNY(); });
@@ -1581,10 +1594,7 @@ function nyPlay(afterOpen0, skipTo, onSkip, openFx){
 let RN = {pick:-1, emo:0, msg:''};
 function readCardNY(N, skip){
   view = 'route'; song('ny');
-  const inside = `<img src="${NYIMG.inside}" alt=""><div class="intext withg" style="${box(NY_TEXT)}">${nyGreetHtml(N)}
-    <div class="nyin"><p class="nyinh">${nt('pickIn')}</p>
-    <div class="nyig n${N.items.length}">${N.items.map((it,i)=>`<div class="nygw"><button class="nyg" data-g="${i}" aria-pressed="${RN.pick===i}" ${preview?'disabled':''}>${nyIcon(it)}<b>${gname(it.name)}</b></button>${N.showLink&&it.url?`<a class="nylink" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">${esc(it.shop)} ↗</a>`:''}</div>`).join('')}</div>
-    <button class="nyg nywish" data-g="3" aria-pressed="${RN.pick===3}" ${preview?'disabled':''}>${nt('justWish')}</button></div></div>`;
+  const inside = `<img src="${NYIMG.inside}" alt="">${nyInsideHtml(N, !preview)}`;
   app.innerHTML = pvBar(true) + nyStage(`<img src="${NYIMG.front}" alt="Happy New Year 2027">`, inside) + `<div id="out"></div>`;
   fitNY(app); bindPv(app);
   nyPlay(instant => { if(!instant){ opened = true; if(!preview) track('letter-opened'); } showCardNY(N, instant); }, skip,
@@ -1718,7 +1728,7 @@ function bindNYCard(root, Q, code){
       const url = NYBASE + '#' + code;
       if(canFile){ try{ await navigator.share({files:[file], title:nt('title')}); }catch(e){} }
       else if(navigator.share){ try{ await navigator.share({title:nt('title'), url}); }catch(e){} }
-      else { const old = b.textContent; try{ await navigator.clipboard.writeText(url); b.textContent = t('copied'); }catch(e){ b.textContent = url; } setTimeout(() => b.textContent = old, 2500); }
+      else { const old = b.textContent; try{ await navigator.clipboard.writeText(url); b.textContent = t('copiedChat'); }catch(e){ try{ const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); b.textContent = t('copiedChat'); }catch(_){ b.textContent = url; } } setTimeout(() => b.textContent = old, 3000); }
     }catch(e){ console.error(e); } finally{ b.disabled = false; }
   });
 }
