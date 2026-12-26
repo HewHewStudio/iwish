@@ -29,6 +29,27 @@ body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--sky1),var
 button,input,textarea{font:inherit}
 img{max-width:100%}
 #flakes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+/* หน้าแรก: ภาพยึดขอบล่าง ด้านบนเติมสีท้องฟ้า */
+.tpage{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;transition:opacity .35s}
+.tpage.out{opacity:0;pointer-events:none}
+.tpsel{position:absolute;left:50%;bottom:17.5%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:94%}
+.tpsel .seg{background:#01194cd9;box-shadow:0 4px 16px #0006}
+.tpsel .seg button{color:#fff7ea;padding:7px 14px;min-height:38px;font-size:14px;white-space:nowrap}
+.tpsel .seg button[aria-pressed=true]{background:#fff7ea;color:var(--red2)}
+.tpsel .soon{opacity:.6;cursor:default}
+.tpsel .soon small{font-size:11px}
+.tpsel .tphint{margin:0;background:#01194cd9;color:#fff7ea;border-radius:10px;padding:4px 10px;font-size:13px}
+.tpimg{position:relative;width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100svh*9/16));aspect-ratio:9/16;flex:none}
+.tpimg img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tpimg::after{content:'';position:absolute;left:0;right:0;top:-1px;height:16%;background:linear-gradient(var(--cbg,#01194c),transparent);pointer-events:none}
+.tpsel,.tpgo{z-index:1}
+.tpgo{position:absolute;left:50%;bottom:8.5%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(16px,4.6vw,21px);padding:14px 24px;box-shadow:0 6px 22px #0008;animation:tpPulse 2.2s ease-in-out infinite}
+@keyframes tpPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+body.oncover{overflow:hidden}
+/* หน้าแรก: แถบบนอยู่ที่เดิมเหมือนทุกหน้า (ลำโพง + ไทย|EN มุมขวาบน) แค่ซ่อนโลโก้กับชื่อ */
+body.oncover header{position:relative;z-index:45}
+body.oncover header .logo,body.oncover header h1{visibility:hidden}
+body.oncover .langsw,body.oncover .snd{background:#01194c99}
 .fl{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:12px 14px 40px}
@@ -281,7 +302,7 @@ const SHOPS = [
 
 /* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', pvAns:'ตรงนี้ซานต้าเป็นคนกดตอบ ตอนนี้แค่ให้ดูว่ามีคำตอบแบบไหน', gSmall:'ขอแค่นี้เอง', gBig:'ฝันให้ไกล', giftH:'ของที่อยากได้', skip:'ข้าม ›', trust:'เกมขอของขวัญเล่นกับเพื่อน ฟรี ไม่ต้องสมัคร ไม่ต้องซื้อจริง', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardDl:'บันทึกรูป', cardShare:'แชร์รูป', cardExt:'เปิดใน Chrome / Safari', cardLine:'ใน LINE บันทึกรูปไม่ได้ กดปุ่มนี้เพื่อเปิดหน้านี้ในเบราว์เซอร์ แล้วการ์ดจะขึ้นให้บันทึกหรือแชร์', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', tpGo:'เริ่มเขียนจดหมายถึงซานต้า', pvAns:'ตรงนี้ซานต้าเป็นคนกดตอบ ตอนนี้แค่ให้ดูว่ามีคำตอบแบบไหน', gSmall:'ขอแค่นี้เอง', gBig:'ฝันให้ไกล', giftH:'ของที่อยากได้', skip:'ข้าม ›', trust:'เกมขอของขวัญเล่นกับเพื่อน ฟรี ไม่ต้องสมัคร ไม่ต้องซื้อจริง', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardDl:'บันทึกรูป', cardShare:'แชร์รูป', cardExt:'เปิดใน Chrome / Safari', cardLine:'ใน LINE บันทึกรูปไม่ได้ กดปุ่มนี้เพื่อเปิดหน้านี้ในเบราว์เซอร์ แล้วการ์ดจะขึ้นให้บันทึกหรือแชร์', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
   s0h:'ปีนี้อยากขอของขวัญจากใคร?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'พิมพ์ชื่อเพื่อน', phM:'พิมพ์ชื่อเรา', preS:'ซานต้า', preM:'หนู',
   s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
   urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
@@ -296,7 +317,7 @@ const TX = {
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
   ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
   writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะที่ไหนก็ได้เพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
- en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', pvAns:'Santa picks the answer here. This is just a look at the choices.', gSmall:'Just a little thing', gBig:'Dream big', giftH:'The wish', skip:'Skip ›', trust:'A gift-wish game to play with friends. Free, no sign-up, no real purchase needed.', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardDl:'Save image', cardShare:'Share image', cardExt:'Open in Chrome / Safari', cardLine:"LINE can't save images. Tap this to open the page in your browser, where the card will be ready to save or share.", close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
+ en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', tpGo:'Write to Santa', pvAns:'Santa picks the answer here. This is just a look at the choices.', gSmall:'Just a little thing', gBig:'Dream big', giftH:'The wish', skip:'Skip ›', trust:'A gift-wish game to play with friends. Free, no sign-up, no real purchase needed.', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardDl:'Save image', cardShare:'Share image', cardExt:'Open in Chrome / Safari', cardLine:"LINE can't save images. Tap this to open the page in your browser, where the card will be ready to save or share.", close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
   s0h:'Who do you want a gift from this year?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:"Type your friend's name", phM:'Type your name', preS:'Santa', preM:'',
   s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
   urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
@@ -363,7 +384,7 @@ function checkMore(){
   cancelAnimationFrame(moreRaf);
   moreRaf = requestAnimationFrame(() => {
     const left = document.documentElement.scrollHeight - (scrollY + innerHeight);
-    const show = left > (moreEl.classList.contains('hide') ? 200 : 120) && !document.querySelector('.cover');
+    const show = left > (moreEl.classList.contains('hide') ? 200 : 120) && !document.querySelector('.cover, #titlePage');
     moreEl.textContent = t('more');
     const nv = document.querySelector('.nav.stick');
     moreEl.style.bottom = nv ? `calc(${nv.offsetHeight + 10}px + env(safe-area-inset-bottom))` : '';
@@ -607,9 +628,7 @@ function maker(){
   const bar = `<div class="steps">${Array.from({length:STEPS},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
   let body = '';
   if(st===0){
-    body = `<div class="themes" role="group" aria-label="${esc(t('themeL'))}"><span class="tl">${t('themeL')}</span><div class="seg"><button aria-pressed="true">${t('thXmas')}</button><button id="nyBtn" aria-disabled="true" class="soon">${t('thNy')} <small>(${t('soon')})</small></button></div></div>
-    <p class="hint hide" id="nyHint" role="status">${t('thNy')}: ${t('soon')}</p>
-    <p class="trust">${t('trust')}</p>
+    body = `<p class="trust">${t('trust')}</p>
     <h2>${t('s0h')}</h2><p class="lead">${t('s0p')}</p>
     <label for="santa">${t('santaL')}</label><div class="pre"><span class="chip">${t('preS')}</span><input type="text" id="santa" maxlength="12" autocomplete="off" placeholder="${esc(t('phS'))}" value="${esc(S.santa)}"></div>
     <label for="me">${t('meL')}</label><div class="pre">${th?`<span class="chip">${t('preM')}</span>`:''}<input type="text" id="me" maxlength="12" autocomplete="off" placeholder="${esc(t('phM'))}" value="${esc(S.me)}"></div>
@@ -681,6 +700,7 @@ function toMaker(pre){ setHash(''); S = {...NEW_S(), ...(pre||{})}; maker(); scr
    จะเพิ่มธีมใหม่ (เช่น ปีใหม่) ให้เพิ่มก้อนใหม่ในนี้ แล้วเปลี่ยน THEME */
 const THEMES = {
   christmas: { id:0,
+    cover: 'img/cover-xmas.webp', coverBg: '#01194c',      // หน้าแรก (ภาพแนวตั้ง 9:16, โลโก้อยู่ในภาพ) + สีท้องฟ้าเติมด้านบนเมื่อจอสูงกว่า
     scene: 'img/scene.webp',
     slot:  {x:.58, y:.557, w:.15},                          // ช่องจดหมาย: กลาง x, เส้นขอบช่อง y, ความกว้างซองตอนลงช่อง
     box:   {l:.435, t:.46, w:.285, h:.185},                 // ตัวตู้ (จุดแตะ + แสงเรือง)
@@ -689,7 +709,9 @@ const THEMES = {
     stop:   .47                                             // คนส่งหยุดให้ขอบขวาอยู่ตรงนี้
   }
 };
-const THEME = THEMES.christmas;
+/* ธีมเริ่มต้นของหน้าแรก: เปลี่ยนเป็น 'newyear' เมื่อมีภาพธีมปีใหม่ครบ (ลิงก์เก่าใช้ธีมตามรหัสในลิงก์) */
+const DEFAULT_THEME = 'christmas';
+const THEME = THEMES[DEFAULT_THEME];
 const CLIP = THEME.slot.y, SLOT_X = THEME.slot.x, SLOT_W = THEME.slot.w, ENV_R = 326/520;
 const pc = v => (v*100).toFixed(2)+'%';
 const box = b => `left:${pc(b.l)};top:${pc(b.t)};width:${pc(b.w)};height:${pc(b.h)}`;
@@ -905,6 +927,14 @@ function bad(){
 let opened = false, preview = false, RS = {ans:0, url:'', iname:''};
 const pvBar = () => preview ? `<div class="pvbar"><button class="btn sub" data-pvback>${t('pvBack')}</button><span>${t('pvLabel')}</span></div>` : '';
 function bindPv(root){ root.querySelectorAll('[data-pvback]').forEach(b => b.onclick = () => { preview = false; opened = false; S.step = STEPS-1; maker(); scrollTo(0,0); }); }
+/* ข้อความบนหน้าแรก (ปุ่มเริ่ม + ตัวเลือกธีม) เปลี่ยนตามภาษา */
+function tpText(){
+  const g = $('#tpGo'), sel = $('#tpSel'); if(!g || !sel) return;
+  g.textContent = t('tpGo');
+  sel.innerHTML = `<div class="seg" role="group" aria-label="${esc(t('themeL'))}"><button aria-pressed="true">${t('thXmas')}</button><button class="soon" aria-disabled="true" data-ny>${t('thNy')} <small>(${t('soon')})</small></button></div><p class="tphint hide" role="status">${t('thNy')}: ${t('soon')}</p>`;
+  const ny = sel.querySelector('[data-ny]'), h = sel.querySelector('.tphint');
+  ny.onclick = () => { h.classList.remove('hide'); clearTimeout(ny._t); ny._t = setTimeout(() => h.classList.add('hide'), 2200); };
+}
 /* ปุ่มข้ามแอนิเมชัน ไปจดหมายที่เปิดแล้วเลย */
 function addSkip(stage, go){
   const b = document.createElement('button'); b.className = 'skipb'; b.type = 'button'; b.textContent = t('skip');
@@ -1027,6 +1057,7 @@ function applyUI(){
   document.documentElement.lang = UI;
   document.title = t('title');
   $('#hTitle').innerHTML = ex(t('title'));
+  tpText();
   $('#foot').textContent = t('foot');
   document.querySelectorAll('.langsw [data-ui]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ui===UI ? 'true' : 'false'));
 }
@@ -1123,6 +1154,14 @@ if(dq && dq.kind==='s' && !dq.bad){
   curCode = ownHash; opened = true; route(ownHash, true);
   openCard(dq.R, 0, ownHash).catch(e => console.error(e));
 } else route(ownHash);
+/* หน้าแรกของธีม: เฉพาะคนเปิดหน้าเว็บเปล่าๆ (ลิงก์จดหมาย/คำตอบข้ามไปเลย) */
+if(!ownHash && THEME.cover){
+  const tp = document.createElement('div'); tp.className = 'tpage'; tp.id = 'titlePage'; tp.style.background = THEME.coverBg || '#01194c'; tp.style.setProperty('--cbg', THEME.coverBg || '#01194c');
+  tp.innerHTML = `<div class="tpimg"><img src="${THEME.cover}" alt="I Wish"><div class="tpsel" id="tpSel"></div><button class="btn main tpgo" id="tpGo"></button></div>`;
+  document.querySelector('main').appendChild(tp); document.body.classList.add('oncover');
+  tpText();
+  $('#tpGo').onclick = () => { tp.classList.add('out'); document.body.classList.remove('oncover'); scrollTo(0,0); setTimeout(() => { tp.remove(); checkMore(); }, 400); };
+}
 /* โหลดรูปขั้นต่อไปไว้ก่อนแบบเงียบๆ (คนส่ง ของขวัญ ฉาก ซอง ตรา) */
 setTimeout(async () => {
   const list = [...CARRIERS.map(c=>c.img), ...PICKS.filter(p=>p.img && !p.hide).map(p=>p.img), THEME.scene, 'img/envelope.webp', 'img/paper.webp', 'img/santa.webp', ...ANSWERS.map(a=>a.img)];
