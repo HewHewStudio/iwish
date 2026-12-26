@@ -1779,7 +1779,9 @@ async function makeCardNY(Q, step){
   const T = NYL[Q.lang], it = Q.item;
   const [bg, fr, gi] = await Promise.all([NYIMG.cover, NYIMG.frontReply, it && it.img].map(x => x ? loadImg(x) : null));
   step(.35);
-  try{ await Promise.race([Promise.all([document.fonts.load('700 60px Mali','ปีใหม่ Aa'), document.fonts.load('700 60px "Dancing Script"','Happy')]), wait(1500)]); }catch(e){}
+  /* โหลดเฉพาะตัวอักษรที่การ์ดใช้จริง (การ์ดอังกฤษไม่ต้องรอฟอนต์ไทย ซึ่งไฟล์ใหญ่ ทำให้บันทึกช้า) */
+  const used = [T.picked(Q.to), T.from(Q.to), Q.msg||'', it ? it.name : '', Q.lang==='en' ? 'Just your wishes' : T.wants(Q.to) + 'ขอแค่คำอวยพรก็พอ', 'I Wish hewhewstudio.github.io/iwish HewHewStudio สร้างโดย Made by'].join(' ');
+  try{ await Promise.race([Promise.all([document.fonts.load('700 60px Mali', used), document.fonts.load('600 46px Mali', used), Q.lang==='en' ? document.fonts.load('700 80px "Dancing Script"', T.title2(Q.to)) : null]), wait(1500)]); }catch(e){}
   step(.5);
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), F = (w,px) => `${w} ${px}px Mali, "Noto Sans Thai", sans-serif`, EF = px => `${px}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji", sans-serif`;
@@ -2050,7 +2052,7 @@ const QS = new URLSearchParams(location.search);
 ownHash = decodeURIComponent((location.hash||'').slice(1)) || (/^[A-Za-z0-9_-]+$/.test(QS.get('c')||'') ? QS.get('c') : '');
 CARD_LANDED = QS.get('card')==='1' && !IN_APP;
 /* มือถือเก็บหน้าเว็บเก่าไว้ (GitHub เก็บไว้ 10 นาที): เช็กเลขรุ่นจาก version.txt ถ้าไม่ตรง โหลดใหม่ครั้งเดียว */
-const BUILD = '2026-12-26-j';
+const BUILD = '2026-12-26-k';
 (async () => { try{
   const r = await fetch(ROOT + 'version.txt?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) return;
   const v = (await r.text()).trim();
@@ -2079,6 +2081,8 @@ function showCover(){
 if(!ownHash) showCover();
 /* โหลดรูปขั้นต่อไปไว้ก่อนแบบเงียบๆ (คนส่ง ของขวัญ ฉาก ซอง ตรา) */
 setTimeout(async () => {
+  /* ฟอนต์ที่ใช้ทำรูปการ์ด โหลดไว้ก่อน (ไทยและอังกฤษ) */
+  try{ ['700','600'].forEach(w => document.fonts.load(w + ' 20px Mali', 'ปีใหม่ Aa')); document.fonts.load('700 20px "Dancing Script"', 'As wishes'); }catch(e){}
   const list = [NYIMG.boxBg, NYIMG.boxClosed, NYIMG.boxOpen, NYIMG.front, NYIMG.inside, NYIMG.frontReply, ...NY_GIFTS.filter(g=>g.img).map(g=>g.img), ...CARRIERS.map(c=>c.img), ...PICKS.filter(p=>p.img && !p.hide).map(p=>p.img), THEME.scene, 'img/envelope.webp', 'img/paper.webp', 'img/santa.webp', ...ANSWERS.map(a=>a.img)];
   for(const src of list){ await loadImg(src); }
 }, 700);
