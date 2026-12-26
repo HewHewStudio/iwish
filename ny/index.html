@@ -2048,7 +2048,7 @@ const QS = new URLSearchParams(location.search);
 ownHash = decodeURIComponent((location.hash||'').slice(1)) || (/^[A-Za-z0-9_-]+$/.test(QS.get('c')||'') ? QS.get('c') : '');
 CARD_LANDED = QS.get('card')==='1' && !IN_APP;
 /* มือถือเก็บหน้าเว็บเก่าไว้ (GitHub เก็บไว้ 10 นาที): เช็กเลขรุ่นจาก version.txt ถ้าไม่ตรง โหลดใหม่ครั้งเดียว */
-const BUILD = '2026-12-26-h';
+const BUILD = '2026-12-26-i';
 (async () => { try{
   const r = await fetch(ROOT + 'version.txt?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) return;
   const v = (await r.text()).trim();
