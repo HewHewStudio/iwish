@@ -306,11 +306,11 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .nyig.n2{grid-template-columns:repeat(2,minmax(0,1fr));width:80%;margin:0 auto}
 .picks.nyfun{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nyic{width:64px;height:64px;border-radius:50%;background:#f6efe4;display:grid;place-items:center;position:relative;flex:none;overflow:hidden}
-.nyic img{width:84%;height:84%;object-fit:contain}
+.nyic img{width:84%;height:84%;max-width:100%;max-height:100%;min-height:0;object-fit:contain}
 .nyic .emo{font-size:34px;position:static}
 .nyic.emp{font-weight:700;color:var(--soft);font-size:22px;border:2px dashed #d9c7ad;background:#fff}
 .nyic.im{background:none;border-radius:0;overflow:visible}
-.nyic.im img{width:100%;height:100%}
+.nyic.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 /* ของสายฮา 2x2 ฝั่งคนส่ง: รูปใหญ่ ไม่มีวงกลม */
 .picks.nyfun .pk{padding:6px;gap:4px}
 .picks.nyfun .pk .ic{width:100%;height:86px;border-radius:0;background:none}
@@ -2030,7 +2030,15 @@ applyUI();
 const QS = new URLSearchParams(location.search);
 ownHash = decodeURIComponent((location.hash||'').slice(1)) || (QS.get('card')==='1' && /^[A-Za-z0-9_-]+$/.test(QS.get('c')||'') ? QS.get('c') : '');
 CARD_LANDED = QS.get('card')==='1' && !IN_APP;
-if(QS.has('card') || QS.has('openExternalBrowser')){ try{ history.replaceState(null, '', BASE + (ownHash ? '#' + ownHash : '')); }catch(e){} }
+/* มือถือเก็บหน้าเว็บเก่าไว้ (GitHub เก็บไว้ 10 นาที): เช็กเลขรุ่นจาก version.txt ถ้าไม่ตรง โหลดใหม่ครั้งเดียว */
+const BUILD = '2026-12-26-c';
+(async () => { try{
+  const r = await fetch(ROOT + 'version.txt?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) return;
+  const v = (await r.text()).trim();
+  if(/^[\w.-]{1,40}$/.test(v) && v !== BUILD && sessionStorage.getItem('iwVtry') !== v){
+    sessionStorage.setItem('iwVtry', v); const u = new URL(location.href); u.searchParams.set('v', v); location.replace(u.toString()); }
+}catch(e){} })();
+if(QS.has('card') || QS.has('openExternalBrowser') || QS.has('v')){ try{ history.replaceState(null, '', BASE + (ownHash ? '#' + ownHash : '')); }catch(e){} }
 const dq = QS.get('card')==='1' && ownHash ? decode(ownHash) : null;
 if(dq && dq.kind==='s' && !dq.bad){
   curCode = ownHash; opened = true; route(ownHash, true);

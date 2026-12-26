@@ -26,7 +26,7 @@ n = sub(n, r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url
 n = sub(n, r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{T}og-newyear.jpg">')
 (out / 'ny').mkdir(parents=True, exist_ok=True)
 (out / 'index.html').write_text(s, encoding='utf-8'); (out / 'ny' / 'index.html').write_text(n, encoding='utf-8')
-files = set(re.findall(r'(?<![\w/.])((?:img|snd)/[\w.-]+\.(?:webp|png|jpg|mp3))', src)) | {'icon.png', 'apple-touch-icon.png', 'og.jpg', 'og-newyear.jpg'}
+files = set(re.findall(r'(?<![\w/.])((?:img|snd)/[\w.-]+\.(?:webp|png|jpg|mp3))', src)) | {'icon.png', 'apple-touch-icon.png', 'og.jpg', 'og-newyear.jpg', 'version.txt'}
 for f in sorted(files):
     p = root / f
     if not p.exists(): print('missing', f); continue
