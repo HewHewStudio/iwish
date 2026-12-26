@@ -458,7 +458,7 @@ const TX = {
   s2h:'อยากบอกอะไรซานต้า?', s2p:'เลือกข้อความสำเร็จรูป หรือพิมพ์เองก็ได้', own:'✏️ พิมพ์เอง', ownPh:'พิมพ์ข้อความถึงซานต้า', prevL:'หน้าตาจดหมาย',
   s3h:'ให้ใครไปส่งจดหมาย?', s3p:'เลือกคนส่งจดหมายไปขั้วโลกเหนือ',
   s4h:'จดหมายพร้อมส่งแล้ว!', s4p:s=>`ส่งลิงก์ให้ซานต้า ${s} ได้เลย`, by:c=>`ส่งโดย ${c}`, peek:'ดูว่าซานต้าจะเห็นอะไร', again:'เขียนใหม่', back:'ย้อน', next:'ถัดไป', seal:'ปิดซอง',
-  copy:'คัดลอกลิงก์', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE', lineCopied:'คัดลอกข้อความกับลิงก์ไว้แล้ว ถ้าไลน์ไม่ขึ้นหน้าเลือกเพื่อน ให้เปิดแชทแล้วกดวางได้เลย', lineInApp:'คัดลอกแล้ว ปิดหน้านี้ แล้ววางในแชทไลน์ได้เลย', lineDone:'คัดลอกแล้ว ✓', lineCopyBtn:'คัดลอกไปวางในแชทไลน์',
+  copy:'คัดลอกลิงก์', editBack:'กลับไปแก้ไข', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE', lineCopied:'คัดลอกข้อความกับลิงก์ไว้แล้ว ถ้าไลน์ไม่ขึ้นหน้าเลือกเพื่อน ให้เปิดแชทแล้วกดวางได้เลย', lineInApp:'คัดลอกแล้ว ปิดหน้านี้ แล้ววางในแชทไลน์ได้เลย', lineDone:'คัดลอกแล้ว ✓', lineCopyBtn:'คัดลอกไปวางในแชทไลน์',
   home:'กลับไปหน้าแรก', badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง หรือเป็นจดหมายแบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
   coverH:s=>`ถึงซานต้า ${s}`, coverP:c=>`${c} กำลังเอาจดหมายมาส่งที่ขั้วโลกเหนือ...`, go:'เปิดจดหมาย', coming:c=>`${c} กำลังมา...`, tapBox:'แตะที่ไหนก็ได้เพื่อเปิดจดหมาย', tapEnv:'แตะที่ไหนก็ได้เพื่อเปิดซอง', boxA:'ตู้ไปรษณีย์', envA:'ซองจดหมาย',
   fromKid:m=>`จดหมายจากหนู ${m}`, fromShop:s=>`จาก ${s}`, shopBtn:'ดูของชิ้นนี้ในร้าน', leave:'ปุ่มด้านล่างจะพาออกจากหน้านี้ไปที่', ownWarn:'ลิงก์นี้คนส่งใส่มาเอง เช็กชื่อร้านและราคาในแอปก่อนจ่ายเงินทุกครั้ง', goShop:s=>`ไปที่ ${s}`, notYet:'ยังก่อน',
@@ -473,7 +473,7 @@ const TX = {
   s2h:'What do you want to tell Santa?', s2p:'Pick a ready-made message, or type your own', own:'✏️ Type my own', ownPh:'Type your message to Santa', prevL:'Your letter',
   s3h:'Who delivers your letter?', s3p:'Pick who carries it to the North Pole',
   s4h:'Your letter is ready!', s4p:s=>`Send the link to Santa ${s}`, by:c=>`Delivered by ${c}`, peek:'See what Santa will see', again:'Start over', back:'Back', next:'Next', seal:'Seal it',
-  copy:'Copy link', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE', lineCopied:'Message and link copied. If LINE doesn\'t show your friends, open a chat and paste it.', lineInApp:'Copied. Close this page and paste it in a LINE chat.', lineDone:'Copied ✓', lineCopyBtn:'Copy to paste in LINE',
+  copy:'Copy link', editBack:'Go back and edit', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE', lineCopied:'Message and link copied. If LINE doesn\'t show your friends, open a chat and paste it.', lineInApp:'Copied. Close this page and paste it in a LINE chat.', lineDone:'Copied ✓', lineCopyBtn:'Copy to paste in LINE',
   home:'Back to the home page', badH:"Can't open this letter", badP:'The link may have been cut off, or it is an old-style letter. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
   coverH:s=>`Dear Santa ${s}`, coverP:c=>`${c} is bringing a letter to the North Pole...`, go:'Open', coming:c=>`${c} is on the way...`, tapBox:'Tap anywhere to open', tapEnv:'Tap anywhere to open the envelope', boxA:'Mailbox', envA:'Envelope',
   fromKid:m=>`A letter from ${m}`, fromShop:s=>`from ${s}`, shopBtn:'See it in the shop', leave:'The button below takes you away from this page to', ownWarn:'The sender added this link. Check the shop name and price in the app before you pay', goShop:s=>`Go to ${s}`, notYet:'Not now',
@@ -846,7 +846,8 @@ function maker(){
     ${letterHtml(L)}
     <div class="by"><img src="${C.img}" alt=""><span>${esc(t('by',C.name[li]))}${C.note?`<br>${esc(C.note[li])}`:''}</span></div>
     ${shareRow(S.code, LT[UI].lineW(L.me, L.santa))}
-    <div class="row" style="margin-top:10px"><button class="btn green" id="peek">${t('peek')}</button><button class="btn sub" id="again">${t('again')}</button></div>`;
+    <div class="row" style="margin-top:10px"><button class="btn green wide" id="peek">${t('peek')}</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn sub" style="flex:1" id="edback">${t('editBack')}</button><button class="btn sub" style="flex:1" id="again">${t('again')}</button></div>`;
   }
   const nav = st<STEPS-1 ? `<div class="nav${st>0?' stick':''}">${st>0?`<button class="btn sub" id="back">${t('back')}</button>`:''}<button class="btn main" id="next" ${canNext()?'':'disabled'}>${st===STEPS-2?t('seal'):t('next')}</button></div>` : '';
   app.innerHTML = `<section class="panel">${bar}${body}${nav}${st===0?credit():''}${st===STEPS-1?endNote():''}</section>`;
@@ -878,6 +879,8 @@ function maker(){
   };
   const pk=$('#peek'); if(pk) pk.onclick = () => { preview = true; route(S.code); };
   const ag=$('#again'); if(ag) ag.onclick = () => { S=NEW_S(); setHash(''); maker(); };
+  /* กลับไปแก้ไขจากหน้าพร้อมส่ง: ข้อมูลเดิมอยู่ครบ กลับไปขั้นสุดท้ายก่อนปิดซอง */
+  const eb=$('#edback'); if(eb) eb.onclick = () => { S.step = STEPS-2; setHash(''); maker(); scrollTo(0,0); };
   bindCopy(app); bindEnd(app); moreHint();
 }
 function toMaker(pre){ setHash(''); S = {...NEW_S(), ...(pre||{})}; maker(); scrollTo(0,0); }
@@ -1463,7 +1466,8 @@ function makerNY(){
     body = `<h2>${nt('s3h')}</h2><p class="lead">${esc(nt('s3p',N.to))}</p>
     <div class="nymini big fr">${nyInsideHtml({...N, items: N.gifts.map((g,i) => nyItem(g, N.lang==='en'?1:0, i))}, false)}</div>
     ${shareRow(NS.code, NYL[UI].lineW(N.from, N.to), NYBASE)}
-    <div class="row" style="margin-top:10px"><button class="btn green" id="nypeek">${nt('peek')}</button><button class="btn sub" id="nyagain">${nt('again')}</button></div>`;
+    <div class="row" style="margin-top:10px"><button class="btn green wide" id="nypeek">${nt('peek')}</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn sub" style="flex:1" id="nyedback">${t('editBack')}</button><button class="btn sub" style="flex:1" id="nyagain">${nt('again')}</button></div>`;
   }
   const nav = st<NY_STEPS-1 ? `<div class="nav${st>0?' stick':''}">${st>0?`<button class="btn sub" id="back">${t('back')}</button>`:''}<button class="btn main" id="next" ${nyCanNext()?'':'disabled'}>${st===NY_STEPS-2?t('seal'):t('next')}</button></div>` : '';
   app.innerHTML = `<section class="panel nyp">${bar}${body}${nav}${st===0?credit():''}${st===NY_STEPS-1?endNote():''}</section>`;
@@ -1498,6 +1502,7 @@ function makerNY(){
   if(st===2 && NS.edit<0 && !NS.gifts.some(Boolean)){ NS.edit = 0; makerNY(); return; }
   const pk=$('#nypeek'); if(pk) pk.onclick = () => { preview = true; route(NS.code); };
   const ag=$('#nyagain'); if(ag) ag.onclick = () => { NS=NEW_NS(); setHash(''); makerNY(); };
+  const eb=$('#nyedback'); if(eb) eb.onclick = () => { NS.step = NY_STEPS-2; NS.edit = -1; setHash(''); makerNY(); scrollTo(0,0); };
   bindCopy(app); bindEnd(app); moreHint();
 }
 function nyNextEdit(){ const f = NS.gifts.findIndex(g => !g), nx = f>=0 && f<2 ? f : -1; NS.edit = nx; NS.paste=''; NS.pname=''; makerNY();
@@ -1846,7 +1851,19 @@ function route(code, skip){
   if(!skip) scrollTo(0,0);
 }
 /* กดย้อนกลับจนลิงก์ว่าง: กลับหน้าแรก (ปก) ไม่ใช่หน้าเขียนจดหมายซานต้า */
-addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return; ownHash=c; preview = false; if(!c){ curCode = ''; showCover(); scrollTo(0,0); return; } route(c); });
+addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return;
+  const wasPv = preview; ownHash=c; preview = false;
+  if(!c){
+    /* กดย้อนกลับจากหน้าดูตัวอย่าง: กลับหน้าพร้อมส่ง */
+    if(wasPv && lastMaker==='ny' && NS.code){ NS.step = NY_STEPS-1; NS.edit=-1; makerNY(); setHash(NS.code); scrollTo(0,0); return; }
+    if(wasPv && lastMaker!=='ny' && curCode){ const cc = curCode; S.step = STEPS-1; maker(); setHash(cc); scrollTo(0,0); return; }
+    /* กดย้อนกลับจากหน้าพร้อมส่ง: กลับไปขั้นเขียนล่าสุด ข้อมูลเดิมอยู่ครบ */
+    if(view==='makerNY' && NS.step===NY_STEPS-1){ NS.step = NY_STEPS-2; NS.edit=-1; makerNY(); scrollTo(0,0); return; }
+    if(view==='maker' && S.step===STEPS-1){ S.step = STEPS-2; maker(); scrollTo(0,0); return; }
+    /* ที่อื่น: กลับหน้าแรก (ปก) ไม่ใช่หน้าเขียนจดหมายซานต้า */
+    curCode = ''; showCover(); scrollTo(0,0); return;
+  }
+  route(c); });
 
 /* ---------- ปุ่มเปลี่ยนภาษา ไทย | EN ---------- */
 function applyUI(){
