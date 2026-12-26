@@ -258,7 +258,8 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .intext p{margin:0 0 .45em}
 .nyto{font-weight:700;text-align:left}
 .intext.withg .nymsg{margin-top:.2em}
-.nyin{margin-top:auto;padding-top:.3em;border-top:1px dashed #c9a77a}
+.intext.withg{justify-content:center}
+.nyin{margin-top:.35em;padding-top:.3em;border-top:1px dashed #c9a77a}
 .nyinh{font-weight:700;font-size:.8em;margin:0 0 .35em!important}
 .nyig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
 .nyin .nyg{border-width:2px;border-radius:.7em;padding:.35em .15em;gap:.25em;font-size:1em;line-height:1.2}
@@ -281,6 +282,16 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .nymini{position:relative;width:min(100%,270px);margin:6px auto 4px;aspect-ratio:820/1282;container-type:inline-size}
 .nymini>img{width:100%;height:100%;display:block}
 .nymini.big{width:min(100%,340px)}
+/* การ์ดด้านในแบบยืดตามเนื้อหา: ใช้รูปการ์ดเป็นกรอบ (ตัดส่วนว่างทิ้ง) ตัวหนังสือใหญ่ขึ้น */
+.nymini.fr{aspect-ratio:auto}
+.nyfr{position:relative;width:100%;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:40.6cqw 10cqw 47.7cqw 14cqw;border-image:url(img/card-inside-newyear.webp) 26% 10% 30.5% 14% fill stretch}
+.intext.fl{position:relative;overflow:visible;font-size:6.4cqw;padding:0 .5cqw;margin:-7cqw 0 -10cqw}
+.intext.fl .nyin .nygw .nyg b{font-size:.5em}
+.intext.fl .nypick b{font-size:.82em}
+.book .pin2{bottom:auto}
+.book:not(.opened) .pin2{max-height:100%;overflow:hidden}
+.book.opened{aspect-ratio:auto}
+.book.opened .pin2{position:relative}
 .intext.still .nyg{cursor:default}
 .nygifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
 .nygw{display:flex;flex-direction:column;align-items:stretch}
@@ -290,7 +301,7 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .nyg:disabled{cursor:default;opacity:1}
 .nygifts.mini .nyg{cursor:default;border-width:2px}
 .nygifts.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px;margin-left:auto;margin-right:auto}
-.nyig.n2{grid-template-columns:repeat(2,minmax(0,1fr));width:70%;margin:0 auto}
+.nyig.n2{grid-template-columns:repeat(2,minmax(0,1fr));width:80%;margin:0 auto}
 .picks.nyfun{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nyic{width:64px;height:64px;border-radius:50%;background:#f6efe4;display:grid;place-items:center;position:relative;flex:none;overflow:hidden}
 .nyic img{width:84%;height:84%;object-fit:contain}
@@ -307,9 +318,10 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .nyin .nygw{border:2px solid #eadbc6;border-radius:.7em;background:#fff;overflow:hidden;display:flex;flex-direction:column}
 .nyin .nygw:has(.nyg[aria-pressed=true]){border-color:var(--red);background:#fff1ee}
 .nyin .nygw .nyg,.nyin .nygw .nyg[aria-pressed=true]{border:0;background:none;border-radius:0;flex:1;padding:.25em .15em .2em;gap:.15em;justify-content:flex-start}
-.nyin .nygw .nyic{width:3.6em;height:3.3em}
+.nyin .nygw .nyic{width:3.6em;height:3.3em;max-width:92%}
+.nyin .nygw .nyic img{object-fit:contain}
 .nyin .nygw .nyic .emo{font-size:2em}
-.nyin .nygw .nyg b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;line-height:1.2}
+.nyin .nygw .nyg b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;max-height:2.4em;line-height:1.2;word-break:break-word}
 .nyin .nygw .nylink{font-size:.58em;margin:0 0 .35em}
 .nylink{display:block;text-align:center;font-size:12px;margin-top:4px;color:var(--red2);font-weight:700}
 .nywish{margin-top:10px;border:3px solid transparent}
@@ -1380,12 +1392,12 @@ const nyRow = (emo, msg) => (emo||msg) ? `<div class="nyrow${emo&&msg?'':' one'}
 /* ด้านในการ์ด: คำอวยพร + ของให้เลือก (หน้าที่คนส่งดูก่อนส่ง ใช้แบบเดียวกันแต่กดไม่ได้) */
 function nyInsideHtml(N, live){
   const tag = live ? 'button' : 'div', dis = live ? '' : ' aria-disabled="true"';
-  return `<div class="intext withg${live?'':' still'}" style="${box(NY_TEXT)}">${nyGreetHtml(N)}
+  return `<div class="nyfr"><div class="intext fl withg${live?'':' still'}">${nyGreetHtml(N)}
     <div class="nyin"><p class="nyinh">${nt('pickIn')}</p>
     <div class="nyig n${N.items.length}">${N.items.map((it,i)=>`<div class="nygw"><${tag} class="nyg" ${live?`data-g="${i}" aria-pressed="${RN.pick===i}"`:dis}>${nyIcon(it)}<b>${gname(it.name)}</b></${tag}>${N.showLink&&it.url?(live?`<a class="nylink" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">${esc(it.shop)} ↗</a>`:`<span class="nylink">${esc(it.shop)} ↗</span>`):''}</div>`).join('')}</div>
-    <${tag} class="nyg nywish" ${live?`data-g="3" aria-pressed="${RN.pick===3}"`:dis}>${nt('justWish')}</${tag}></div></div>`;
+    <${tag} class="nyg nywish" ${live?`data-g="3" aria-pressed="${RN.pick===3}"`:dis}>${nt('justWish')}</${tag}></div></div></div>`;
 }
-function nyCardMini(N){ return `<div class="nymini"><img src="${NYIMG.inside}" alt=""><div class="intext" style="${box(NY_TEXT)}">${nyGreetHtml(N)}</div></div>`; }
+function nyCardMini(N){ return `<div class="nymini fr"><div class="nyfr"><div class="intext fl">${nyGreetHtml(N)}</div></div></div>`; }
 function makerNY(){
   view = 'makerNY'; lastMaker = 'ny'; song('ny');
   const st = NS.step, li = LI();
@@ -1411,7 +1423,7 @@ function makerNY(){
   } else {
     const N = nsN();
     body = `<h2>${nt('s3h')}</h2><p class="lead">${esc(nt('s3p',N.to))}</p>
-    <div class="nymini big"><img src="${NYIMG.inside}" alt="">${nyInsideHtml({...N, items: N.gifts.map((g,i) => nyItem(g, N.lang==='en'?1:0, i))}, false)}</div>
+    <div class="nymini big fr">${nyInsideHtml({...N, items: N.gifts.map((g,i) => nyItem(g, N.lang==='en'?1:0, i))}, false)}</div>
     ${shareRow(NS.code, NYL[UI].lineW(N.from, N.to), NYBASE)}
     <div class="row" style="margin-top:10px"><button class="btn green" id="nypeek">${nt('peek')}</button><button class="btn sub" id="nyagain">${nt('again')}</button></div>`;
   }
@@ -1615,7 +1627,7 @@ function nyPlay(afterOpen0, skipTo, onSkip, openFx){
 let RN = {pick:-1, emo:0, msg:''};
 function readCardNY(N, skip){
   view = 'route'; song('ny');
-  const inside = `<img src="${NYIMG.inside}" alt="">${nyInsideHtml(N, !preview)}`;
+  const inside = nyInsideHtml(N, !preview);
   app.innerHTML = pvBar(true) + nyStage(`<img src="${NYIMG.front}" alt="Happy New Year 2027">`, inside, nt('boxFrom', N.from)) + `<div id="out"></div>`;
   fitNY(app); bindPv(app);
   nyPlay(instant => { if(!instant){ opened = true; if(!preview) track('letter-opened'); } showCardNY(N, instant); }, skip,
@@ -1667,9 +1679,9 @@ function readReplyNY(Q, skip){
     : NYIMG.frontBlank
     ? `<img src="${NYIMG.frontBlank}" alt=""><div class="ft1">${esc(T.title1)}</div><div class="ft2">${esc(T.title2(Q.to))}</div><div class="fsub fsb">${esc(T.wants(Q.to))}</div>`
     : `<img src="${NYIMG.front}" alt=""><div class="fcov"></div><div class="fttl">${esc(T.title1)}<b>${esc(T.title2(Q.to))}</b></div><div class="fcov2"></div><div class="fsub">${esc(T.wants(Q.to))}</div>`;
-  const inside = `<img src="${NYIMG.inside}" alt=""><div class="intext" style="${box(NY_TEXT)}"><p class="nyto">${esc(T.picked(Q.to))}</p>
+  const inside = `<div class="nyfr"><div class="intext fl"><p class="nyto">${esc(T.picked(Q.to))}</p>
     <div class="nypick">${it?nyIcon(it):'<span class="ic nyic"><span class="emo">💌</span></span>'}<b>${it?gname(it.name):esc(Q.lang==='en'?'Just your wishes 💛':'ขอแค่คำอวยพรก็พอ 💛')}</b></div>
-    ${nyRow(Q.emo, Q.msg)}<p class="nyfrom">${esc(Q.lang==='en'?`From ${Q.to}`:`จาก ${Q.to}`)}</p></div>`;
+    ${nyRow(Q.emo, Q.msg)}<p class="nyfrom">${esc(Q.lang==='en'?`From ${Q.to}`:`จาก ${Q.to}`)}</p></div></div>`;
   app.innerHTML = nyStage(front, inside, nt('boxReply', Q.to)) + `<div id="out"></div>`;
   fitNY(app);
   const show = instant => {
@@ -1755,9 +1767,13 @@ function bindNYCard(root, Q, code){
 }
 /* ย่อตัวหนังสือในการ์ดให้พอดีกรอบ */
 function fitNY(root){
-  (root||document).querySelectorAll('.intext').forEach(el => {
-    el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
-    while(el.scrollHeight > el.clientHeight + 1 && n++ < 30){ fs *= .94; el.style.fontSize = fs + 'px'; }
+  (root||document).querySelectorAll('.intext:not(.fl)').forEach(el => {
+    /* ขยายหรือย่อตัวหนังสือให้เต็มกรอบพอดี (ไม่ให้เหลือที่ว่างมาก และไม่ล้น) */
+    el.style.fontSize = ''; const base = parseFloat(getComputedStyle(el).fontSize); if(!base || !el.clientHeight) return;
+    const fits = () => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1;
+    let lo = base * .5, hi = base * 1.75;
+    for(let i = 0; i < 12; i++){ const mid = (lo + hi) / 2; el.style.fontSize = mid + 'px'; if(fits()) lo = mid; else hi = mid; }
+    el.style.fontSize = lo + 'px';
   });
 }
 addEventListener('resize', () => fitNY());
