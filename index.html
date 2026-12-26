@@ -290,7 +290,7 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .intext.fl .nyin .nygw .nyg b{font-size:.5em}
 .intext.fl .nypick b{font-size:.82em}
 .book .pin2{bottom:auto}
-.book:not(.opened) .pin2{max-height:100%;overflow:hidden}
+.book:not(.opened) .pin2{max-height:95.5%;overflow:hidden}
 .book.opened{aspect-ratio:auto}
 .book.opened .pin2{position:relative}
 .intext.still .nyg{cursor:default}
@@ -1646,13 +1646,15 @@ function bookSwipe(book, onOpen){
   return open;
 }
 /* ลำดับ: ซอง -> แตะ -> การ์ดหน้า -> ปัดเปิด -> ด้านใน */
-function nyPlay(afterOpen0, skipTo, onSkip, openFx){
+function nyPlay(afterOpen0, skipTo, onSkip, openFx, noBox){
   const afterOpen = x => { fitNY(); afterOpen0(x); };
   const st = $('#nyst'), env = $('#nyenv'), wrap = $('#nybox') || env, book = $('#book'), tip = x => { const e=$('#nytip'); if(e) e.textContent = x; };
   if(skipTo){ wrap.remove(); book.classList.remove('hide'); book.querySelector('.pfront').style.visibility='hidden'; book.classList.add('opened'); st.classList.add('open'); afterOpen(true); return; }
   bookSwipe(book, () => { tip(''); st.classList.add('open'); if(openFx) openFx(st); else { FX.fireworks(st, 4); setTimeout(() => FX.poppers(st, .8), 250); } afterOpen(false); });
   addSkip(st, onSkip);
   tip('');
+  /* คำตอบกลับ: ไม่มีกล่อง ขึ้นการ์ดตอบกลับเลย */
+  if(noBox){ wrap.remove(); book.classList.remove('hide'); fitNY(book); tip(''); return; }
   /* แตะกล่อง: แสงวาบ -> กล่องเปิด + ป๊อปเปอร์ -> การ์ดลอยขึ้นจากกล่อง */
   env.onclick = async () => { env.onclick = null; tip(''); wrap.classList.add('tapped');
     const fl = document.createElement('div'); fl.className = 'nyflash'; st.appendChild(fl);
@@ -1663,7 +1665,7 @@ function nyPlay(afterOpen0, skipTo, onSkip, openFx){
     try{ await wrap.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(14%) scale(.85)',opacity:0}], {duration:TT(380), fill:'forwards'}).finished; }catch(e){}
     wrap.remove(); book.classList.remove('hide'); fitNY(book);
     book.animate([{transform:'scale(.6) rotate(-6deg)',opacity:0},{transform:'scale(1)',opacity:1}], {duration:TT(450), easing:'cubic-bezier(.2,1.4,.4,1)'});
-    tip(nt('swipe')); };
+    tip(''); };
 }
 
 /* ---------- คนรับเปิด ส.ค.ส. ---------- */
@@ -1751,7 +1753,7 @@ function readReplyNY(Q, skip){
     $('#nyag2').onclick = () => toMakerNY({from:Q.from});
     if(!instant) setTimeout(() => $('#rv')?.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}), 900);
   };
-  nyPlay(show, skip, () => { opened = true; track('reply-opened'); readReplyNY(Q, true); }, st => FX.poppers(st, it ? 1 : .45));
+  nyPlay(show, skip, () => { opened = true; track('reply-opened'); readReplyNY(Q, true); }, st => FX.poppers(st, it ? 1 : .45), true);
 }
 /* ---------- การ์ดรูปภาพปีใหม่ (บันทึก / แชร์) ไม่มีลิงก์ร้านในรูป ---------- */
 const quoteLines = (g, msg, w) => { const l = wrapText(g, msg, w - g.measureText('“”').width, 3); if(l.length){ l[0] = '“' + l[0]; l[l.length-1] += '”'; } return l; };
@@ -2031,7 +2033,7 @@ const QS = new URLSearchParams(location.search);
 ownHash = decodeURIComponent((location.hash||'').slice(1)) || (QS.get('card')==='1' && /^[A-Za-z0-9_-]+$/.test(QS.get('c')||'') ? QS.get('c') : '');
 CARD_LANDED = QS.get('card')==='1' && !IN_APP;
 /* มือถือเก็บหน้าเว็บเก่าไว้ (GitHub เก็บไว้ 10 นาที): เช็กเลขรุ่นจาก version.txt ถ้าไม่ตรง โหลดใหม่ครั้งเดียว */
-const BUILD = '2026-12-26-d';
+const BUILD = '2026-12-26-e';
 (async () => { try{
   const r = await fetch(ROOT + 'version.txt?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) return;
   const v = (await r.text()).trim();
