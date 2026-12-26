@@ -730,9 +730,12 @@ async function copy(text, btn){
     ta.value=text; ta.focus(); ta.select(); btn.textContent=t('copyHold'); }
   setTimeout(()=>btn.textContent=old, 2500);
 }
+/* ลิงก์แชร์ไลน์: ในเบราว์เซอร์ของไลน์ /R/share พาไปหน้าแรกของไลน์ ต้องใช้ /R/msg/text/ ถึงจะขึ้นหน้าเลือกเพื่อน */
+const lineUrl = text => IN_LINE ? 'https://line.me/R/msg/text/?' + encodeURIComponent(text) : 'https://line.me/R/share?text=' + encodeURIComponent(text);
+const lineTgt = () => IN_LINE ? '' : ' target="_blank"';
 function shareRow(code, msg, base){
   const link = (base || ROOT) + '#' + code;
-  return `<div class="share"><div class="row" style="margin-top:12px"><button class="btn main" data-copy="${esc(link)}">${t('copy')}</button><a class="btn line" href="https://line.me/R/share?text=${encodeURIComponent(msg+'\n'+link)}" target="_blank" rel="noopener">${t('line')}</a></div>
+  return `<div class="share"><div class="row" style="margin-top:12px"><button class="btn main" data-copy="${esc(link)}">${t('copy')}</button><a class="btn line" href="${esc(lineUrl(msg+'\n'+link))}"${lineTgt()} rel="noopener">${t('line')}</a></div>
   ${navigator.share?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-share="${esc(link)}" data-msg="${esc(msg)}">${t('share')}</button></div>`:''}
   ${window.IWISH_PREVIEW?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-try="${esc(code)}">${nt('tryLink')}</button></div>`:''}</div>`;
 }
@@ -1647,14 +1650,27 @@ function showCardNY(N, skip){
       <div id="nyOut"></div></div>
     ${preview ? `<div class="nav"><button class="btn main wide" data-pvback>${nt('pvBack')}</button></div>` : `<div class="nav"><button class="btn sub wide" id="nymk">${nt('writeMine')}</button></div>`}</section>`;
   fitNY(out); bindEnd(out); moreHint(); bindPv(out);
+  /* สร้างปุ่มส่งครั้งเดียว แล้วแก้แค่ลิงก์ในปุ่มเดิม: ถ้าสร้างปุ่มใหม่ทุกครั้งที่พิมพ์ ตอนแตะปุ่ม
+     แป้นพิมพ์ Android จะปิดคำแล้วสั่งวาดใหม่ ปุ่มที่กำลังแตะหายไป กดส่งทางไลน์ไม่ติด */
+  const cur = {Q:null, code:''}; let built = false, lastAns = '';
   const outUpd = () => {
     if(preview || RN.pick<0) return;
     const Q = {lang:N.lang, to:N.to, from:N.from, pick:RN.pick, emo:RN.emo, msg:cleanS(RN.msg,NY_RMSG), gift: RN.pick<3 ? N.gifts[RN.pick] : null};
-    const it = RN.pick<3 ? N.items[RN.pick] : null, o = $('#nyOut');
-    o.innerHTML = `<h3>${nt('yours')}</h3><div class="nyans">${it?nyIcon(it):'<span class="ic nyic"><span class="emo">💌</span></span>'}<span><b>${it?gname(it.name):esc(nt('onlyWish'))}</b>${nyRow(RN.emo, Q.msg)}</span></div>
-      ${shareRow(encNYR(Q), NYL[N.lang].lineR(N.to, N.from), NYBASE)}${nyCardBtns()}${endNote()}`;
-    bindCopy(o); bindEnd(o);
-    const code = encNYR(Q), dq2 = decode(code); if(dq2 && dq2.kind==='nr' && !dq2.bad) bindNYCard(o, dq2.Q, code);
+    const it = RN.pick<3 ? N.items[RN.pick] : null, o = $('#nyOut'); if(!o) return;
+    const code = encNYR(Q), dq2 = decode(code), msg = NYL[N.lang].lineR(N.to, N.from), link = NYBASE + '#' + code;
+    cur.code = code; cur.Q = dq2 && dq2.kind==='nr' && !dq2.bad ? dq2.Q : null;
+    const ans = `${it?nyIcon(it):'<span class="ic nyic"><span class="emo">💌</span></span>'}<span><b>${it?gname(it.name):esc(nt('onlyWish'))}</b>${nyRow(RN.emo, Q.msg)}</span>`;
+    if(!built){
+      built = true; lastAns = ans;
+      o.innerHTML = `<h3>${nt('yours')}</h3><div class="nyans">${ans}</div>${shareRow(code, msg, NYBASE)}${nyCardBtns()}${endNote()}`;
+      bindCopy(o); bindEnd(o); bindNYCard(o, () => cur.Q, () => cur.code);
+      return;
+    }
+    if(ans !== lastAns){ lastAns = ans; o.querySelector('.nyans').innerHTML = ans; }
+    o.querySelectorAll('[data-copy]').forEach(b => b.dataset.copy = link);
+    o.querySelectorAll('[data-share]').forEach(b => b.dataset.share = link);
+    o.querySelectorAll('a.btn.line').forEach(a => a.href = lineUrl(msg + '\n' + link));
+    if(cur.Q) preCard({nyQ:cur.Q}, 0, code);
   };
   app.querySelectorAll('[data-g]').forEach(b => b.onclick = e => {
     e.stopPropagation(); if(preview) return;
@@ -1756,12 +1772,14 @@ async function makeCardNY(Q, step){
   return c;
 }
 const nyCardBtns = () => `<div class="row nycard" style="margin-top:10px"><button class="btn sub" data-card>${nt('cardSave')}</button><button class="btn sub" data-nyshare>${nt('cardShare')}</button></div>`;
-function bindNYCard(root, Q, code){
-  bindCard(root, () => ({nyQ:Q}), 0, () => code); preCard({nyQ:Q}, 0, code);
+function bindNYCard(root, Q0, code0){
+  /* รับค่าหรือฟังก์ชันก็ได้ (หน้าตอบกลับเปลี่ยนคำตอบได้ตลอดโดยไม่สร้างปุ่มใหม่) */
+  const gQ = typeof Q0 === 'function' ? Q0 : () => Q0, gC = typeof code0 === 'function' ? code0 : () => code0;
+  bindCard(root, () => ({nyQ:gQ()}), 0, gC); preCard({nyQ:gQ()}, 0, gC());
   root.querySelectorAll('[data-nyshare]').forEach(b => b.onclick = async () => {
     b.disabled = true;
     try{
-      const done = await buildCard({nyQ:Q}, 0, code); track('card-shared');
+      const Q = gQ(), code = gC(); const done = await buildCard({nyQ:Q}, 0, code); track('card-shared');
       const file = typeof File === 'function' ? new File([done.blob], 'iwish-card.jpg', {type:'image/jpeg'}) : null;
       let canFile = false; try{ canFile = !!(file && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       const url = NYBASE + '#' + code;
