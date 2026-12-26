@@ -743,10 +743,11 @@ async function copy(text, btn){
 /* ลิงก์แชร์ไลน์: ในเบราว์เซอร์ของไลน์ /R/share พาไปหน้าแรกของไลน์ ต้องใช้ /R/msg/text/ ถึงจะขึ้นหน้าเลือกเพื่อน */
 const lineUrl = text => 'https://line.me/R/msg/text/?' + encodeURIComponent(text);
 const lineTgt = () => IN_LINE ? '' : ' target="_blank"';
-function shareRow(code, msg, base){
+function shareRow(code, msg, base, replyTo){
   const link = (base || ROOT) + '#' + code;
   /* ในไลน์ ปุ่มคัดลอก/ส่งไลน์/แชร์ ทำได้อย่างเดียวคือคัดลอก จึงเหลือปุ่มเขียวปุ่มเดียว */
-  if(IN_LINE) return `<div class="share"><div class="row" style="margin-top:12px"><a class="btn line wide" href="${esc(lineUrl(msg+'\n'+link))}" data-text="${esc(msg+'\n'+link)}" rel="noopener">${t('lineCopyBtn')}</a></div><p class="hint linehint hide">${t('lineCopied')}</p>
+  /* ผู้รับตอบกลับ: ปุ่มเขียวปุ่มเดียว "ตอบกลับ {ชื่อคนส่ง}" นอกไลน์เปิดหน้าแชร์ของเครื่อง ในไลน์คัดลอกให้วาง */
+  if(IN_LINE || replyTo) return `<div class="share"><div class="row" style="margin-top:12px"><a class="btn line wide" href="${esc(lineUrl(msg+'\n'+link))}" data-text="${esc(msg+'\n'+link)}"${IN_LINE?'':' target="_blank"'} rel="noopener">${replyTo ? esc(nt('replyTo', replyTo)) : t('lineCopyBtn')}</a></div><p class="hint linehint hide">${t('lineCopied')}</p>
   ${window.IWISH_PREVIEW?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-try="${esc(code)}">${nt('tryLink')}</button></div>`:''}</div>`;
   return `<div class="share"><div class="row" style="margin-top:12px"><button class="btn main" data-copy="${esc(link)}">${t('copy')}</button><a class="btn line" href="${esc(lineUrl(msg+'\n'+link))}" data-text="${esc(msg+'\n'+link)}"${lineTgt()} rel="noopener">${t('line')}</a></div><p class="hint linehint hide">${t('lineCopied')}</p>
   ${navigator.share?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-share="${esc(link)}" data-msg="${esc(msg)}">${t('share')}</button></div>`:''}
@@ -1293,7 +1294,7 @@ const NYT = {
     tapEnv:'แตะซองเพื่อเปิด', swipe:'ปัดไปทางซ้ายเพื่อเปิดการ์ด', pick:'เลือกของขวัญที่อยากได้ 1 ชิ้น', pickP:n=>`${n} ใส่มาให้เลือก`, justWish:'ไม่ต้องหรอก ขอแค่คำอวยพรก็พอ',
     seeShop:s=>`ดูใน ${s} ↗`, emoH:'ส่งอีโมจิ (ไม่บังคับ)', msgL:'อวยพรกลับสั้นๆ (ไม่บังคับ)', msgPh:'เช่น ขอบคุณนะ สวัสดีปีใหม่!', yours:'คำตอบของเรา',
     pvPick:'ตรงนี้ผู้รับเป็นคนเลือก ตอนนี้แค่ให้ดูว่ามีอะไรบ้าง', writeMine:'เขียน ส.ค.ส. ส่งบ้าง', rTitle:n=>`${n} ตอบ ส.ค.ส. แล้ว`, buy:s=>`ไปที่ร้าน (${s}) ↗`, noLink:'ของชิ้นนี้ไม่มีลิงก์ร้าน',
-    again2:'เขียน ส.ค.ส. อีกใบ', tapBox:'แตะกล่องเพื่อเปิดดูสิ 👆', boxFrom:n=>`${n} ส่ง ส.ค.ส. มาให้`, boxReply:n=>`${n} ตอบ ส.ค.ส. แล้ว`, badH:'เปิด ส.ค.ส. ไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายระหว่างส่ง หรือเป็นลิงก์แบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', badL:'ลิงก์ ส.ค.ส.', open:'เปิด ส.ค.ส.', badE:'ลิงก์นี้ยังเปิดไม่ได้', nameHint:'ลิงก์นี้ไม่มีชื่อของ พิมพ์ชื่อของที่ช่องนี้ได้เลย', cardSave:'📸 บันทึกการ์ด', cardShare:'แชร์', pvLabel:'ตัวอย่างที่จะส่ง', pvBack:'← กลับไปหน้าส่ง ส.ค.ส.', foot:'การ์ดไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน', pickIn:'เลือกของขวัญ 1 ชิ้น 🎁', tapIn:'แตะเลือกของขวัญในการ์ดได้เลย', picked:'เลือก', onlyWish:'ขอแค่คำอวยพรก็พอ 💛', tryLink:'▶ ลองเปิดลิงก์นี้ (เฉพาะหน้าทดลอง)' },
+    again2:'เขียน ส.ค.ส. อีกใบ', tapBox:'แตะกล่องเพื่อเปิดดูสิ 👆', boxFrom:n=>`${n} ส่ง ส.ค.ส. มาให้`, boxReply:n=>`${n} ตอบ ส.ค.ส. แล้ว`, replyTo:n=>`ตอบกลับ ${n}`, badH:'เปิด ส.ค.ส. ไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายระหว่างส่ง หรือเป็นลิงก์แบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', badL:'ลิงก์ ส.ค.ส.', open:'เปิด ส.ค.ส.', badE:'ลิงก์นี้ยังเปิดไม่ได้', nameHint:'ลิงก์นี้ไม่มีชื่อของ พิมพ์ชื่อของที่ช่องนี้ได้เลย', cardSave:'📸 บันทึกการ์ด', cardShare:'แชร์', pvLabel:'ตัวอย่างที่จะส่ง', pvBack:'← กลับไปหน้าส่ง ส.ค.ส.', foot:'การ์ดไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน', pickIn:'เลือกของขวัญ 1 ชิ้น 🎁', tapIn:'แตะเลือกของขวัญในการ์ดได้เลย', picked:'เลือก', onlyWish:'ขอแค่คำอวยพรก็พอ 💛', tryLink:'▶ ลองเปิดลิงก์นี้ (เฉพาะหน้าทดลอง)' },
   en:{ title:'I Wish ✉ New Year card', tpGo:'Write a New Year card', tag:'Send New Year happiness\nLet them pick the gift they love', thNy:'🎆 New Year', thX:'🎄 Christmas', trust:'Free, plays in your browser, no sign-up',
     s0h:'Who is your card for?', s0p:"Type the recipient's name, then yours", toL:'To', fromL:'From', phTo:"Type the recipient's name", phFrom:'Type your name',
     s1h:'Your wish', s1p:'Pick one, or write your own', own:'✏️ Write my own', ownPh:'Type your New Year wish',
@@ -1304,7 +1305,7 @@ const NYT = {
     tapEnv:'Tap the envelope to open', swipe:'Swipe left to open the card', pick:'Pick 1 gift you want', pickP:n=>`${n} put these in for you`, justWish:'No need, your wishes are enough',
     seeShop:s=>`View on ${s} ↗`, emoH:'Send an emoji (optional)', msgL:'A short wish back (optional)', msgPh:'e.g. Thank you! Happy New Year!', yours:'Your answer',
     pvPick:'The recipient picks here. This is just a look at the choices.', writeMine:'Send a card back', rTitle:n=>`${n} answered your card`, buy:s=>`Go to the shop (${s}) ↗`, noLink:'This gift has no shop link',
-    again2:'Write another card', tapBox:'Tap the box to open it 👆', boxFrom:n=>`${n} sent you a New Year card`, boxReply:n=>`${n} answered your card`, badH:"Can't open this card", badP:'The link may have been cut off on the way, or it is an old-style link. Copy the whole link and paste it here', badL:'Card link', open:'Open card', badE:"This link still can't be opened", nameHint:"This link has no item name. Type the name here", cardSave:'📸 Save card', cardShare:'Share', pvLabel:"Preview of what you'll send", pvBack:'← Back to send', foot:"Cards aren't saved anywhere; everything lives in the link. We only count visits anonymously.", pickIn:'Pick 1 gift 🎁', tapIn:'Tap a gift on the card to pick it', picked:'picked', onlyWish:'Just your wishes 💛', tryLink:'▶ Open this link here (preview only)' }
+    again2:'Write another card', tapBox:'Tap the box to open it 👆', boxFrom:n=>`${n} sent you a New Year card`, boxReply:n=>`${n} answered your card`, replyTo:n=>`Reply to ${n}`, badH:"Can't open this card", badP:'The link may have been cut off on the way, or it is an old-style link. Copy the whole link and paste it here', badL:'Card link', open:'Open card', badE:"This link still can't be opened", nameHint:"This link has no item name. Type the name here", cardSave:'📸 Save card', cardShare:'Share', pvLabel:"Preview of what you'll send", pvBack:'← Back to send', foot:"Cards aren't saved anywhere; everything lives in the link. We only count visits anonymously.", pickIn:'Pick 1 gift 🎁', tapIn:'Tap a gift on the card to pick it', picked:'picked', onlyWish:'Just your wishes 💛', tryLink:'▶ Open this link here (preview only)' }
 };
 const nt = (k, ...a) => { const v = NYT[UI][k]; return typeof v==='function' ? v(...a) : v; };
 const NYL = {  /* ข้อความที่อยู่บนการ์ด ใช้ภาษาของคนส่ง */
@@ -1699,7 +1700,7 @@ function showCardNY(N, skip){
     const ans = `${it?nyIcon(it):'<span class="ic nyic"><span class="emo">💌</span></span>'}<span><b>${it?gname(it.name):esc(nt('onlyWish'))}</b>${nyRow(RN.emo, Q.msg)}</span>`;
     if(!built){
       built = true; lastAns = ans;
-      o.innerHTML = `<h3>${nt('yours')}</h3><div class="nyans">${ans}</div>${shareRow(code, msg, NYBASE)}${nyCardBtns()}${endNote()}`;
+      o.innerHTML = `<h3>${nt('yours')}</h3><div class="nyans">${ans}</div>${shareRow(code, msg, NYBASE, N.from)}${nyCardBtns()}${endNote()}`;
       bindCopy(o); bindEnd(o); bindNYCard(o, () => cur.Q, () => cur.code);
       return;
     }
@@ -2032,7 +2033,7 @@ const QS = new URLSearchParams(location.search);
 ownHash = decodeURIComponent((location.hash||'').slice(1)) || (QS.get('card')==='1' && /^[A-Za-z0-9_-]+$/.test(QS.get('c')||'') ? QS.get('c') : '');
 CARD_LANDED = QS.get('card')==='1' && !IN_APP;
 /* มือถือเก็บหน้าเว็บเก่าไว้ (GitHub เก็บไว้ 10 นาที): เช็กเลขรุ่นจาก version.txt ถ้าไม่ตรง โหลดใหม่ครั้งเดียว */
-const BUILD = '2026-12-26-c';
+const BUILD = '2026-12-26-d';
 (async () => { try{
   const r = await fetch(ROOT + 'version.txt?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) return;
   const v = (await r.text()).trim();
