@@ -270,7 +270,8 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .nyin .nylink{font-size:.6em;margin-top:.15em}
 .nyin .nywish{margin-top:.4em;flex-direction:row;justify-content:center;padding:.4em .3em;font-size:.68em;font-weight:700;border-radius:999px;border:2px solid #eadbc6}
 .nyin .nyg:disabled{opacity:1}
-.linehint.big{font-size:16px;font-weight:700;color:var(--ink);background:#fff3c4;border-radius:12px;padding:10px 12px;margin-top:10px}
+.ntc,.linehint.big{font-size:16px;font-weight:700;color:var(--ink);background:#fff3c4;border-radius:12px;padding:10px 12px;margin-top:10px;overflow-wrap:anywhere;text-align:center}
+.ntc.hide{display:none}
 .nyrow{display:flex;align-items:center;gap:.45em;margin:.3em 0 .5em;text-align:left;width:100%}
 .nyrow.one{justify-content:center;text-align:center}
 .nyre{font-size:2.9em;line-height:1;flex:none}
@@ -458,7 +459,7 @@ const TX = {
   s2h:'อยากบอกอะไรซานต้า?', s2p:'เลือกข้อความสำเร็จรูป หรือพิมพ์เองก็ได้', own:'✏️ พิมพ์เอง', ownPh:'พิมพ์ข้อความถึงซานต้า', prevL:'หน้าตาจดหมาย',
   s3h:'ให้ใครไปส่งจดหมาย?', s3p:'เลือกคนส่งจดหมายไปขั้วโลกเหนือ',
   s4h:'จดหมายพร้อมส่งแล้ว!', s4p:s=>`ส่งลิงก์ให้ซานต้า ${s} ได้เลย`, by:c=>`ส่งโดย ${c}`, peek:'ดูว่าซานต้าจะเห็นอะไร', again:'เขียนใหม่', back:'ย้อน', next:'ถัดไป', seal:'ปิดซอง',
-  copy:'คัดลอกลิงก์', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE', lineCopied:'คัดลอกข้อความกับลิงก์ไว้แล้ว ถ้าไลน์ไม่ขึ้นหน้าเลือกเพื่อน ให้เปิดแชทแล้วกดวางได้เลย', lineInApp:'คัดลอกแล้ว ปิดหน้านี้ แล้ววางในแชทไลน์ได้เลย', lineDone:'คัดลอกแล้ว ✓',
+  copy:'คัดลอกลิงก์', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE', lineCopied:'คัดลอกข้อความกับลิงก์ไว้แล้ว ถ้าไลน์ไม่ขึ้นหน้าเลือกเพื่อน ให้เปิดแชทแล้วกดวางได้เลย', lineInApp:'คัดลอกแล้ว ปิดหน้านี้ แล้ววางในแชทไลน์ได้เลย', lineDone:'คัดลอกแล้ว ✓', lineCopyBtn:'คัดลอกไปวางในแชทไลน์',
   home:'กลับไปหน้าแรก', badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง หรือเป็นจดหมายแบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
   coverH:s=>`ถึงซานต้า ${s}`, coverP:c=>`${c} กำลังเอาจดหมายมาส่งที่ขั้วโลกเหนือ...`, go:'เปิดจดหมาย', coming:c=>`${c} กำลังมา...`, tapBox:'แตะที่ไหนก็ได้เพื่อเปิดจดหมาย', tapEnv:'แตะที่ไหนก็ได้เพื่อเปิดซอง', boxA:'ตู้ไปรษณีย์', envA:'ซองจดหมาย',
   fromKid:m=>`จดหมายจากหนู ${m}`, fromShop:s=>`จาก ${s}`, shopBtn:'ดูของชิ้นนี้ในร้าน', leave:'ปุ่มด้านล่างจะพาออกจากหน้านี้ไปที่', ownWarn:'ลิงก์นี้คนส่งใส่มาเอง เช็กชื่อร้านและราคาในแอปก่อนจ่ายเงินทุกครั้ง', goShop:s=>`ไปที่ ${s}`, notYet:'ยังก่อน',
@@ -473,7 +474,7 @@ const TX = {
   s2h:'What do you want to tell Santa?', s2p:'Pick a ready-made message, or type your own', own:'✏️ Type my own', ownPh:'Type your message to Santa', prevL:'Your letter',
   s3h:'Who delivers your letter?', s3p:'Pick who carries it to the North Pole',
   s4h:'Your letter is ready!', s4p:s=>`Send the link to Santa ${s}`, by:c=>`Delivered by ${c}`, peek:'See what Santa will see', again:'Start over', back:'Back', next:'Next', seal:'Seal it',
-  copy:'Copy link', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE', lineCopied:'Message and link copied. If LINE doesn\'t show your friends, open a chat and paste it.', lineInApp:'Copied. Close this page and paste it in a LINE chat.', lineDone:'Copied ✓',
+  copy:'Copy link', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE', lineCopied:'Message and link copied. If LINE doesn\'t show your friends, open a chat and paste it.', lineInApp:'Copied. Close this page and paste it in a LINE chat.', lineDone:'Copied ✓', lineCopyBtn:'Copy to paste in LINE',
   home:'Back to the home page', badH:"Can't open this letter", badP:'The link may have been cut off, or it is an old-style letter. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
   coverH:s=>`Dear Santa ${s}`, coverP:c=>`${c} is bringing a letter to the North Pole...`, go:'Open', coming:c=>`${c} is on the way...`, tapBox:'Tap anywhere to open', tapEnv:'Tap anywhere to open the envelope', boxA:'Mailbox', envA:'Envelope',
   fromKid:m=>`A letter from ${m}`, fromShop:s=>`from ${s}`, shopBtn:'See it in the shop', leave:'The button below takes you away from this page to', ownWarn:'The sender added this link. Check the shop name and price in the app before you pay', goShop:s=>`Go to ${s}`, notYet:'Not now',
@@ -525,7 +526,7 @@ const endNote = () => `<div class="endnote"><p>${ex(t('endP'))}</p><div class="r
 function bindEnd(root){ root.querySelectorAll('[data-sharehome]').forEach(b => b.onclick = async () => {
   const home = headNY ? NYBASE : BASE;
   if(navigator.share){ try{ await navigator.share({title: headNY ? nt('title') : t('title'), url:home}); return; }catch(e){ if(e && e.name==='AbortError') return; } }
-  const old=b.textContent; try{ await navigator.clipboard.writeText(home); b.textContent=t('copied'); }catch(e){ b.textContent=home; } setTimeout(()=>b.textContent=old, 2500); }); }
+  const old=b.textContent; try{ await navigator.clipboard.writeText(home); b.textContent=t('copied'); setTimeout(()=>b.textContent=old, 2500); }catch(e){ notice(b, home); } }); }
 /* ป้าย "เลื่อนลง" ทุกหน้า: ขึ้นเมื่อยังมีเนื้อหาด้านล่างจอ หายเมื่อใกล้สุดหน้า */
 const moreEl = document.createElement('button'); moreEl.id = 'more'; moreEl.className = 'hide'; moreEl.type = 'button';
 moreEl.onclick = () => scrollBy({top:innerHeight*.7, behavior:RM?'auto':'smooth'});
@@ -725,12 +726,18 @@ addEventListener('resize', () => fitAll());
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitAll());
 
 /* ---------- ปุ่มแชร์ ---------- */
+/* ข้อความยืนยันยาวๆ ไม่ใส่ในปุ่ม (ล้นปุ่ม) แสดงเป็นกล่องข้อความใต้แถวปุ่มแทน */
+function notice(anchor, text){
+  const row = anchor.closest('.row') || anchor; let n = row.nextElementSibling;
+  if(!n || !n.classList.contains('ntc')){ n = document.createElement('p'); n.className = 'ntc'; row.after(n); }
+  n.textContent = text; n.classList.remove('hide'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.add('hide'), 7000);
+}
 async function copy(text, btn){
   const old = btn.textContent;
   try{ await navigator.clipboard.writeText(text); btn.textContent=t('copied'); }
   catch(e){ let ta=btn.closest('.share').querySelector('.copybox');
     if(!ta){ ta=document.createElement('textarea'); ta.className='copybox'; ta.readOnly=true; btn.closest('.share').appendChild(ta); }
-    ta.value=text; ta.focus(); ta.select(); btn.textContent=t('copyHold'); }
+    ta.value=text; ta.focus(); ta.select(); notice(btn, t('copyHold')); return; }
   setTimeout(()=>btn.textContent=old, 2500);
 }
 /* ลิงก์แชร์ไลน์: ในเบราว์เซอร์ของไลน์ /R/share พาไปหน้าแรกของไลน์ ต้องใช้ /R/msg/text/ ถึงจะขึ้นหน้าเลือกเพื่อน */
@@ -738,6 +745,9 @@ const lineUrl = text => 'https://line.me/R/msg/text/?' + encodeURIComponent(text
 const lineTgt = () => IN_LINE ? '' : ' target="_blank"';
 function shareRow(code, msg, base){
   const link = (base || ROOT) + '#' + code;
+  /* ในไลน์ ปุ่มคัดลอก/ส่งไลน์/แชร์ ทำได้อย่างเดียวคือคัดลอก จึงเหลือปุ่มเขียวปุ่มเดียว */
+  if(IN_LINE) return `<div class="share"><div class="row" style="margin-top:12px"><a class="btn line wide" href="${esc(lineUrl(msg+'\n'+link))}" data-text="${esc(msg+'\n'+link)}" rel="noopener">${t('lineCopyBtn')}</a></div><p class="hint linehint hide">${t('lineCopied')}</p>
+  ${window.IWISH_PREVIEW?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-try="${esc(code)}">${nt('tryLink')}</button></div>`:''}</div>`;
   return `<div class="share"><div class="row" style="margin-top:12px"><button class="btn main" data-copy="${esc(link)}">${t('copy')}</button><a class="btn line" href="${esc(lineUrl(msg+'\n'+link))}" data-text="${esc(msg+'\n'+link)}"${lineTgt()} rel="noopener">${t('line')}</a></div><p class="hint linehint hide">${t('lineCopied')}</p>
   ${navigator.share?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-share="${esc(link)}" data-msg="${esc(msg)}">${t('share')}</button></div>`:''}
   ${window.IWISH_PREVIEW?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-try="${esc(code)}">${nt('tryLink')}</button></div>`:''}</div>`;
@@ -1793,7 +1803,7 @@ async function makeCardNY(Q, step){
   step(.75);
   return c;
 }
-const nyCardBtns = () => `<div class="row nycard" style="margin-top:10px"><button class="btn sub" data-card>${nt('cardSave')}</button><button class="btn sub" data-nyshare>${nt('cardShare')}</button></div>`;
+const nyCardBtns = () => `<div class="row nycard" style="margin-top:10px"><button class="btn sub" data-card>${nt('cardSave')}</button>${IN_LINE ? '' : `<button class="btn sub" data-nyshare>${nt('cardShare')}</button>`}</div>`;
 function bindNYCard(root, Q0, code0){
   /* รับค่าหรือฟังก์ชันก็ได้ (หน้าตอบกลับเปลี่ยนคำตอบได้ตลอดโดยไม่สร้างปุ่มใหม่) */
   const gQ = typeof Q0 === 'function' ? Q0 : () => Q0, gC = typeof code0 === 'function' ? code0 : () => code0;
@@ -1807,7 +1817,7 @@ function bindNYCard(root, Q0, code0){
       const url = NYBASE + '#' + code;
       if(canFile){ try{ await navigator.share({files:[file], title:nt('title')}); }catch(e){} }
       else if(navigator.share){ try{ await navigator.share({title:nt('title'), url}); }catch(e){} }
-      else { const old = b.textContent; try{ await navigator.clipboard.writeText(url); b.textContent = t('copiedChat'); }catch(e){ try{ const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); b.textContent = t('copiedChat'); }catch(_){ b.textContent = url; } } setTimeout(() => b.textContent = old, 3000); }
+      else { try{ await navigator.clipboard.writeText(url); notice(b, t('copiedChat')); }catch(e){ try{ const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); notice(b, t('copiedChat')); }catch(_){ notice(b, url); } } }
     }catch(e){ console.error(e); } finally{ b.disabled = false; }
   });
 }
