@@ -429,7 +429,7 @@ const TX = {
   s3h:'ให้ใครไปส่งจดหมาย?', s3p:'เลือกคนส่งจดหมายไปขั้วโลกเหนือ',
   s4h:'จดหมายพร้อมส่งแล้ว!', s4p:s=>`ส่งลิงก์ให้ซานต้า ${s} ได้เลย`, by:c=>`ส่งโดย ${c}`, peek:'ดูว่าซานต้าจะเห็นอะไร', again:'เขียนใหม่', back:'ย้อน', next:'ถัดไป', seal:'ปิดซอง',
   copy:'คัดลอกลิงก์', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE',
-  badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง หรือเป็นจดหมายแบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
+  home:'กลับไปหน้าแรก', badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง หรือเป็นจดหมายแบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
   coverH:s=>`ถึงซานต้า ${s}`, coverP:c=>`${c} กำลังเอาจดหมายมาส่งที่ขั้วโลกเหนือ...`, go:'เปิดจดหมาย', coming:c=>`${c} กำลังมา...`, tapBox:'แตะที่ไหนก็ได้เพื่อเปิดจดหมาย', tapEnv:'แตะที่ไหนก็ได้เพื่อเปิดซอง', boxA:'ตู้ไปรษณีย์', envA:'ซองจดหมาย',
   fromKid:m=>`จดหมายจากหนู ${m}`, fromShop:s=>`จาก ${s}`, shopBtn:'ดูของชิ้นนี้ในร้าน', leave:'ปุ่มด้านล่างจะพาออกจากหน้านี้ไปที่', ownWarn:'ลิงก์นี้คนส่งใส่มาเอง เช็กชื่อร้านและราคาในแอปก่อนจ่ายเงินทุกครั้ง', goShop:s=>`ไปที่ ${s}`, notYet:'ยังก่อน',
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
@@ -444,7 +444,7 @@ const TX = {
   s3h:'Who delivers your letter?', s3p:'Pick who carries it to the North Pole',
   s4h:'Your letter is ready!', s4p:s=>`Send the link to Santa ${s}`, by:c=>`Delivered by ${c}`, peek:'See what Santa will see', again:'Start over', back:'Back', next:'Next', seal:'Seal it',
   copy:'Copy link', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE',
-  badH:"Can't open this letter", badP:'The link may have been cut off, or it is an old-style letter. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
+  home:'Back to the home page', badH:"Can't open this letter", badP:'The link may have been cut off, or it is an old-style letter. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
   coverH:s=>`Dear Santa ${s}`, coverP:c=>`${c} is bringing a letter to the North Pole...`, go:'Open', coming:c=>`${c} is on the way...`, tapBox:'Tap anywhere to open', tapEnv:'Tap anywhere to open the envelope', boxA:'Mailbox', envA:'Envelope',
   fromKid:m=>`A letter from ${m}`, fromShop:s=>`from ${s}`, shopBtn:'See it in the shop', leave:'The button below takes you away from this page to', ownWarn:'The sender added this link. Check the shop name and price in the app before you pay', goShop:s=>`Go to ${s}`, notYet:'Not now',
   aff:'This shop link is an affiliate link. If someone buys through it, the page maker may earn a commission from the shop. Your price stays the same.', noShop:'No shop link for this one. Santa can pick the shop',
@@ -1044,11 +1044,13 @@ function popOpen(e){ e.classList.remove('glow'); return e.animate([{transform:'s
 /* ====================== ซานต้าเปิดจดหมาย ====================== */
 function bad(){
   view = 'route';
-  app.innerHTML = `<section class="panel"><h2>${t('badH')}</h2><p class="lead">${t('badP')}</p>
-  <label for="paste">${t('pasteL')}</label><input type="text" id="paste" autocomplete="off"><div class="nav"><button class="btn main" id="op">${t('open')}</button></div><p class="warn hide" id="pe">${t('badE')}</p>
-  <div class="nav"><button class="btn sub wide" id="mk">${t('writeOwn')}</button></div></section>`;
+  const ny = /\/ny\/(?:index\.html)?$/.test(location.pathname), T = k => ny ? nt(k) : t(k);   /* หน้า /ny/ ใช้คำของปีใหม่ */
+  if(ny) song('ny');
+  app.innerHTML = `<section class="panel"><h2>${T('badH')}</h2><p class="lead">${T('badP')}</p>
+  <label for="paste">${T('pasteL')}</label><input type="text" id="paste" autocomplete="off"><div class="nav"><button class="btn main" id="op">${T('open')}</button></div><p class="warn hide" id="pe">${T('badE')}</p>
+  <div class="nav"><button class="btn sub wide" id="mk">${t('home')}</button></div></section>`;
   $('#op').onclick = () => { const c=String($('#paste').value).trim().replace(/^.*#/,''); const d=decode(c); if(!d||d.bad){ $('#pe').classList.remove('hide'); return; } setHash(c); route(c); };
-  $('#mk').onclick = () => toMaker();
+  $('#mk').onclick = () => { location.href = ROOT; };   /* กลับไปหน้าแรก (หน้าปกเลือกธีม) */
 }
 let opened = false, preview = false, RS = {ans:0, url:'', iname:''};
 const pvBar = ny => preview ? `<div class="pvbar"><button class="btn sub" data-pvback>${ny?nt('pvBack'):t('pvBack')}</button><span>${ny?nt('pvLabel'):t('pvLabel')}</span></div>` : '';
@@ -1216,7 +1218,7 @@ const NYT = {
     tapEnv:'แตะซองเพื่อเปิด', swipe:'ปัดไปทางซ้ายเพื่อเปิดการ์ด', pick:'เลือกของขวัญที่อยากได้ 1 ชิ้น', pickP:n=>`${n} ใส่มาให้เลือก`, justWish:'ไม่ต้องหรอก ขอแค่คำอวยพรก็พอ',
     seeShop:s=>`ดูใน ${s} ↗`, emoH:'ส่งอีโมจิ (ไม่บังคับ)', msgL:'อวยพรกลับสั้นๆ (ไม่บังคับ)', msgPh:'เช่น ขอบคุณนะ สวัสดีปีใหม่!', yours:'คำตอบของเรา',
     pvPick:'ตรงนี้ผู้รับเป็นคนเลือก ตอนนี้แค่ให้ดูว่ามีอะไรบ้าง', writeMine:'เขียน ส.ค.ส. ส่งบ้าง', rTitle:n=>`${n} ตอบ ส.ค.ส. แล้ว`, buy:s=>`ไปที่ร้าน (${s}) ↗`, noLink:'ของชิ้นนี้ไม่มีลิงก์ร้าน',
-    again2:'เขียน ส.ค.ส. อีกใบ', nameHint:'ลิงก์นี้ไม่มีชื่อของ พิมพ์ชื่อของที่ช่องนี้ได้เลย', cardSave:'📸 บันทึกการ์ด', cardShare:'แชร์', pvLabel:'ตัวอย่างที่จะส่ง', pvBack:'← กลับไปหน้าส่ง ส.ค.ส.', foot:'การ์ดไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน', pickIn:'เลือกของขวัญ 1 ชิ้น 🎁', tapIn:'แตะเลือกของขวัญในการ์ดได้เลย', picked:'เลือก', onlyWish:'ขอแค่คำอวยพรก็พอ 💛', tryLink:'▶ ลองเปิดลิงก์นี้ (เฉพาะหน้าทดลอง)' },
+    again2:'เขียน ส.ค.ส. อีกใบ', badH:'เปิด ส.ค.ส. ไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายระหว่างส่ง หรือเป็นลิงก์แบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์ ส.ค.ส.', open:'เปิด ส.ค.ส.', badE:'ลิงก์นี้ยังเปิดไม่ได้', nameHint:'ลิงก์นี้ไม่มีชื่อของ พิมพ์ชื่อของที่ช่องนี้ได้เลย', cardSave:'📸 บันทึกการ์ด', cardShare:'แชร์', pvLabel:'ตัวอย่างที่จะส่ง', pvBack:'← กลับไปหน้าส่ง ส.ค.ส.', foot:'การ์ดไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน', pickIn:'เลือกของขวัญ 1 ชิ้น 🎁', tapIn:'แตะเลือกของขวัญในการ์ดได้เลย', picked:'เลือก', onlyWish:'ขอแค่คำอวยพรก็พอ 💛', tryLink:'▶ ลองเปิดลิงก์นี้ (เฉพาะหน้าทดลอง)' },
   en:{ title:'I Wish ✉ New Year card', tpGo:'Write a New Year card', tag:'Send New Year happiness\nLet them pick the gift they love', thNy:'🎆 New Year', thX:'🎄 Christmas', trust:'Free, plays in your browser, no sign-up',
     s0h:'Who is your card for?', s0p:"Type the recipient's name, then yours", toL:'To', fromL:'From', phTo:"Type the recipient's name", phFrom:'Type your name',
     s1h:'Your wish', s1p:'Pick one, or write your own', own:'✏️ Write my own', ownPh:'Type your New Year wish',
@@ -1227,7 +1229,7 @@ const NYT = {
     tapEnv:'Tap the envelope to open', swipe:'Swipe left to open the card', pick:'Pick 1 gift you want', pickP:n=>`${n} put these in for you`, justWish:'No need, your wishes are enough',
     seeShop:s=>`View on ${s} ↗`, emoH:'Send an emoji (optional)', msgL:'A short wish back (optional)', msgPh:'e.g. Thank you! Happy New Year!', yours:'Your answer',
     pvPick:'The recipient picks here. This is just a look at the choices.', writeMine:'Send a card back', rTitle:n=>`${n} answered your card`, buy:s=>`Go to the shop (${s}) ↗`, noLink:'This gift has no shop link',
-    again2:'Write another card', nameHint:"This link has no item name. Type the name here", cardSave:'📸 Save card', cardShare:'Share', pvLabel:"Preview of what you'll send", pvBack:'← Back to send', foot:"Cards aren't saved anywhere; everything lives in the link. We only count visits anonymously.", pickIn:'Pick 1 gift 🎁', tapIn:'Tap a gift on the card to pick it', picked:'picked', onlyWish:'Just your wishes 💛', tryLink:'▶ Open this link here (preview only)' }
+    again2:'Write another card', badH:"Can't open this card", badP:'The link may have been cut off on the way, or it is an old-style link. Copy the whole link and paste it here', pasteL:'Card link', open:'Open card', badE:"This link still can't be opened", nameHint:"This link has no item name. Type the name here", cardSave:'📸 Save card', cardShare:'Share', pvLabel:"Preview of what you'll send", pvBack:'← Back to send', foot:"Cards aren't saved anywhere; everything lives in the link. We only count visits anonymously.", pickIn:'Pick 1 gift 🎁', tapIn:'Tap a gift on the card to pick it', picked:'picked', onlyWish:'Just your wishes 💛', tryLink:'▶ Open this link here (preview only)' }
 };
 const nt = (k, ...a) => { const v = NYT[UI][k]; return typeof v==='function' ? v(...a) : v; };
 const NYL = {  /* ข้อความที่อยู่บนการ์ด ใช้ภาษาของคนส่ง */
