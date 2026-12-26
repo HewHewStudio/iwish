@@ -73,6 +73,9 @@ header h1{font-size:clamp(15px,4.4vw,19px);line-height:1.2;margin:0;font-weight:
 .steps i.on{background:var(--red)}
 label{display:block;font-weight:600;margin:12px 0 4px}
 input[type=text],input[type=url],textarea{width:100%;font-size:16px;border:2px solid #e2cfb6;border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink)}
+/* ภาษาไทย: เว้นที่ให้สระบน วรรณยุกต์ และสระล่าง ไม่ให้โดนตัด */
+input[type=text],input[type=url]{line-height:1.9;min-height:52px;padding-top:8px;padding-bottom:8px}
+textarea{line-height:1.75!important;padding-top:10px;padding-bottom:10px}
 textarea{resize:none;min-height:84px;line-height:1.5}
 .pre{display:flex;align-items:center;gap:8px}
 .pre .chip{flex:none;background:#f3e3cd;color:var(--red2);font-weight:700;border-radius:12px;padding:10px 12px;line-height:1.3;white-space:nowrap}
@@ -1196,7 +1199,7 @@ const NY_GIFTS = [
   {id:5, hide:true, img:null, emo:'🌿', name:['ชุดยาดม','Herbal inhaler set']}   /* เลิกใช้แล้ว เก็บไว้ให้ลิงก์เก่าเปิดได้ */
 ];
 const NY_EMO = ['😍','🤤','😂','😏','🙄'];
-const NY_MSG = 90, NY_RMSG = 60, NY_STEPS = 4;
+const NY_MSG = 90, NY_RMSG = 60, NY_STEPS = 4, NY_NAME = 40;
 const NY_TPL = [
   {id:1, lab:['ผู้ใหญ่','For elders'], th:n=>`ขออำนาจคุณพระศรีรัตนตรัยคุ้มครอง ให้${n}มีสุขภาพแข็งแรงและมีความสุขตลอดปี`, en:n=>`May all that is sacred watch over you${n?`, ${n},`:''} with good health and happiness all year.`},
   {id:2, lab:['ทั่วไป','Classic'], th:()=>'ขอให้มีความสุขมากๆ สุขภาพแข็งแรง คิดสิ่งใดก็ขอให้สมปรารถนา', en:()=>'Wishing you lots of happiness and good health. May all your wishes come true.'},
@@ -1242,8 +1245,38 @@ const song = k => { setHead(k==='ny'); try{ if(Music) Music.setSong(k); }catch(e
 const sfx = k => { try{ if(Music) Music.sfx(k); }catch(e){} };
 
 /* ---------- ลิงก์ ---------- */
-function putGift(w, g){ if(g.p){ w.put(0,1); w.put(g.p,4); } else { w.put(1,1); const has = !!g.store; w.put(has?1:0,1); w.str(g.name); if(has) w.store(g.store); } }
-function getGift(r){ if(!r.get(1)) return {p:r.get(4)}; const has = r.get(1), g = {name:r.str(40)}; if(has) g.store = r.store(); return g; }
+function putGift(w, g){ if(g.p){ w.put(0,1); w.put(g.p,4); } else { w.put(1,1); const has = !!g.store; w.put(has?1:0,1); w.str(g.name); if(has) putStore(w, g.store); } }
+function getGift(r){ if(!r.get(1)) return {p:r.get(4)}; const has = r.get(1), g = {name:r.str(NY_NAME+20)}; if(has) g.store = getStore(r); return g; }
+/* ลิงก์ร้านแบบสั้นที่สุด: ชื่อเว็บเป็นเลขลำดับ แล้วแยกแบบของทางเดิน
+   1 = รหัสสั้น /AbC123 (6 บิตต่อตัว)  2 = /product/ร้าน/สินค้า (ตัวเลข)  3 = Amazon /dp/รหัส  0 = แบบอื่น */
+const B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function putNum(w, d){ w.put(d.length-1,4); for(const c of d) w.put(+c,4); }
+function getNum(r){ let n = r.get(4)+1, d = ''; while(n--) { const v = r.get(4); if(v>9) throw 0; d += v; } return d; }
+function putStore(w, st){
+  const host = st.split('/')[0], path = st.slice(host.length), k = HOSTS.indexOf(host);
+  w.put(k>0?k:0,6); if(!(k>0)) w.str(host);
+  let m;
+  if((m = path.match(/^\/([A-Za-z0-9]{1,32})$/))){ w.put(1,2); w.put(m[1].length-1,5); for(const c of m[1]) w.put(B62.indexOf(c),6); }
+  else if((m = path.match(/^\/product\/(\d{1,16})\/(\d{1,16})$/))){ w.put(2,2); putNum(w,m[1]); putNum(w,m[2]); }
+  else if((m = path.match(/^\/dp\/([A-Z0-9]{10})$/))){ w.put(3,2); for(const c of m[1]) w.put(B62.indexOf(c),6); }
+  else { w.put(0,2); w.str(path); }
+}
+function getStore(r){
+  const k = r.get(6), host = k ? HOSTS[k] : r.str(60); if(host===undefined) throw 0;
+  const kind = r.get(2); let path = '';
+  if(kind===1){ let n = r.get(5)+1; path = '/'; while(n--){ const c = B62[r.get(6)]; if(!c) throw 0; path += c; } }
+  else if(kind===2) path = '/product/' + getNum(r) + '/' + getNum(r);
+  else if(kind===3){ path = '/dp/'; for(let i=0;i<10;i++){ const c = B62[r.get(6)]; if(!c) throw 0; path += c; } }
+  else path = r.str(200);
+  return host + path;
+}
+/* ลิงก์ร้านยาว -> แบบสั้นที่ยังเปิดได้ (Shopee: /product/ร้าน/สินค้า, Amazon: /dp/รหัส) */
+function shortStore(st){
+  const host = st.split('/')[0], path = st.slice(host.length); let m;
+  if(/(^|\.)shopee\./.test(host) && (m = path.match(/-i\.(\d+)\.(\d+)$/))) return host + '/product/' + m[1] + '/' + m[2];
+  if(/amazon\./.test(host) && (m = path.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:\/|$)/))) return host + '/dp/' + m[1];
+  return st;
+}
 function encNY(N){
   const w = new BitW(); w.put(VER,3); w.put(0,1); w.put(1,4);
   w.put(N.lang==='en'?1:0,1); w.put(N.showLink?1:0,1); w.put(N.own?0:N.tpl,2); w.put(N.gifts.length===3?1:0,1);
@@ -1268,14 +1301,14 @@ function nyItem(g, li, slot){
   if(!g) return null;
   if(g.p){ const p = byId(NY_GIFTS, g.p); if(!p) return null; return {name:p.name[li], img:p.img, emo:p.emo, url:''}; }
   const c = g.store ? checkUrl('https://'+g.store) : {};
-  return {name: cleanS(g.name,30), img: NYIMG.box[slot] || null, emo:'🎁', col: NY_BOXCOL[slot], url: c.ok?c.url:'', host:c.host||'', shop:c.shop||''};
+  return {name: cleanS(g.name,NY_NAME), img: NYIMG.box[slot] || null, emo:'🎁', col: NY_BOXCOL[slot], url: c.ok?c.url:'', host:c.host||'', shop:c.shop||''};
 }
 function decodeNY(x){
   const lang = x.en ? 'en' : 'th', li = x.en ? 1 : 0;
   const to = cleanS(x.to,12), from = cleanS(x.from,12);
   if(!to || !from) return {bad:true};
   if(x.kind==='nl'){
-    const gifts = x.gifts.map(g => g.p ? g : {name: cleanS(g.name,30), store: g.store && checkUrl('https://'+g.store).ok ? g.store : ''});
+    const gifts = x.gifts.map(g => g.p ? g : {name: cleanS(g.name,NY_NAME), store: g.store && checkUrl('https://'+g.store).ok ? g.store : ''});
     const items = gifts.map((g,i) => nyItem(g, li, i)); if(items.some(it => !it)) return {bad:true};
     const N = {lang, to, from, showLink:x.showLink, tpl:x.tpl, own:!x.tpl, msg: x.tpl ? '' : cleanS(x.msg, NY_MSG), gifts, items};
     if(N.tpl && !byId(NY_TPL, N.tpl)) return {bad:true};
@@ -1283,7 +1316,7 @@ function decodeNY(x){
   }
   if(x.pick>3 || x.emo>NY_EMO.length) return {bad:true};  /* pick 0-2 = ของชิ้นที่เลือก, 3 = ขอแค่คำอวยพร */
   let gift = null, item = null;
-  if(x.pick<3){ gift = x.gift.p ? x.gift : {name: cleanS(x.gift.name,30), store: x.gift.store && checkUrl('https://'+x.gift.store).ok ? x.gift.store : ''};
+  if(x.pick<3){ gift = x.gift.p ? x.gift : {name: cleanS(x.gift.name,NY_NAME), store: x.gift.store && checkUrl('https://'+x.gift.store).ok ? x.gift.store : ''};
     item = nyItem(gift, li, x.pick); if(!item) return {bad:true}; }
   return {kind:'nr', Q:{lang, to, from, pick:x.pick, emo:x.emo, msg: cleanS(x.msg, NY_RMSG), gift, item}};
 }
@@ -1291,15 +1324,17 @@ function decodeNY(x){
 /* ---------- แชร์ข้อความจาก Shopee -> ลิงก์ + ชื่อของ ---------- */
 function parseShare(text){
   const raw = String(text||''), m = raw.match(/https?:\/\/[^\s"'<>]+/i);
-  const c = m ? checkUrl(m[0]) : {err:''};
-  let name = raw.replace(/https?:\/\/[^\s"'<>]+/ig, ' ')
-    .replace(/\[[^\]]*\]|【[^】]*】|「[^」]*」/g, ' ')
-    .replace(/(?:฿|THB|RM|₱|S\$|Rp|₫)\s*[\d.,]+(?:\s*-\s*(?:฿|THB)?\s*[\d.,]+)?|[\d.,]+\s*(?:฿|บาท)/gi, ' ')
-    .replace(/ในราคา|ราคา|ที่\s*Shopee\s*(?:ตอนนี้)?|ซื้อเลย|ช้อปเลย|Check out|Get it on Shopee(?: now)?|on Shopee|Shopee/gi, ' ')
-    .replace(/^\s*ดู(?=\s)/, ' ').replace(/\s+for\s*\.?\s*$/i, ' ').replace(/\bfor\s*\.(?=\s|$)/i, ' ')
-    .replace(/[!！?？]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,:;\-–]+|[\s.,:;\-–]+$/g, '').trim();
+  const c = m ? checkUrl(m[0].replace(/(\/(?:dp|gp\/product)\/[A-Z0-9]{10})\/?ref=.*$/, '$1')) : {err:''};
+  let name = raw.replace(/\s+/g, ' ').trim();
+  /* ตัดคำเปิดของข้อความแชร์ */
+  name = name.replace(/^(?:ลองเข้ามาดูสินค้า|ลองเข้ามาดู|เข้ามาดูสินค้า|ดูสินค้านี้|ดูสินค้า|มาดู|ลองดู|ดู|Check out this product|Check this out|Check out|Take a look at|Look at)\s*[:：]?\s*/i, '');
+  /* ตัดตั้งแต่ราคา ส่วนลด หรือคำชวนซื้อเป็นต้นไป */
+  const stop = name.search(/https?:\/\/|ลดราคา|ลดเหลือ|เหลือ\s*฿|฿|THB\s*\d|\d[\d,.]*\s*บาท|ซื้อได้ใน|ซื้อเลย|ช้อปเลย|ในราคา|ราคาเพียง|ราคา\s*\d|ที่\s*Shopee|ใน\s*Shopee|บน\s*Shopee|\bBuy\b|\bfor\s+(?:only\s+)?(?:฿|THB|\$|RM|₱|S\$|Rp|₫)|\bonly\s+(?:฿|THB|\$)|\bon\s+Shopee|\bGet it on|Shop now/i);
+  if(stop >= 0) name = name.slice(0, stop);
+  name = name.replace(/\[[^\]]*\]|【[^】]*】|「[^」]*」/g, ' ')
+    .replace(/[!！?？]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,:;\-–|]+|[\s.,:;\-–|]+$/g, '').trim();
   let arr = Array.from(name);
-  if(arr.length > 30){ let s = arr.slice(0,30).join(''); const sp = s.lastIndexOf(' '); if(sp > 14) s = s.slice(0, sp); name = s.trim(); }
+  if(arr.length > NY_NAME){ let s = arr.slice(0, NY_NAME).join(''); const sp = s.lastIndexOf(' '); if(arr[NY_NAME] !== ' ' && sp > 16) s = s.slice(0, sp); name = s.trim(); }
   return {c, name, hasUrl: !!m};
 }
 
@@ -1364,12 +1399,12 @@ function makerNY(){
   const pa=$('#nypaste'), pn=$('#nypname'), put=$('#nyput');
   const pState = () => { const r = parseShare(NS.paste), m=$('#nypmsg');
     if(m){ m.className = r.c.ok ? 'okt' : 'warn'; m.textContent = r.c.ok ? t('urlOk', r.c.shop) : (r.hasUrl ? nt('noShop') : ''); }
-    const nh = $('#nynmh'); if(nh) nh.classList.toggle('hide', !(r.hasUrl && !r.name && !cleanS(NS.pname,30)));
-    if(put) put.disabled = !cleanS(NS.pname,30); return r; };
+    const nh = $('#nynmh'); if(nh) nh.classList.toggle('hide', !(r.hasUrl && !r.name && !cleanS(NS.pname,NY_NAME)));
+    if(put) put.disabled = !cleanS(NS.pname,NY_NAME); return r; };
   if(pa) pa.oninput = () => { NS.paste = pa.value; const r = pState(); if(r.name && (!NS.pname || NS._auto===NS.pname)){ NS.pname = r.name; NS._auto = r.name; if(pn) pn.value = r.name; } pState();
-    if(r.hasUrl && !r.name && !cleanS(NS.pname,30) && pn){ pn.focus({preventScroll:true}); pn.scrollIntoView({block:'center', behavior:RM?'auto':'smooth'}); } };
-  if(pn) pn.oninput = () => { NS.pname = capLen(pn,30); pState(); };
-  if(put) put.onclick = () => { const r = parseShare(NS.paste), nm = cleanS(NS.pname,30); if(!nm) return; NS.gifts[NS.edit] = {name:nm, store: r.c.ok ? r.c.store : ''}; nyNextEdit(); };
+    if(r.hasUrl && !r.name && !cleanS(NS.pname,NY_NAME) && pn){ pn.focus({preventScroll:true}); pn.scrollIntoView({block:'center', behavior:RM?'auto':'smooth'}); } };
+  if(pn) pn.oninput = () => { NS.pname = capLen(pn,NY_NAME); pState(); };
+  if(put) put.onclick = () => { const r = parseShare(NS.paste), nm = cleanS(NS.pname,NY_NAME); if(!nm) return; NS.gifts[NS.edit] = {name:nm, store: r.c.ok ? shortStore(r.c.store) : ''}; nyNextEdit(); };
   if(pa) pState();
   const sh=$('#nyShow'); if(sh) sh.onchange = () => { NS.showLink = sh.checked; };
   const back=$('#back'); if(back) back.onclick = () => { NS.step--; NS.edit=-1; makerNY(); scrollTo(0,0); };
@@ -1395,7 +1430,7 @@ function nyEditor(i){
     <div class="or">${nt('real')}</div>
     <label for="nypaste">${nt('pasteL')}</label><textarea id="nypaste" rows="3" placeholder="${esc(nt('pastePh'))}">${esc(NS.paste)}</textarea>
     <p class="warn" id="nypmsg"></p>
-    <label for="nypname">${nt('nameL')}</label><input type="text" id="nypname" maxlength="30" autocomplete="off" placeholder="${esc(nt('namePh'))}" value="${esc(NS.pname)}"><p class="warn hide" id="nynmh">${nt('nameHint')}</p>
+    <label for="nypname">${nt('nameL')}</label><input type="text" id="nypname" maxlength="60" autocomplete="off" placeholder="${esc(nt('namePh'))}" value="${esc(NS.pname)}"><p class="warn hide" id="nynmh">${nt('nameHint')}</p>
     <div class="row" style="margin-top:8px"><button class="btn main" id="nyput" disabled>${nt('putIn')}</button></div>
     <p class="where">${t('where')}</p></div>`;
 }
