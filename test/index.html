@@ -268,6 +268,7 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .nyin .nylink{font-size:.6em;margin-top:.15em}
 .nyin .nywish{margin-top:.4em;flex-direction:row;justify-content:center;padding:.4em .3em;font-size:.68em;font-weight:700;border-radius:999px;border:2px solid #eadbc6}
 .nyin .nyg:disabled{opacity:1}
+.linehint.big{font-size:16px;font-weight:700;color:var(--ink);background:#fff3c4;border-radius:12px;padding:10px 12px;margin-top:10px}
 .nyrow{display:flex;align-items:center;gap:.45em;margin:.3em 0 .5em;text-align:left;width:100%}
 .nyrow.one{justify-content:center;text-align:center}
 .nyre{font-size:2.9em;line-height:1;flex:none}
@@ -455,7 +456,7 @@ const TX = {
   s2h:'อยากบอกอะไรซานต้า?', s2p:'เลือกข้อความสำเร็จรูป หรือพิมพ์เองก็ได้', own:'✏️ พิมพ์เอง', ownPh:'พิมพ์ข้อความถึงซานต้า', prevL:'หน้าตาจดหมาย',
   s3h:'ให้ใครไปส่งจดหมาย?', s3p:'เลือกคนส่งจดหมายไปขั้วโลกเหนือ',
   s4h:'จดหมายพร้อมส่งแล้ว!', s4p:s=>`ส่งลิงก์ให้ซานต้า ${s} ได้เลย`, by:c=>`ส่งโดย ${c}`, peek:'ดูว่าซานต้าจะเห็นอะไร', again:'เขียนใหม่', back:'ย้อน', next:'ถัดไป', seal:'ปิดซอง',
-  copy:'คัดลอกลิงก์', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE',
+  copy:'คัดลอกลิงก์', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE', lineCopied:'คัดลอกข้อความกับลิงก์ไว้แล้ว ถ้าไลน์ไม่ขึ้นหน้าเลือกเพื่อน ให้เปิดแชทแล้วกดวางได้เลย', lineInApp:'คัดลอกแล้ว ปิดหน้านี้ แล้ววางในแชทไลน์ได้เลย', lineDone:'คัดลอกแล้ว ✓',
   home:'กลับไปหน้าแรก', badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง หรือเป็นจดหมายแบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
   coverH:s=>`ถึงซานต้า ${s}`, coverP:c=>`${c} กำลังเอาจดหมายมาส่งที่ขั้วโลกเหนือ...`, go:'เปิดจดหมาย', coming:c=>`${c} กำลังมา...`, tapBox:'แตะที่ไหนก็ได้เพื่อเปิดจดหมาย', tapEnv:'แตะที่ไหนก็ได้เพื่อเปิดซอง', boxA:'ตู้ไปรษณีย์', envA:'ซองจดหมาย',
   fromKid:m=>`จดหมายจากหนู ${m}`, fromShop:s=>`จาก ${s}`, shopBtn:'ดูของชิ้นนี้ในร้าน', leave:'ปุ่มด้านล่างจะพาออกจากหน้านี้ไปที่', ownWarn:'ลิงก์นี้คนส่งใส่มาเอง เช็กชื่อร้านและราคาในแอปก่อนจ่ายเงินทุกครั้ง', goShop:s=>`ไปที่ ${s}`, notYet:'ยังก่อน',
@@ -470,7 +471,7 @@ const TX = {
   s2h:'What do you want to tell Santa?', s2p:'Pick a ready-made message, or type your own', own:'✏️ Type my own', ownPh:'Type your message to Santa', prevL:'Your letter',
   s3h:'Who delivers your letter?', s3p:'Pick who carries it to the North Pole',
   s4h:'Your letter is ready!', s4p:s=>`Send the link to Santa ${s}`, by:c=>`Delivered by ${c}`, peek:'See what Santa will see', again:'Start over', back:'Back', next:'Next', seal:'Seal it',
-  copy:'Copy link', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE',
+  copy:'Copy link', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE', lineCopied:'Message and link copied. If LINE doesn\'t show your friends, open a chat and paste it.', lineInApp:'Copied. Close this page and paste it in a LINE chat.', lineDone:'Copied ✓',
   home:'Back to the home page', badH:"Can't open this letter", badP:'The link may have been cut off, or it is an old-style letter. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
   coverH:s=>`Dear Santa ${s}`, coverP:c=>`${c} is bringing a letter to the North Pole...`, go:'Open', coming:c=>`${c} is on the way...`, tapBox:'Tap anywhere to open', tapEnv:'Tap anywhere to open the envelope', boxA:'Mailbox', envA:'Envelope',
   fromKid:m=>`A letter from ${m}`, fromShop:s=>`from ${s}`, shopBtn:'See it in the shop', leave:'The button below takes you away from this page to', ownWarn:'The sender added this link. Check the shop name and price in the app before you pay', goShop:s=>`Go to ${s}`, notYet:'Not now',
@@ -731,16 +732,35 @@ async function copy(text, btn){
   setTimeout(()=>btn.textContent=old, 2500);
 }
 /* ลิงก์แชร์ไลน์: ในเบราว์เซอร์ของไลน์ /R/share พาไปหน้าแรกของไลน์ ต้องใช้ /R/msg/text/ ถึงจะขึ้นหน้าเลือกเพื่อน */
-const lineUrl = text => IN_LINE ? 'https://line.me/R/msg/text/?' + encodeURIComponent(text) : 'https://line.me/R/share?text=' + encodeURIComponent(text);
+const lineUrl = text => 'https://line.me/R/msg/text/?' + encodeURIComponent(text);
 const lineTgt = () => IN_LINE ? '' : ' target="_blank"';
 function shareRow(code, msg, base){
   const link = (base || ROOT) + '#' + code;
-  return `<div class="share"><div class="row" style="margin-top:12px"><button class="btn main" data-copy="${esc(link)}">${t('copy')}</button><a class="btn line" href="${esc(lineUrl(msg+'\n'+link))}"${lineTgt()} rel="noopener">${t('line')}</a></div>
+  return `<div class="share"><div class="row" style="margin-top:12px"><button class="btn main" data-copy="${esc(link)}">${t('copy')}</button><a class="btn line" href="${esc(lineUrl(msg+'\n'+link))}" data-text="${esc(msg+'\n'+link)}"${lineTgt()} rel="noopener">${t('line')}</a></div><p class="hint linehint hide">${t('lineCopied')}</p>
   ${navigator.share?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-share="${esc(link)}" data-msg="${esc(msg)}">${t('share')}</button></div>`:''}
   ${window.IWISH_PREVIEW?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-try="${esc(code)}">${nt('tryLink')}</button></div>`:''}</div>`;
 }
 function bindCopy(root){
   root.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy, b));
+  /* ปุ่มส่งทางไลน์: ในเบราว์เซอร์ที่แชร์ได้ (Chrome/Safari) เปิดหน้าแชร์ของเครื่องให้เลือกไลน์
+     ในไลน์: คัดลอกข้อความไว้ก่อนเสมอ แล้วค่อยเปิดหน้าส่งของไลน์ ถ้าไลน์ไม่ขึ้นหน้าเลือกเพื่อนก็วางในแชทได้ */
+  root.querySelectorAll('a.btn.line[data-text]').forEach(a => a.onclick = async e => {
+    const text = a.dataset.text, hint = a.closest('.share')?.querySelector('.linehint');
+    if(!IN_APP && navigator.share){ e.preventDefault(); track('line-sheet');
+      try{ await navigator.share({text}); }catch(err){ if(err && err.name !== 'AbortError') location.href = a.href; } return; }
+    e.preventDefault(); track('line-tap');
+    let ok = false;
+    try{ await Promise.race([navigator.clipboard.writeText(text).then(() => ok = true), wait(700)]); }catch(err){}
+    if(!ok){ try{ const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); }catch(err){} }
+    /* ในไลน์ ลิงก์ส่งของไลน์พากลับหน้าแรกของไลน์ (ทิปเจอบน Android) จึงไม่เปิด แค่คัดลอกแล้วบอกให้วางในแชท */
+    if(IN_LINE){
+      if(ok){ if(hint){ hint.textContent = t('lineInApp'); hint.classList.add('big'); hint.classList.remove('hide'); } const old = a.textContent; a.textContent = t('lineDone'); setTimeout(() => a.textContent = old, 4000); }
+      else { const sh = a.closest('.share'); let ta = sh && sh.querySelector('.copybox'); if(sh && !ta){ ta = document.createElement('textarea'); ta.className = 'copybox'; ta.readOnly = true; sh.appendChild(ta); } if(ta){ ta.value = text; ta.focus(); ta.select(); } if(hint){ hint.textContent = t('copyHold'); hint.classList.remove('hide'); } }
+      return;
+    }
+    if(hint && ok) hint.classList.remove('hide');
+    setTimeout(() => { window.open(a.href, '_blank', 'noopener') || (location.href = a.href); }, ok ? 350 : 0);
+  });
   root.querySelectorAll('[data-try]').forEach(b => b.onclick = () => { preview = false; ownHash = b.dataset.try; try{ location.hash = b.dataset.try; }catch(e){} route(b.dataset.try); scrollTo(0,0); });
   root.querySelectorAll('[data-share]').forEach(b => b.onclick = async () => {
     try{ await navigator.share({title: headNY ? nt('title') : t('title'), text:b.dataset.msg, url:b.dataset.share}); }
@@ -1669,7 +1689,7 @@ function showCardNY(N, skip){
     if(ans !== lastAns){ lastAns = ans; o.querySelector('.nyans').innerHTML = ans; }
     o.querySelectorAll('[data-copy]').forEach(b => b.dataset.copy = link);
     o.querySelectorAll('[data-share]').forEach(b => b.dataset.share = link);
-    o.querySelectorAll('a.btn.line').forEach(a => a.href = lineUrl(msg + '\n' + link));
+    o.querySelectorAll('a.btn.line').forEach(a => { a.href = lineUrl(msg + '\n' + link); a.dataset.text = msg + '\n' + link; });
     if(cur.Q) preCard({nyQ:cur.Q}, 0, code);
   };
   app.querySelectorAll('[data-g]').forEach(b => b.onclick = e => {
