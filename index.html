@@ -1813,7 +1813,8 @@ function route(code, skip){
   else if(d.kind==='nl') readCardNY(d.N, skip && opened); else readReplyNY(d.Q, skip && opened);
   if(!skip) scrollTo(0,0);
 }
-addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return; ownHash=c; preview = false; route(c); });
+/* กดย้อนกลับจนลิงก์ว่าง: กลับหน้าแรก (ปก) ไม่ใช่หน้าเขียนจดหมายซานต้า */
+addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return; ownHash=c; preview = false; if(!c){ curCode = ''; showCover(); scrollTo(0,0); return; } route(c); });
 
 /* ---------- ปุ่มเปลี่ยนภาษา ไทย | EN ---------- */
 function applyUI(){
@@ -1990,7 +1991,8 @@ if(dq && dq.kind==='s' && !dq.bad){
   openCard({nyQ:dq.Q}, 0, ownHash).catch(e => console.error(e));
 } else route(ownHash);
 /* หน้าแรกของธีม: เฉพาะคนเปิดหน้าเว็บเปล่าๆ (ลิงก์จดหมาย/คำตอบข้ามไปเลย) */
-if(!ownHash){
+function showCover(){
+  if($('#titlePage')) return;
   const tp = document.createElement('div'); tp.className = 'tpage'; tp.id = 'titlePage';
   tp.innerHTML = `<div class="tpimg"><img src="" alt="I Wish"><div class="tpbot"><div class="tptag hide" id="tpTag"></div><button class="btn main tpgo" id="tpGo"></button><div class="tpsel" id="tpSel"></div></div></div>`;
   document.querySelector('main').appendChild(tp); document.body.classList.add('oncover');
@@ -1998,6 +2000,7 @@ if(!ownHash){
   $('#tpGo').onclick = () => { track('theme-'+curTheme); if(curTheme==='newyear') toMakerNY(); else maker();
     tp.classList.add('out'); document.body.classList.remove('oncover'); scrollTo(0,0); setTimeout(() => { tp.remove(); checkMore(); }, 400); };
 }
+if(!ownHash) showCover();
 /* โหลดรูปขั้นต่อไปไว้ก่อนแบบเงียบๆ (คนส่ง ของขวัญ ฉาก ซอง ตรา) */
 setTimeout(async () => {
   const list = [NYIMG.boxBg, NYIMG.boxClosed, NYIMG.boxOpen, NYIMG.front, NYIMG.inside, NYIMG.frontReply, ...NY_GIFTS.filter(g=>g.img).map(g=>g.img), ...CARRIERS.map(c=>c.img), ...PICKS.filter(p=>p.img && !p.hide).map(p=>p.img), THEME.scene, 'img/envelope.webp', 'img/paper.webp', 'img/santa.webp', ...ANSWERS.map(a=>a.img)];
