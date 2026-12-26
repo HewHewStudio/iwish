@@ -21,7 +21,7 @@
 <link rel="preload" as="image" href="img/scene.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Dancing+Script:wght@700&display=swap">
 <style>
 :root{color-scheme:dark;--sky1:#0b1638;--sky2:#1d3170;--paper:#fff7ea;--ink:#2b1b14;--soft:#6e5a4c;--red:#d3303c;--red2:#a51f2b;--green:#1f7a4a;--gold:#f2c14e;--snow:#f4f8ff}
 *{box-sizing:border-box;min-width:0}
@@ -32,9 +32,10 @@ img{max-width:100%}
 /* หน้าแรก: ภาพยึดขอบล่าง ด้านบนเติมสีท้องฟ้า */
 .tpage{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;transition:opacity .35s}
 .tpage.out{opacity:0;pointer-events:none}
-.tpsel{position:absolute;left:50%;bottom:17.5%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:94%}
+.tpbot{position:absolute;left:0;right:0;bottom:2.8%;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,18px);z-index:1}
+.tpsel{display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:94%}
 .tpsel .seg{background:#01194cd9;box-shadow:0 4px 16px #0006}
-.tpsel .seg button{color:#fff7ea;padding:7px 14px;min-height:38px;font-size:14px;white-space:nowrap}
+.tpsel .seg button{color:#fff7ea;padding:4px 12px;min-height:32px;font-size:13px;white-space:nowrap}
 .tpsel .seg button[aria-pressed=true]{background:#fff7ea;color:var(--red2)}
 .tpsel .soon{opacity:.6;cursor:default}
 .tpsel .soon small{font-size:11px}
@@ -43,8 +44,8 @@ img{max-width:100%}
 .tpimg img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tpimg::after{content:'';position:absolute;left:0;right:0;top:-1px;height:16%;background:linear-gradient(var(--cbg,#01194c),transparent);pointer-events:none}
 .tpsel,.tpgo{z-index:1}
-.tpgo{position:absolute;left:50%;bottom:8.5%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(16px,4.6vw,21px);padding:14px 24px;box-shadow:0 6px 22px #0008;animation:tpPulse 2.2s ease-in-out infinite}
-@keyframes tpPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+.tpgo{white-space:nowrap;font-size:clamp(16px,4.6vw,21px);padding:14px 24px;box-shadow:0 6px 22px #0008;animation:tpPulse 2.2s ease-in-out infinite}
+@keyframes tpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 body.oncover{overflow:hidden}
 /* หน้าแรก: แถบบนอยู่ที่เดิมเหมือนทุกหน้า (ลำโพง + ไทย|EN มุมขวาบน) แค่ซ่อนโลโก้กับชื่อ */
 body.oncover header{position:relative;z-index:45}
@@ -71,6 +72,9 @@ header h1{font-size:clamp(15px,4.4vw,19px);line-height:1.2;margin:0;font-weight:
 .steps i.on{background:var(--red)}
 label{display:block;font-weight:600;margin:12px 0 4px}
 input[type=text],input[type=url],textarea{width:100%;font-size:16px;border:2px solid #e2cfb6;border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink)}
+/* ภาษาไทย: เว้นที่ให้สระบน วรรณยุกต์ และสระล่าง ไม่ให้โดนตัด */
+input[type=text],input[type=url]{line-height:1.9;min-height:52px;padding-top:8px;padding-bottom:8px}
+textarea{line-height:1.75!important;padding-top:10px;padding-bottom:10px}
 textarea{resize:none;min-height:84px;line-height:1.5}
 .pre{display:flex;align-items:center;gap:8px}
 .pre .chip{flex:none;background:#f3e3cd;color:var(--red2);font-weight:700;border-radius:12px;padding:10px 12px;line-height:1.3;white-space:nowrap}
@@ -220,6 +224,146 @@ h3.gh{margin:14px 0 8px}
 .credit a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .car.stop img{animation:none}
 footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
+/* ===== ธีมปีใหม่ ===== */
+.tptag{white-space:pre-line;max-width:92%;text-align:center;color:#ffe27a;font:700 clamp(15px,4.5vw,21px)/1.35 Mali,sans-serif;text-shadow:0 0 3px #3a1d00,0 2px 4px #000c,0 0 14px #000a,0 0 24px #1e1f7299}
+.nyst{--w:min(100vw,520px);position:relative;width:var(--w);margin:0 0 12px calc(50% - var(--w)/2);min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;perspective:1800px;padding:54px 0 46px}
+.nybg{position:absolute;inset:-24px;background-size:cover;background-position:center 30%;filter:blur(10px) brightness(.45) saturate(1.15)}
+.nyenv{position:relative;z-index:2;border:0;background:none;padding:0;cursor:pointer;width:min(64%,300px);animation:nyBob 2.2s ease-in-out infinite;filter:drop-shadow(0 0 22px #f2c14e99);-webkit-tap-highlight-color:transparent}
+.nyenv img{width:100%;display:block}
+@keyframes nyBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.book{position:relative;z-index:2;width:min(92%,calc((100vh - 170px)*.64));width:min(88%,calc((100svh - 170px)*.64));aspect-ratio:820/1282;container-type:inline-size;transform-style:preserve-3d}
+.book .pg{position:absolute;inset:0}
+.book .pg>img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
+.pfront{transform-origin:5% 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .65s cubic-bezier(.3,.7,.3,1);touch-action:pan-y;cursor:grab;z-index:2;will-change:transform}
+.swipe{position:absolute;left:50%;bottom:5.2%;transform:translateX(-50%);white-space:nowrap;border:0;border-radius:999px;background:#2b1b14d9;color:#fff7ea;font:700 3.6cqw/1 Mali,sans-serif;padding:2.2cqw 4cqw;cursor:pointer;box-shadow:0 3px 10px #0006}
+.swipe i{display:inline-block;font-style:normal;animation:nySw 1.4s ease-in-out infinite}
+@keyframes nySw{0%{transform:translateX(6px)}60%{transform:translateX(-10px)}100%{transform:translateX(6px)}}
+.nytip{bottom:12px}
+.nybg.box{filter:none;inset:0;background-position:center 40%}
+.nybox{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(86%,360px)}
+.nybt{margin:0;text-align:center;color:#ffe27a;font:700 clamp(19px,5.6vw,26px)/1.35 Mali,sans-serif;text-shadow:0 0 3px #3a1d00,0 2px 6px #000c,0 0 18px #000a}
+.nybh{margin:0;color:#fff7ea;font:700 clamp(15px,4.4vw,19px)/1.4 Mali,sans-serif;text-shadow:0 2px 6px #000c,0 0 12px #000a;animation:nyHint 1.6s ease-in-out infinite}
+@keyframes nyHint{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.nyboxb{position:relative;border:0;background:none;padding:0;cursor:pointer;width:min(78vw,320px);aspect-ratio:1;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 12px 22px #0008);animation:nyWob 2.4s ease-in-out infinite}
+.nyboxb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.nyboxb .bo{opacity:0}
+.nyboxb.open .bc{opacity:0}.nyboxb.open .bo{opacity:1}
+.nybox.tapped .nyboxb{animation:none}.nybox.tapped .nybh{visibility:hidden}
+@keyframes nyWob{0%,100%{transform:rotate(0)}8%{transform:rotate(-4deg)}16%{transform:rotate(4deg)}24%{transform:rotate(-2deg)}32%,100%{transform:rotate(0)}}
+.nyflash{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 55%,#fffbe6 0%,#fff3c4cc 35%,#ffffff00 75%);opacity:0}
+.fxcv{position:absolute;left:0;top:0;width:100%;z-index:4;pointer-events:none}
+.intext{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;padding-top:.3em;text-align:center;color:#5a3a22;font-size:5.2cqw;line-height:1.45;overflow:hidden}
+.intext p{margin:0 0 .45em}
+.nyto{font-weight:700;text-align:left}
+.intext.withg .nymsg{margin-top:.2em}
+.intext.withg{justify-content:center}
+.nyin{margin-top:.35em;padding-top:.3em;border-top:1px dashed #c9a77a}
+.nyinh{font-weight:700;font-size:.8em;margin:0 0 .35em!important}
+.nyig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
+.nyin .nyg{border-width:2px;border-radius:.7em;padding:.35em .15em;gap:.25em;font-size:1em;line-height:1.2}
+.nyin .nyg b{font-size:.66em}
+.nyin .nyic{width:2.3em;height:2.3em}
+.nyin .nyic .emo{font-size:1.3em}
+.nyin .nylink{font-size:.6em;margin-top:.15em}
+.nyin .nywish{margin-top:.4em;flex-direction:row;justify-content:center;padding:.4em .3em;font-size:.68em;font-weight:700;border-radius:999px;border:2px solid #eadbc6}
+.nyin .nyg:disabled{opacity:1}
+.nyrow{display:flex;align-items:center;gap:.45em;margin:.3em 0 .5em;text-align:left;width:100%}
+.nyrow.one{justify-content:center;text-align:center}
+.nyre{font-size:2.9em;line-height:1;flex:none}
+.nyrq{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.95em}
+.nyrow.one .nyrq{flex:none;max-width:100%}
+.nyans .nyrow{font-size:14px;margin:4px 0 0}
+.nyans .nyre{font-size:44px}
+.nycard .btn{flex:1;white-space:nowrap;padding-left:10px;padding-right:10px}
+.nymsg{white-space:normal;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.nyfrom{font-weight:700;text-align:right;margin:0!important}
+.nymini{position:relative;width:min(100%,270px);margin:6px auto 4px;aspect-ratio:820/1282;container-type:inline-size}
+.nymini>img{width:100%;height:100%;display:block}
+.nymini.big{width:min(100%,340px)}
+/* การ์ดด้านในแบบยืดตามเนื้อหา: ใช้รูปการ์ดเป็นกรอบ (ตัดส่วนว่างทิ้ง) ตัวหนังสือใหญ่ขึ้น */
+.nymini.fr{aspect-ratio:auto}
+.nyfr{position:relative;width:100%;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:40.6cqw 10cqw 47.7cqw 14cqw;border-image:url(img/card-inside-newyear.webp) 26% 10% 30.5% 14% fill stretch}
+.intext.fl{position:relative;overflow:visible;font-size:6.4cqw;padding:0 .5cqw;margin:-7cqw 0 -10cqw}
+.intext.fl .nyin .nygw .nyg b{font-size:.5em}
+.intext.fl .nypick b{font-size:.82em}
+.book .pin2{bottom:auto}
+.book:not(.opened) .pin2{max-height:100%;overflow:hidden}
+.book.opened{aspect-ratio:auto}
+.book.opened .pin2{position:relative}
+.intext.still .nyg{cursor:default}
+.nygifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.nygw{display:flex;flex-direction:column;align-items:stretch}
+.nyg{background:#fff;border:3px solid #eadbc6;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;color:var(--ink);cursor:pointer;text-align:center;font:inherit;line-height:1.3}
+.nyg b{font-size:13px}
+.nyg[aria-pressed=true],.nywish[aria-pressed=true]{border-color:var(--red);background:#fff1ee}
+.nyg:disabled{cursor:default;opacity:1}
+.nygifts.mini .nyg{cursor:default;border-width:2px}
+.nygifts.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px;margin-left:auto;margin-right:auto}
+.nyig.n2{grid-template-columns:repeat(2,minmax(0,1fr));width:80%;margin:0 auto}
+.picks.nyfun{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nyic{width:64px;height:64px;border-radius:50%;background:#f6efe4;display:grid;place-items:center;position:relative;flex:none;overflow:hidden}
+.nyic img{width:84%;height:84%;object-fit:contain}
+.nyic .emo{font-size:34px;position:static}
+.nyic.emp{font-weight:700;color:var(--soft);font-size:22px;border:2px dashed #d9c7ad;background:#fff}
+.nyic.im{background:none;border-radius:0;overflow:visible}
+.nyic.im img{width:100%;height:100%}
+/* ของสายฮา 2x2 ฝั่งคนส่ง: รูปใหญ่ ไม่มีวงกลม */
+.picks.nyfun .pk{padding:6px;gap:4px}
+.picks.nyfun .pk .ic{width:100%;height:86px;border-radius:0;background:none}
+.picks.nyfun .pk .ic img{left:0;top:0;width:100%;height:100%}
+.picks.nyfun .pk b{font-size:13px}
+/* ของในการ์ด: ช่องเท่ากันทุกช่อง ลิงก์อยู่ในช่อง */
+.nyin .nygw{border:2px solid #eadbc6;border-radius:.7em;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.nyin .nygw:has(.nyg[aria-pressed=true]){border-color:var(--red);background:#fff1ee}
+.nyin .nygw .nyg,.nyin .nygw .nyg[aria-pressed=true]{border:0;background:none;border-radius:0;flex:1;padding:.25em .15em .2em;gap:.15em;justify-content:flex-start}
+.nyin .nygw .nyic{width:3.6em;height:3.3em;max-width:92%}
+.nyin .nygw .nyic img{object-fit:contain}
+.nyin .nygw .nyic .emo{font-size:2em}
+.nyin .nygw .nyg b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;max-height:2.4em;line-height:1.2;word-break:break-word}
+.nyin .nygw .nylink{font-size:.58em;margin:0 0 .35em}
+.nylink{display:block;text-align:center;font-size:12px;margin-top:4px;color:var(--red2);font-weight:700}
+.nywish{margin-top:10px;border:3px solid transparent}
+.nyemo{display:flex;gap:8px}
+.nyemo button{flex:1;font-size:28px;line-height:1.2;padding:6px 0;border:3px solid #eadbc6;border-radius:14px;background:#fff;cursor:pointer}
+.nyemo button[aria-pressed=true]{border-color:var(--red);background:#fff1ee}
+.nyans{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #eadbc6;border-radius:16px;padding:10px;margin:8px 0}
+.nyans>span:last-child{display:flex;flex-direction:column;gap:2px}
+.nyq{color:var(--soft);font-size:14px}
+.nyemo1{font-size:24px;line-height:1.2}
+.nyemo1.big{font-size:2.4em;margin:.1em 0 .2em!important}
+.nypick{display:flex;flex-direction:column;align-items:center;gap:.3em;margin:.2em 0 .4em}
+.nypick .nyic{width:24cqw;height:24cqw}
+.nypick .nyic .emo{font-size:13cqw}
+.nyslots{display:grid;gap:10px;margin-top:10px}
+.nyslot{border:2px solid #eadbc6;border-radius:16px;background:#fff;overflow:hidden}
+.nyslot.on{border-color:var(--red)}
+.nysb{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px;text-align:start;cursor:pointer;color:var(--ink);font:inherit}
+.nysb>span:not(.ic){display:flex;flex-direction:column;flex:1}
+.nysb small{color:var(--soft);font-size:12px}
+.nysb em{font-style:normal;color:var(--red2);font-weight:700;font-size:13px}
+.nyed{padding:0 12px 12px;border-top:1px dashed #eadbc6}
+.nyed textarea{min-height:76px}
+.pk:disabled{opacity:.4;cursor:default}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+.tlab{display:block;color:var(--red2);font-weight:700;font-size:12px;margin-bottom:2px}
+.fw{position:absolute;width:5px;height:5px;border-radius:50%;z-index:5;pointer-events:none;animation:fw 1.2s ease-out forwards;box-shadow:0 0 6px currentColor}
+@keyframes fw{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+#rv{position:relative}
+.burst{position:absolute;width:0;height:0;z-index:6}
+.burst .conf{top:0;left:0}
+.fcov{position:absolute;left:8%;right:5%;top:8.5%;height:23%;background:radial-gradient(ellipse at 50% 50%,#2d2b8e 58%,#2d2b8e00 74%)}
+.fttl{position:absolute;left:8%;right:5%;top:11%;text-align:center;color:#f6d27a;font:700 6.2cqw/1.2 Mali,sans-serif;text-shadow:0 2px 6px #000a}
+.fttl b{display:block;font:700 12cqw/1.15 'Dancing Script',Mali,cursive;margin-top:1cqw}
+.fcov2{position:absolute;left:12%;right:9%;top:71%;height:13.5%;background:#f8ecd9;border-radius:12px;box-shadow:0 0 12px 8px #f8ecd9}
+.ft1,.ft2{position:absolute;text-align:center;font-family:'Dancing Script',Mali,cursive;font-weight:700;line-height:1.1;background:linear-gradient(180deg,#fff6c4 0%,#f3cc5c 45%,#c98a22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #0009);white-space:nowrap;overflow:visible}
+.ft1{left:18%;right:7%;top:9.4%;font-size:6.6cqw}
+.ft2{left:14%;right:3%;top:17.4%;font-size:11.5cqw}
+.fsb{top:74.6%!important;left:13%!important;right:9%!important}
+.fbot{position:absolute;left:12%;right:8%;top:72.4%;height:12.2%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6cqw}
+.fbot b{font:700 11.5cqw/1.15 'Dancing Script',Mali,cursive;background:linear-gradient(180deg,#e0a93a,#a86a14);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.fbot span{font:700 8.4cqw/1.3 Mali,sans-serif;color:#6b3f1f;overflow-wrap:anywhere}
+.fsub{position:absolute;left:12%;right:9%;top:74.5%;text-align:center;color:#6b3f1f;font:700 6.6cqw/1.3 Mali,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#flakes{display:none}}
 </style>
 </head>
@@ -302,7 +446,7 @@ const SHOPS = [
 
 /* ---------- ข้อความหน้าเว็บ ---------- */
 const TX = {
- th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', tpGo:'เริ่มเขียนจดหมายถึงซานต้า', pvAns:'ตรงนี้ซานต้าเป็นคนกดตอบ ตอนนี้แค่ให้ดูว่ามีคำตอบแบบไหน', gSmall:'ขอแค่นี้เอง', gBig:'ฝันให้ไกล', giftH:'ของที่อยากได้', skip:'ข้าม ›', trust:'เกมขอของขวัญเล่นกับเพื่อน ฟรี ไม่ต้องสมัคร ไม่ต้องซื้อจริง', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardDl:'บันทึกรูป', cardShare:'แชร์รูป', cardExt:'เปิดใน Chrome / Safari', cardLine:'ใน LINE บันทึกรูปไม่ได้ กดปุ่มนี้เพื่อเปิดหน้านี้ในเบราว์เซอร์ แล้วการ์ดจะขึ้นให้บันทึกหรือแชร์', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
+ th:{title:'I Wish ✉ จดหมายถึงซานต้า', credit:'สร้างโดย HewHewStudio', themeL:'ธีม', tpGo:'เริ่มเขียนจดหมายถึงซานต้า', pvAns:'ตรงนี้ซานต้าเป็นคนกดตอบ ตอนนี้แค่ให้ดูว่ามีคำตอบแบบไหน', gSmall:'ขอแค่นี้เอง', gBig:'ฝันให้ไกล', giftH:'ของที่อยากได้', skip:'ข้าม ›', trust:'เกมขอของขวัญเล่นกับเพื่อน ฟรี ไม่ต้องสมัคร ไม่ต้องซื้อจริง', cardBtn:'📸 บันทึกรูปการ์ด', cardMaking:'กำลังทำการ์ด...', cardHold:'กดค้างที่รูปเพื่อบันทึก', cardFb:'หรือแตะ ⋯ มุมขวาบน แล้วเลือกเปิดในเบราว์เซอร์', copiedChat:'คัดลอกลิงก์แล้ว วางในแชทได้เลย', cardDl:'บันทึกรูป', cardShare:'แชร์รูป', cardExt:'เปิดใน Chrome / Safari', cardExtA:'ไลน์บันทึกรูปไม่ได้ กดปุ่มนี้ การ์ดจะเปิดใน Chrome ให้บันทึกต่อได้เลย', cardExtGo:'เปิดใน Chrome เพื่อบันทึก', cardLine:'ใน LINE บันทึกรูปไม่ได้ กดปุ่มนี้เพื่อเปิดหน้านี้ในเบราว์เซอร์ แล้วการ์ดจะขึ้นให้บันทึกหรือแชร์', close:'ปิด', pvLabel:'ตัวอย่างที่ซานต้าจะเห็น', pvBack:'← กลับไปหน้าส่งจดหมาย', endP:'ชอบไหม? ฝากแนะนำ I Wish ให้เพื่อน หรือบอกความเห็นกับเราได้ที่เพจ HewHewStudio', endShare:'ส่งต่อให้เพื่อน', endPage:'ไปที่เพจ / คอมเมนต์', more:'เลื่อนลง ↓', thXmas:'🎄 คริสต์มาส', thNy:'🎆 ปีใหม่', soon:'เร็วๆ นี้', foot:'จดหมายไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน',
   s0h:'ปีนี้อยากขอของขวัญจากใคร?', s0p:'ซานต้าคือเพื่อนหรือคนในบ้านที่เราจะขอของ', santaL:'ชื่อซานต้า', meL:'ชื่อเรา', endL:'ลงท้าย', phS:'พิมพ์ชื่อเพื่อน', phM:'พิมพ์ชื่อเรา', preS:'ซานต้า', preM:'หนู',
   s1h:'อยากได้อะไร?', s1p:'กดเลือกของยอดฮิต หรือวางลิงก์ของที่อยากได้เอง', or:'หรือ', urlL:'ลิงก์ของที่อยากได้', urlPh:'วางลิงก์จาก Shopee, Lazada, TikTok Shop, Amazon', urlOk:s=>`ลิงก์จาก ${s} ใช้ได้`, inameL:'ของชิ้นนี้คืออะไร', inamePh:'เช่น ตุ๊กตาหมีตัวใหญ่',
   urlHint:'รับเฉพาะลิงก์ Shopee, Lazada, TikTok Shop และ Amazon เพื่อกันลิงก์หลอก', where:'Shopee, Lazada, TikTok Shop: ไทยและเอเชียตะวันออกเฉียงใต้ · Amazon: อเมริกา ยุโรป ญี่ปุ่น และอีกหลายประเทศ',
@@ -311,13 +455,13 @@ const TX = {
   s3h:'ให้ใครไปส่งจดหมาย?', s3p:'เลือกคนส่งจดหมายไปขั้วโลกเหนือ',
   s4h:'จดหมายพร้อมส่งแล้ว!', s4p:s=>`ส่งลิงก์ให้ซานต้า ${s} ได้เลย`, by:c=>`ส่งโดย ${c}`, peek:'ดูว่าซานต้าจะเห็นอะไร', again:'เขียนใหม่', back:'ย้อน', next:'ถัดไป', seal:'ปิดซอง',
   copy:'คัดลอกลิงก์', copied:'คัดลอกแล้ว', copyHold:'กดค้างข้อความด้านล่างเพื่อคัดลอก', share:'แชร์ไปแอปอื่น', line:'ส่งทาง LINE',
-  badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง หรือเป็นจดหมายแบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
+  home:'กลับไปหน้าแรก', badH:'เปิดจดหมายไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายไประหว่างส่ง หรือเป็นจดหมายแบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์จดหมาย', open:'เปิดจดหมาย', badE:'ลิงก์นี้ยังเปิดไม่ได้', writeOwn:'เขียนจดหมายถึงซานต้าบ้าง',
   coverH:s=>`ถึงซานต้า ${s}`, coverP:c=>`${c} กำลังเอาจดหมายมาส่งที่ขั้วโลกเหนือ...`, go:'เปิดจดหมาย', coming:c=>`${c} กำลังมา...`, tapBox:'แตะที่ไหนก็ได้เพื่อเปิดจดหมาย', tapEnv:'แตะที่ไหนก็ได้เพื่อเปิดซอง', boxA:'ตู้ไปรษณีย์', envA:'ซองจดหมาย',
   fromKid:m=>`จดหมายจากหนู ${m}`, fromShop:s=>`จาก ${s}`, shopBtn:'ดูของชิ้นนี้ในร้าน', leave:'ปุ่มด้านล่างจะพาออกจากหน้านี้ไปที่', ownWarn:'ลิงก์นี้คนส่งใส่มาเอง เช็กชื่อร้านและราคาในแอปก่อนจ่ายเงินทุกครั้ง', goShop:s=>`ไปที่ ${s}`, notYet:'ยังก่อน',
   aff:'ลิงก์ร้านของชิ้นนี้เป็นลิงก์นายหน้า ถ้ามีคนซื้อผ่านลิงก์ ผู้ทำหน้านี้อาจได้ค่าคอมมิชชันจากร้าน ราคาที่จ่ายไม่เปลี่ยน', noShop:'ของชิ้นนี้ไม่มีลิงก์ร้าน ซานต้าเลือกร้านเองได้เลย',
   ansH:'ซานต้าจะตอบว่า...', attL:'แนบลิงก์ของ (ไม่ใส่ก็ได้)', attLmk:'แนบลิงก์ของที่อยากให้ส่งมาง้อ (ไม่ใส่ก็ได้)', attNeed:'ใส่ชื่อของด้วยนะ แล้วปุ่มส่งจะขึ้น', attFix:'แก้ลิงก์ให้ถูก หรือลบออกก่อน แล้วปุ่มส่งจะขึ้น', replyPrev:'หน้าตาจดหมายตอบ',
   writeMine:'เขียนจดหมายถึงซานต้าของเราบ้าง', tapReply:'แตะที่ไหนก็ได้เพื่ออ่านคำตอบ', replyComing:'มีจดหมายตอบกลับมา...', replied:s=>`ซานต้า ${s} ตอบแล้ว`, writeAgain:'เขียนจดหมายอีกฉบับ', santaRead:'ซานต้านั่งอ่านจดหมาย', attached:'ซานต้าแนบของมาให้ดู'},
- en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', tpGo:'Write to Santa', pvAns:'Santa picks the answer here. This is just a look at the choices.', gSmall:'Just a little thing', gBig:'Dream big', giftH:'The wish', skip:'Skip ›', trust:'A gift-wish game to play with friends. Free, no sign-up, no real purchase needed.', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardDl:'Save image', cardShare:'Share image', cardExt:'Open in Chrome / Safari', cardLine:"LINE can't save images. Tap this to open the page in your browser, where the card will be ready to save or share.", close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
+ en:{title:'I Wish ✉ Letter to Santa', credit:'Made by HewHewStudio', themeL:'Theme', tpGo:'Write to Santa', pvAns:'Santa picks the answer here. This is just a look at the choices.', gSmall:'Just a little thing', gBig:'Dream big', giftH:'The wish', skip:'Skip ›', trust:'A gift-wish game to play with friends. Free, no sign-up, no real purchase needed.', cardBtn:'📸 Save card image', cardMaking:'Making the card...', cardHold:'Press and hold the image to save it', cardFb:'Or tap ⋯ at the top right and choose Open in browser', copiedChat:'Link copied. Paste it in the chat', cardDl:'Save image', cardShare:'Share image', cardExt:'Open in Chrome / Safari', cardExtA:'LINE can\'t save pictures. Tap below and the card opens in Chrome, ready to save.', cardExtGo:'Open in Chrome to save', cardLine:"LINE can't save images. Tap this to open the page in your browser, where the card will be ready to save or share.", close:'Close', pvLabel:'Preview of what Santa will see', pvBack:'← Back to send', endP:'Enjoyed it? Tell a friend about I Wish, or share your thoughts with us on the HewHewStudio page', endShare:'Share with a friend', endPage:'Visit page / Comment', more:'Scroll ↓', thXmas:'🎄 Christmas', thNy:'🎆 New Year', soon:'Coming soon', foot:"Letters aren't saved anywhere; everything lives in the link. We only count visits anonymously.",
   s0h:'Who do you want a gift from this year?', s0p:'Your Santa is the friend or family member you are asking', santaL:"Santa's name", meL:'Your name', endL:'', phS:"Type your friend's name", phM:'Type your name', preS:'Santa', preM:'',
   s1h:'What do you wish for?', s1p:'Pick a popular wish, or paste a link to what you want', or:'or', urlL:'Link to your wish', urlPh:'Paste a Shopee, Lazada, TikTok Shop or Amazon link', urlOk:s=>`${s} link looks good`, inameL:'What is it?', inamePh:'e.g. a giant teddy bear',
   urlHint:'Only Shopee, Lazada, TikTok Shop and Amazon links, to keep scam links out', where:'Shopee, Lazada, TikTok Shop: Thailand and Southeast Asia · Amazon: US, Europe, Japan and many more countries',
@@ -326,7 +470,7 @@ const TX = {
   s3h:'Who delivers your letter?', s3p:'Pick who carries it to the North Pole',
   s4h:'Your letter is ready!', s4p:s=>`Send the link to Santa ${s}`, by:c=>`Delivered by ${c}`, peek:'See what Santa will see', again:'Start over', back:'Back', next:'Next', seal:'Seal it',
   copy:'Copy link', copied:'Copied', copyHold:'Press and hold the text below to copy', share:'Share to other apps', line:'Send on LINE',
-  badH:"Can't open this letter", badP:'The link may have been cut off, or it is an old-style letter. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
+  home:'Back to the home page', badH:"Can't open this letter", badP:'The link may have been cut off, or it is an old-style letter. Copy the whole link and paste it here', pasteL:'Letter link', open:'Open letter', badE:"This link still can't be opened", writeOwn:'Write your own letter to Santa',
   coverH:s=>`Dear Santa ${s}`, coverP:c=>`${c} is bringing a letter to the North Pole...`, go:'Open', coming:c=>`${c} is on the way...`, tapBox:'Tap anywhere to open', tapEnv:'Tap anywhere to open the envelope', boxA:'Mailbox', envA:'Envelope',
   fromKid:m=>`A letter from ${m}`, fromShop:s=>`from ${s}`, shopBtn:'See it in the shop', leave:'The button below takes you away from this page to', ownWarn:'The sender added this link. Check the shop name and price in the app before you pay', goShop:s=>`Go to ${s}`, notYet:'Not now',
   aff:'This shop link is an affiliate link. If someone buys through it, the page maker may earn a commission from the shop. Your price stays the same.', noShop:'No shop link for this one. Santa can pick the shop',
@@ -357,9 +501,11 @@ const app = $('#app');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASE = location.origin + location.pathname;
 /* นับเหตุการณ์แบบไม่มีชื่อหรือข้อความ */
+const tracked = {};
+const trackOnce = name => { if(tracked[name]) return; tracked[name] = 1; track(name); };   /* นับครั้งเดียวต่อการเปิดหน้า */
 const track = name => { try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:name, title:name, event:true}); }catch(e){} };
 /* ไม่ให้ตัดคำไทยกลางคำ (เช่น ซาน/ต้า) */
-const KEEP = ['ซานต้า','ตามที่ขอเลย','วันหยุด','อาทิตย์','ตื่นสาย','อ้อมกอด','ไข่มุก','ล้างจาน','หมูกระทะ','ของขวัญ','เด็กดี','ที่อยู่','จัดให้','ขอคิดก่อน','ง้อก่อน','รายชื่อ','ปีหน้า','ปีนี้','ใจดี','ชิ้นเดียว','ทั้งปี','แก้ตัว','ว่ากัน','อีกรอบ','ได้รับ','จดหมาย','ทำงาน','งอแง','สัญญา','บอกทุกคน','ที่สุด','ในโลก','เหนื่อย','โอกาส','เปิดสมุด','เช็ก','ได้ไหม','หน่อย','ใจดี'];
+const KEEP = ['ซานต้า','แข็งแรง','สุขภาพ','ตลอดปี','ศรีรัตนตรัย','คุ้มครอง','ความสุข','สมปรารถนา','รอยยิ้ม','โชคดี','มีตังค์','ปีใหม่','สวัสดี','ขอบคุณ','ของขวัญ','ตามที่ขอเลย','วันหยุด','อาทิตย์','ตื่นสาย','อ้อมกอด','ไข่มุก','ล้างจาน','หมูกระทะ','ของขวัญ','เด็กดี','ที่อยู่','จัดให้','ขอคิดก่อน','ง้อก่อน','รายชื่อ','ปีหน้า','ปีนี้','ใจดี','ชิ้นเดียว','ทั้งปี','แก้ตัว','ว่ากัน','อีกรอบ','ได้รับ','จดหมาย','ทำงาน','งอแง','สัญญา','บอกทุกคน','ที่สุด','ในโลก','เหนื่อย','โอกาส','เปิดสมุด','เช็ก','ได้ไหม','หน่อย','ใจดี'];
 const KEEP_RE = new RegExp([...new Set(KEEP)].sort((a,b)=>b.length-a.length).join('|'),'g');
 const nw = h => String(h).replace(KEEP_RE, m=>`<span class="nw">${m}</span>`);
 const ex = s => nw(esc(s));
@@ -373,8 +519,9 @@ const exn = s => ex(String(s).replace(/ (?=\d)/g,'\u00a0').replace(/(\d) (?=\S)/
 const byId = (arr,id) => arr.find(x=>x.id===id);
 const endNote = () => `<div class="endnote"><p>${ex(t('endP'))}</p><div class="row"><button class="btn sub" data-sharehome>${t('endShare')}</button><a class="btn main" href="https://www.facebook.com/hewhewstudio" target="_blank" rel="noopener">${t('endPage')}</a></div></div>`;
 function bindEnd(root){ root.querySelectorAll('[data-sharehome]').forEach(b => b.onclick = async () => {
-  if(navigator.share){ try{ await navigator.share({title:t('title'), url:BASE}); return; }catch(e){ if(e && e.name==='AbortError') return; } }
-  const old=b.textContent; try{ await navigator.clipboard.writeText(BASE); b.textContent=t('copied'); }catch(e){ b.textContent=BASE; } setTimeout(()=>b.textContent=old, 2500); }); }
+  const home = headNY ? NYBASE : BASE;
+  if(navigator.share){ try{ await navigator.share({title: headNY ? nt('title') : t('title'), url:home}); return; }catch(e){ if(e && e.name==='AbortError') return; } }
+  const old=b.textContent; try{ await navigator.clipboard.writeText(home); b.textContent=t('copied'); }catch(e){ b.textContent=home; } setTimeout(()=>b.textContent=old, 2500); }); }
 /* ป้าย "เลื่อนลง" ทุกหน้า: ขึ้นเมื่อยังมีเนื้อหาด้านล่างจอ หายเมื่อใกล้สุดหน้า */
 const moreEl = document.createElement('button'); moreEl.id = 'more'; moreEl.className = 'hide'; moreEl.type = 'button';
 moreEl.onclick = () => scrollBy({top:innerHeight*.7, behavior:RM?'auto':'smooth'});
@@ -506,7 +653,9 @@ function rawOf(code){
   if(!/^[A-Za-z0-9_-]{3,}$/.test(c)) return null;
   const r = new BitR(unb64(c));
   if(r.get(3)!==VER) throw 0;
-  const kind = r.get(1) ? 's' : 'l', theme = r.get(4), e = r.get(1), en = !!r.get(1), link = !!r.get(1);
+  const kind = r.get(1) ? 's' : 'l', theme = r.get(4);
+  if(theme===1) return rawNY(r, kind);
+  const e = r.get(1), en = !!r.get(1), link = !!r.get(1);
   if(kind==='l'){ const own = r.get(1), R = {kind, theme, e, en, link, car:r.get(5), msg:''};
     R.pick = link ? 0 : r.get(6); R.tpl = own ? 0 : r.get(5);
     R.santa = r.str(20); R.me = r.str(20); if(own) R.msg = r.str(MSG_MAX+20); if(link){ R.iname = r.str(40); R.store = r.store(); } return R; }
@@ -517,6 +666,7 @@ function linkItem(name, store){ const c = checkUrl('https://'+(store||'')); retu
 function decode(code){
   let x; try{ x = rawOf(code); }catch(e){ return {bad:true}; }
   if(!x) return null;
+  if(x.kind==='nl' || x.kind==='nr') return decodeNY(x);
   const lang = x.en ? 'en' : 'th', li = x.en ? 1 : 0;
   if(x.kind==='l'){
     const L = {e:x.e, lang, car:x.car, tpl:x.tpl, theme:x.theme, santa:cleanS(x.santa,12), me:cleanS(x.me,12), msg:x.msg?cleanS(x.msg,MSG_MAX):''};
@@ -579,15 +729,20 @@ async function copy(text, btn){
     ta.value=text; ta.focus(); ta.select(); btn.textContent=t('copyHold'); }
   setTimeout(()=>btn.textContent=old, 2500);
 }
-function shareRow(code, msg){
-  const link = BASE + '#' + code;
-  return `<div class="share"><div class="row" style="margin-top:12px"><button class="btn main" data-copy="${esc(link)}">${t('copy')}</button><a class="btn line" href="https://line.me/R/share?text=${encodeURIComponent(msg+'\n'+link)}" target="_blank" rel="noopener">${t('line')}</a></div>
-  ${navigator.share?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-share="${esc(link)}" data-msg="${esc(msg)}">${t('share')}</button></div>`:''}</div>`;
+/* ลิงก์แชร์ไลน์: ในเบราว์เซอร์ของไลน์ /R/share พาไปหน้าแรกของไลน์ ต้องใช้ /R/msg/text/ ถึงจะขึ้นหน้าเลือกเพื่อน */
+const lineUrl = text => IN_LINE ? 'https://line.me/R/msg/text/?' + encodeURIComponent(text) : 'https://line.me/R/share?text=' + encodeURIComponent(text);
+const lineTgt = () => IN_LINE ? '' : ' target="_blank"';
+function shareRow(code, msg, base){
+  const link = (base || ROOT) + '#' + code;
+  return `<div class="share"><div class="row" style="margin-top:12px"><button class="btn main" data-copy="${esc(link)}">${t('copy')}</button><a class="btn line" href="${esc(lineUrl(msg+'\n'+link))}"${lineTgt()} rel="noopener">${t('line')}</a></div>
+  ${navigator.share?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-share="${esc(link)}" data-msg="${esc(msg)}">${t('share')}</button></div>`:''}
+  ${window.IWISH_PREVIEW?`<div class="row" style="margin-top:8px"><button class="btn sub wide" data-try="${esc(code)}">${nt('tryLink')}</button></div>`:''}</div>`;
 }
 function bindCopy(root){
   root.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy, b));
+  root.querySelectorAll('[data-try]').forEach(b => b.onclick = () => { preview = false; ownHash = b.dataset.try; try{ location.hash = b.dataset.try; }catch(e){} route(b.dataset.try); scrollTo(0,0); });
   root.querySelectorAll('[data-share]').forEach(b => b.onclick = async () => {
-    try{ await navigator.share({title:t('title'), text:b.dataset.msg, url:b.dataset.share}); }
+    try{ await navigator.share({title: headNY ? nt('title') : t('title'), text:b.dataset.msg, url:b.dataset.share}); }
     catch(e){ if(e && e.name!=='AbortError') copy(b.dataset.share, b); } });
 }
 function shopBlock(it, ownWarn){
@@ -623,7 +778,7 @@ const canNext = () => S.step===0 ? !!(cleanS(S.santa,12) && cleanS(S.me,12))
 const STEPS = 5;
 
 function maker(){
-  view = 'maker';
+  view = 'maker'; lastMaker = 'x'; song('xmas');
   const st = S.step, th = UI==='th', li = LI();
   const bar = `<div class="steps">${Array.from({length:STEPS},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
   let body = '';
@@ -685,7 +840,7 @@ function maker(){
     if(S.step===STEPS-2){
       const c = urlState(), L = curL();
       S.code = encLetter({e:L.e, lang:UI, mode:S.mode, pick:S.pick, car:S.car, tpl:S.tpl, msg:L.msg, santa:L.santa, me:L.me, iname:cleanS(S.iname,30), store:c.ok?c.store:''});
-      setHash(S.code); track('letter-created');
+      setHash(S.code); track('letter-created'); track('carrier-' + ({1:'owl',2:'train',3:'rider',4:'auntie',5:'fart',6:'icecream'}[S.car] || S.car));
     }
     S.step++; maker(); scrollTo(0,0);
   };
@@ -799,7 +954,7 @@ function buildCard(R, carId, code, step){
   const e = {subs: step ? [step] : [], last: 0};
   const go = v => { e.last = v; e.subs.forEach(f => f(v)); };
   e.p = (async () => {
-    const c = await makeCard(R, carId, go);
+    const c = await (R.nyQ ? makeCardNY(R.nyQ, go) : makeCard(R, carId, go));
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
     go(1);
     return {blob, url: URL.createObjectURL(blob)};
@@ -816,6 +971,10 @@ function preCard(R, carId, code){
 }
 const cardBtn = () => `<div class="nav"><button class="btn sub wide" data-card>${t('cardBtn')}</button></div>`;
 const IN_LINE = /\bLine\//i.test(navigator.userAgent);
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+let CARD_LANDED = false;   /* เปิดมาจากปุ่มในไลน์: ให้ปุ่มบันทึกเป็นปุ่มหลัก */
+const IN_APP = IN_LINE || /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);   /* เบราว์เซอร์ในแอป: ดาวน์โหลดไฟล์ไม่ได้ */
+const blobData = b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); });
 /* โชว์หน้าต่างการ์ด: ระหว่างทำมีแถบความคืบหน้า เสร็จแล้วมีปุ่มแชร์ / บันทึก / ใน LINE ให้เปิดในเบราว์เซอร์ (LINE โหลดไฟล์ไม่ได้) */
 async function openCard(R, carId, code){
   const ov = document.createElement('div'); ov.className = 'cardov';
@@ -828,13 +987,18 @@ async function openCard(R, carId, code){
   track('card-saved');
   const file = typeof File === 'function' ? new File([done.blob], 'iwish-card.jpg', {type:'image/jpeg'}) : null;
   let canFile = false; try{ canFile = !!(file && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
-  const ext = BASE + '?openExternalBrowser=1&card=1#' + code;
-  const btns = IN_LINE
-    ? `<p>${t('cardLine')}</p><div class="row"><a class="btn main" href="${esc(ext)}">${t('cardExt')}</a><button class="btn sub" data-x>${t('close')}</button></div>`
-    : `${canFile ? '' : `<p>${t('cardHold')}</p>`}<div class="row">${canFile ? `<button class="btn main" data-sh>${t('cardShare')}</button>` : ''}<a class="btn ${canFile?'sub':'main'}" download="iwish-card.jpg" href="${done.url}">${t('cardDl')}</a><button class="btn sub" data-x>${t('close')}</button></div>`;
-  ov.querySelector('.cardbox').innerHTML = `<img src="${done.url}" alt="">${btns}`;
+  /* รหัสอยู่ทั้งใน ?c= และ # เผื่อไลน์ตัดส่วน # ทิ้งตอนส่งไปเบราว์เซอร์ */
+  const ext = (R.nyQ ? NYBASE : BASE) + '?openExternalBrowser=1&card=1&c=' + code + '#' + code;
+  const btns = IN_LINE && IS_ANDROID
+    ? `<p class="cardhold">${t('cardExtA')}</p><div class="row"><a class="btn main" href="${esc(ext)}">${t('cardExtGo')}</a><button class="btn sub" data-x>${t('close')}</button></div>`
+    : IN_APP
+    ? `<p class="cardhold">${t('cardHold')}</p><div class="row">${IN_LINE ? `<a class="btn sub" href="${esc(ext)}">${t('cardExt')}</a>` : ''}<button class="btn sub" data-x>${t('close')}</button></div>${IN_LINE ? '' : `<p class="small">${t('cardFb')}</p>`}`
+    : `${canFile ? '' : `<p>${t('cardHold')}</p>`}<div class="row">${CARD_LANDED ? `<a class="btn main" download="iwish-card.jpg" href="${done.url}">${t('cardDl')}</a>` : ''}${canFile ? `<button class="btn ${CARD_LANDED?'sub':'main'}" data-sh>${t('cardShare')}</button>` : ''}${CARD_LANDED ? '' : `<a class="btn ${canFile?'sub':'main'}" download="iwish-card.jpg" href="${done.url}">${t('cardDl')}</a>`}<button class="btn sub" data-x>${t('close')}</button></div>`;
+  /* ในแอป LINE/FB/IG กดค้างที่รูปเพื่อบันทึกได้เมื่อรูปเป็น data: (blob: บันทึกไม่ได้) */
+  let src = done.url; if(IN_APP){ try{ src = await blobData(done.blob); }catch(e){} if(!ov.isConnected) return; }
+  ov.querySelector('.cardbox').innerHTML = `<img src="${src}" alt="">${btns}`;
   const sh = ov.querySelector('[data-sh]');
-  if(sh) sh.onclick = async () => { try{ await navigator.share({files:[file], title:t('title')}); }catch(e){} };
+  if(sh) sh.onclick = async () => { try{ await navigator.share({files:[file], title: R.nyQ ? nt('title') : t('title')}); }catch(e){} };
 }
 function bindCard(root, getR, carId, getCode){
   root.querySelectorAll('[data-card]').forEach(b => b.onclick = async () => {
@@ -918,22 +1082,30 @@ function popOpen(e){ e.classList.remove('glow'); return e.animate([{transform:'s
 /* ====================== ซานต้าเปิดจดหมาย ====================== */
 function bad(){
   view = 'route';
-  app.innerHTML = `<section class="panel"><h2>${t('badH')}</h2><p class="lead">${t('badP')}</p>
-  <label for="paste">${t('pasteL')}</label><input type="text" id="paste" autocomplete="off"><div class="nav"><button class="btn main" id="op">${t('open')}</button></div><p class="warn hide" id="pe">${t('badE')}</p>
-  <div class="nav"><button class="btn sub wide" id="mk">${t('writeOwn')}</button></div></section>`;
+  const ny = /\/ny\/(?:index\.html)?$/.test(location.pathname), T = k => ny ? nt(k) : t(k);   /* หน้า /ny/ ใช้คำของปีใหม่ */
+  if(ny) song('ny');
+  app.innerHTML = `<section class="panel"><h2>${T('badH')}</h2><p class="lead">${T('badP')}</p>
+  <label for="paste">${T('pasteL')}</label><input type="text" id="paste" autocomplete="off"><div class="nav"><button class="btn main" id="op">${T('open')}</button></div><p class="warn hide" id="pe">${T('badE')}</p>
+  <div class="nav"><button class="btn sub wide" id="mk">${t('home')}</button></div></section>`;
   $('#op').onclick = () => { const c=String($('#paste').value).trim().replace(/^.*#/,''); const d=decode(c); if(!d||d.bad){ $('#pe').classList.remove('hide'); return; } setHash(c); route(c); };
-  $('#mk').onclick = () => toMaker();
+  $('#mk').onclick = () => { location.href = ROOT; };   /* กลับไปหน้าแรก (หน้าปกเลือกธีม) */
 }
 let opened = false, preview = false, RS = {ans:0, url:'', iname:''};
-const pvBar = () => preview ? `<div class="pvbar"><button class="btn sub" data-pvback>${t('pvBack')}</button><span>${t('pvLabel')}</span></div>` : '';
-function bindPv(root){ root.querySelectorAll('[data-pvback]').forEach(b => b.onclick = () => { preview = false; opened = false; S.step = STEPS-1; maker(); scrollTo(0,0); }); }
+const pvBar = ny => preview ? `<div class="pvbar"><button class="btn sub" data-pvback>${ny?nt('pvBack'):t('pvBack')}</button><span>${ny?nt('pvLabel'):t('pvLabel')}</span></div>` : '';
+function bindPv(root){ root.querySelectorAll('[data-pvback]').forEach(b => b.onclick = () => { preview = false; opened = false;
+  if(lastMaker==='ny'){ NS.step = NY_STEPS-1; makerNY(); } else { S.step = STEPS-1; maker(); } scrollTo(0,0); }); }
 /* ข้อความบนหน้าแรก (ปุ่มเริ่ม + ตัวเลือกธีม) เปลี่ยนตามภาษา */
 function tpText(){
-  const g = $('#tpGo'), sel = $('#tpSel'); if(!g || !sel) return;
-  g.textContent = t('tpGo');
-  sel.innerHTML = `<div class="seg" role="group" aria-label="${esc(t('themeL'))}"><button aria-pressed="true">${t('thXmas')}</button><button class="soon" aria-disabled="true" data-ny>${t('thNy')} <small>(${t('soon')})</small></button></div><p class="tphint hide" role="status">${t('thNy')}: ${t('soon')}</p>`;
-  const ny = sel.querySelector('[data-ny]'), h = sel.querySelector('.tphint');
-  ny.onclick = () => { h.classList.remove('hide'); clearTimeout(ny._t); ny._t = setTimeout(() => h.classList.add('hide'), 2200); };
+  const g = $('#tpGo'), sel = $('#tpSel'), tag = $('#tpTag'); if(!g || !sel) return;
+  g.textContent = curTheme==='newyear' ? nt('tpGo') : t('tpGo');
+  if(tag){ tag.textContent = nt('tag'); tag.classList.toggle('hide', curTheme!=='newyear'); }
+  sel.innerHTML = `<div class="seg" role="group" aria-label="${esc(t('themeL'))}">${['newyear','christmas'].map(k => `<button data-th="${k}" aria-pressed="${curTheme===k}">${k==='newyear'?nt('thNy'):nt('thX')}</button>`).join('')}</div>`;
+  sel.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { if(curTheme===b.dataset.th) return; curTheme = b.dataset.th; trackOnce(curTheme==='newyear' ? 'theme-ny' : 'theme-xmas'); setCover(); });
+}
+function setCover(){
+  const tp = $('#titlePage'); if(!tp) return;
+  const c = curTheme==='newyear' ? {img:NYIMG.cover, bg:NYIMG.coverBg} : {img:THEMES.christmas.cover, bg:THEMES.christmas.coverBg};
+  tp.style.background = c.bg; tp.style.setProperty('--cbg', c.bg); tp.querySelector('.tpimg img').src = c.img; tpText(); song(curTheme==='newyear' ? 'ny' : 'xmas');
 }
 /* ปุ่มข้ามแอนิเมชัน ไปจดหมายที่เปิดแล้วเลย */
 function addSkip(stage, go){
@@ -942,6 +1114,7 @@ function addSkip(stage, go){
   stage.appendChild(b);
 }
 function readLetter(L, skip){
+  song('xmas');
   const C = byId(CARRIERS,L.car), li = LI();
   app.innerHTML = pvBar() + stageHtml(L.santa,
     skip ? '' : `<div class="cover" id="cover"><div><img src="${C.img}" alt=""><h2>${esc(t('coverH',L.santa))}</h2><p>${esc(t('coverP',C.name[li]))}</p><button class="btn main" id="go" style="min-width:180px">${t('go')}</button><p class="trust">${t('trust')}</p></div></div>`) + `<div id="out"></div>`;
@@ -1013,6 +1186,7 @@ function showLetter(L, skip){
 
 /* ====================== หนูอ่านคำตอบของซานต้า ====================== */
 function readReply(R, skip){
+  song('xmas');
   app.innerHTML = stageHtml(R.me, `<img class="santa ${skip?'on':''}" id="santa" src="img/santa.webp" alt="${esc(t('santaRead'))}">`) + `<div id="out"></div>`;
   fitAll(app);
   const stage = $('#stage'), tip = x => { const el=$('#tip'); if(el) el.textContent = x; };
@@ -1039,33 +1213,622 @@ function showReply(R, skip){
   if(!skip) $('#rv').scrollIntoView({behavior:RM?'auto':'smooth', block:'start'});
 }
 
+/* =====================================================================
+   ธีมปีใหม่ (ส.ค.ส.) — คนส่งเขียนคำอวยพร + ใส่ของ 3 ชิ้น / คนรับเปิดการ์ด เลือก 1 ชิ้น ตอบกลับ
+   ลิงก์ใช้ธีม id 1 (บิตหลังรหัสธีมเป็นแบบของปีใหม่เอง) ลิงก์คริสต์มาสเดิมไม่กระทบ
+   ===================================================================== */
+let lastMaker = 'x', curTheme = 'newyear';
+const NYIMG = {
+  cover: 'img/cover-newyear-v2.webp', coverBg: '#1e1f72',
+  front: 'img/card-front-newyear.webp',
+  frontBlank: 'img/card-front-newyear-blank.webp',
+  frontReply: 'img/card-front-newyear-reply.webp',   // หน้าปกตอนเปิดคำตอบ (มีโลโก้กับ Happy New Year 2027 ในรูป) เขียนแค่ 2 บรรทัดล่าง            // ภาพหน้าการ์ดแบบไม่มีตัวหนังสือ (สำหรับหน้าคำตอบ) มาเมื่อไรใส่ชื่อไฟล์ตรงนี้
+  inside: 'img/card-inside-newyear.webp',
+  env: 'img/envelope.webp',
+  boxBg: 'img/ny-box-bg.webp', boxClosed: 'img/ny-box-closed.webp', boxOpen: 'img/ny-box-open.webp',   // ปีใหม่: เปิดกล่องของขวัญแทนซอง
+  box: ['img/box-red.webp', 'img/box-blue.webp', 'img/box-pink.webp']   // ของจริงจากร้าน: กล่องของขวัญ ช่อง 1 / 2 / 3
+};
+const NY_TEXT = {l:.14, t:.215, w:.76, h:.495};          // กรอบข้อความด้านในการ์ด (สัดส่วนของรูป)
+const NY_BOXCOL = ['#f6d6d6', '#d9e3f7', '#f9dcea'];
+/* ของสายฮา: id ห้ามเปลี่ยน (อยู่ในลิงก์) เพิ่มต่อท้ายได้ ใส่ img เมื่อมีรูปจริง */
+const NY_GIFTS = [
+  {id:1, img:'img/gift-cookie-tin.webp', emo:'🍪', name:['คุกกี้กระป๋องแดง','Red cookie tin']},
+  {id:4, img:'img/gift-desk-calendar.webp', emo:'📅', name:['ปฏิทินตั้งโต๊ะ','Desk calendar']},
+  {id:2, img:'img/gift-chicken-nest.webp', emo:'🐔', name:['กระเช้าซุปไก่และรังนก',"Chicken essence & bird's nest basket"]},
+  {id:3, img:'img/gift-ny-basket.webp', emo:'🧺', name:['กระเช้าปีใหม่','New Year gift basket']},
+  {id:5, hide:true, img:null, emo:'🌿', name:['ชุดยาดม','Herbal inhaler set']}   /* เลิกใช้แล้ว เก็บไว้ให้ลิงก์เก่าเปิดได้ */
+];
+const NY_EMO = ['😍','🤤','😂','😏','🙄'];
+const NY_MSG = 90, NY_RMSG = 60, NY_STEPS = 4, NY_NAME = 40;
+const NY_TPL = [
+  {id:1, lab:['ผู้ใหญ่','For elders'], th:n=>`ขออำนาจคุณพระศรีรัตนตรัยคุ้มครอง ให้${n}มีสุขภาพแข็งแรงและมีความสุขตลอดปี`, en:n=>`May all that is sacred watch over you${n?`, ${n},`:''} with good health and happiness all year.`},
+  {id:2, lab:['ทั่วไป','Classic'], th:()=>'ขอให้มีความสุขมากๆ สุขภาพแข็งแรง คิดสิ่งใดก็ขอให้สมปรารถนา', en:()=>'Wishing you lots of happiness and good health. May all your wishes come true.'},
+  {id:3, lab:['สายฮา','Funny'], th:()=>'ปีใหม่ทั้งที ขอให้โชคดี มีตังค์ และมีรอยยิ้มตลอดปี', en:()=>'New year, new luck! Wishing you good fortune, plenty of cash and smiles all year.'}
+];
+const nyTpl = (id, lang, name) => { const x = byId(NY_TPL, id); return x ? x[lang==='en'?'en':'th'](name || '') : ''; };
+const NYT = {
+  th:{ title:'I Wish ✉ ส.ค.ส. ปีใหม่', tpGo:'เริ่มเขียน ส.ค.ส.', tag:'ส่งความสุขในวันปีใหม่\nให้ผู้รับได้เลือกของขวัญที่ตรงใจ', thNy:'🎆 ปีใหม่', thX:'🎄 คริสต์มาส', trust:'ฟรี เล่นผ่านหน้าเว็บ ไม่ต้องสมัคร',
+    s0h:'ส่ง ส.ค.ส. ถึงใคร?', s0p:'ใส่ชื่อผู้รับ แล้วใส่ชื่อเรา', toL:'ถึง', fromL:'จาก', phTo:'พิมพ์ชื่อผู้รับ', phFrom:'พิมพ์ชื่อเรา',
+    s1h:'คำอวยพร', s1p:'เลือกแบบที่ชอบ หรือพิมพ์เอง', own:'✏️ พิมพ์เอง', ownPh:'พิมพ์คำอวยพร',
+    s2h:'ของขวัญให้ผู้รับเลือก 2-3 ชิ้น', s2p:'ผู้รับจะเลือกได้ 1 ชิ้น เลือกจากรายการ หรือแปะลิงก์สินค้าจากร้านออนไลน์ก็ได้', opt:'ไม่ใส่ก็ได้', slot:n=>`ชิ้นที่ ${n}`, empty:'+ แตะเพื่อใส่ของ', change:'เปลี่ยน',
+    fun:'', real:'หรือ', pasteL:'วางข้อความแชร์จาก Shopee หรือลิงก์สินค้า', pastePh:'กดแชร์ในแอป Shopee > คัดลอกลิงก์ แล้ววางที่นี่', nameL:'ชื่อของ (แก้ได้)', namePh:'เช่น หูฟังไร้สาย',
+    noShop:'ลิงก์นี้ไม่ใช่ร้านที่รองรับ ใส่ได้แค่ชื่อของ', putIn:'ใส่ช่องนี้', showLink:'ให้ผู้รับเห็นลิงก์ร้านได้', showLinkH:'ถ้าไม่ติ๊ก ผู้รับจะเห็นแค่ชื่อของที่เราพิมพ์ไว้ ลิงก์จะกลับมาให้เราตอนผู้รับตอบ',
+    s3h:'ส.ค.ส. พร้อมส่งแล้ว!', s3p:n=>`ส่งลิงก์ให้ ${n} ได้เลย`, peek:'ดูว่าผู้รับจะเห็นอะไร', again:'เขียนใหม่',
+    tapEnv:'แตะซองเพื่อเปิด', swipe:'ปัดไปทางซ้ายเพื่อเปิดการ์ด', pick:'เลือกของขวัญที่อยากได้ 1 ชิ้น', pickP:n=>`${n} ใส่มาให้เลือก`, justWish:'ไม่ต้องหรอก ขอแค่คำอวยพรก็พอ',
+    seeShop:s=>`ดูใน ${s} ↗`, emoH:'ส่งอีโมจิ (ไม่บังคับ)', msgL:'อวยพรกลับสั้นๆ (ไม่บังคับ)', msgPh:'เช่น ขอบคุณนะ สวัสดีปีใหม่!', yours:'คำตอบของเรา',
+    pvPick:'ตรงนี้ผู้รับเป็นคนเลือก ตอนนี้แค่ให้ดูว่ามีอะไรบ้าง', writeMine:'เขียน ส.ค.ส. ส่งบ้าง', rTitle:n=>`${n} ตอบ ส.ค.ส. แล้ว`, buy:s=>`ไปที่ร้าน (${s}) ↗`, noLink:'ของชิ้นนี้ไม่มีลิงก์ร้าน',
+    again2:'เขียน ส.ค.ส. อีกใบ', tapBox:'แตะกล่องเพื่อเปิดดูสิ 👆', boxFrom:n=>`${n} ส่ง ส.ค.ส. มาให้`, boxReply:n=>`${n} ตอบ ส.ค.ส. แล้ว`, badH:'เปิด ส.ค.ส. ไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายระหว่างส่ง หรือเป็นลิงก์แบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', pasteL:'ลิงก์ ส.ค.ส.', open:'เปิด ส.ค.ส.', badE:'ลิงก์นี้ยังเปิดไม่ได้', nameHint:'ลิงก์นี้ไม่มีชื่อของ พิมพ์ชื่อของที่ช่องนี้ได้เลย', cardSave:'📸 บันทึกการ์ด', cardShare:'แชร์', pvLabel:'ตัวอย่างที่จะส่ง', pvBack:'← กลับไปหน้าส่ง ส.ค.ส.', foot:'การ์ดไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน', pickIn:'เลือกของขวัญ 1 ชิ้น 🎁', tapIn:'แตะเลือกของขวัญในการ์ดได้เลย', picked:'เลือก', onlyWish:'ขอแค่คำอวยพรก็พอ 💛', tryLink:'▶ ลองเปิดลิงก์นี้ (เฉพาะหน้าทดลอง)' },
+  en:{ title:'I Wish ✉ New Year card', tpGo:'Write a New Year card', tag:'Send New Year happiness\nLet them pick the gift they love', thNy:'🎆 New Year', thX:'🎄 Christmas', trust:'Free, plays in your browser, no sign-up',
+    s0h:'Who is your card for?', s0p:"Type the recipient's name, then yours", toL:'To', fromL:'From', phTo:"Type the recipient's name", phFrom:'Type your name',
+    s1h:'Your wish', s1p:'Pick one, or write your own', own:'✏️ Write my own', ownPh:'Type your New Year wish',
+    s2h:'2-3 gifts for the recipient to pick from', s2p:'They pick 1. Choose from the list, or paste a product link from an online shop', opt:'optional', slot:n=>`Gift ${n}`, empty:'+ Tap to add a gift', change:'Change',
+    fun:'', real:'or', pasteL:'Paste a Shopee share message or a product link', pastePh:'In the Shopee app tap Share > Copy link, then paste here', nameL:'Gift name (you can edit)', namePh:'e.g. wireless earbuds',
+    noShop:"That link isn't from a supported shop. Only the name will be used", putIn:'Put in this slot', showLink:'Let the recipient see the shop links', showLinkH:'If unticked, they only see the gift names you typed. The link comes back to you with their answer',
+    s3h:'Your card is ready!', s3p:n=>`Send the link to ${n}`, peek:'See what the recipient will see', again:'Start over',
+    tapEnv:'Tap the envelope to open', swipe:'Swipe left to open the card', pick:'Pick 1 gift you want', pickP:n=>`${n} put these in for you`, justWish:'No need, your wishes are enough',
+    seeShop:s=>`View on ${s} ↗`, emoH:'Send an emoji (optional)', msgL:'A short wish back (optional)', msgPh:'e.g. Thank you! Happy New Year!', yours:'Your answer',
+    pvPick:'The recipient picks here. This is just a look at the choices.', writeMine:'Send a card back', rTitle:n=>`${n} answered your card`, buy:s=>`Go to the shop (${s}) ↗`, noLink:'This gift has no shop link',
+    again2:'Write another card', tapBox:'Tap the box to open it 👆', boxFrom:n=>`${n} sent you a New Year card`, boxReply:n=>`${n} answered your card`, badH:"Can't open this card", badP:'The link may have been cut off on the way, or it is an old-style link. Copy the whole link and paste it here', pasteL:'Card link', open:'Open card', badE:"This link still can't be opened", nameHint:"This link has no item name. Type the name here", cardSave:'📸 Save card', cardShare:'Share', pvLabel:"Preview of what you'll send", pvBack:'← Back to send', foot:"Cards aren't saved anywhere; everything lives in the link. We only count visits anonymously.", pickIn:'Pick 1 gift 🎁', tapIn:'Tap a gift on the card to pick it', picked:'picked', onlyWish:'Just your wishes 💛', tryLink:'▶ Open this link here (preview only)' }
+};
+const nt = (k, ...a) => { const v = NYT[UI][k]; return typeof v==='function' ? v(...a) : v; };
+const NYL = {  /* ข้อความที่อยู่บนการ์ด ใช้ภาษาของคนส่ง */
+  th:{ to:n=>`ถึง ${n}`, from:n=>`จาก ${n}`, lineW:(f,to)=>`🎆 ${f} ส่ง ส.ค.ส. ถึง ${to} พร้อมของขวัญให้เลือก 🎁 เปิดดูหน่อยน้า (ส.ค.ส. ออนไลน์ เล่นผ่านเว็บฟรี ไม่ต้องสมัคร)`,
+    lineR:(to,f)=>`🎁 ${to} เลือกของขวัญปีใหม่จาก ${f} แล้ว เปิดดูเลย ✨ (ส.ค.ส. ออนไลน์ เล่นผ่านเว็บฟรี ไม่ต้องสมัคร)`, wants:n=>`${n}อยากได้...`, picked:n=>`${n} เลือก`, title1:'Happy New Year 2027', title2:n=>`As ${n} wishes` },
+  en:{ to:n=>`To ${n}`, from:n=>`From ${n}`, lineW:(f,to)=>`🎆 ${f} sent ${to} a New Year card with gifts to pick from 🎁 Open it! (Free online card, plays in your browser, no sign-up)`,
+    lineR:(to,f)=>`🎁 ${to} picked a New Year gift from ${f} ✨ Open it! (Free online card, plays in your browser, no sign-up)`, wants:n=>`${n} wishes for...`, picked:n=>`${n} picked`, title1:'Happy New Year 2027', title2:n=>`As ${n} wishes` }
+};
+const ROOT = BASE.replace(/ny\/(?:index\.html)?$/, '');
+const NYBASE = ROOT + 'ny/';
+let headNY = false;
+function setHead(ny){ headNY = ny; const h = $('#hTitle'); const tt = ny ? nt('title') : t('title'); if(h) h.innerHTML = ex(tt); document.title = tt; const f = $('#foot'); if(f) f.textContent = ny ? nt('foot') : t('foot'); }
+const song = k => { setHead(k==='ny'); try{ if(Music) Music.setSong(k); }catch(e){} };
+const sfx = k => { try{ if(Music) Music.sfx(k); }catch(e){} };
+
+/* ---------- ลิงก์ ---------- */
+function putGift(w, g){ if(g.p){ w.put(0,1); w.put(g.p,4); } else { w.put(1,1); const has = !!g.store; w.put(has?1:0,1); w.str(g.name); if(has) putStore(w, g.store); } }
+function getGift(r){ if(!r.get(1)) return {p:r.get(4)}; const has = r.get(1), g = {name:r.str(NY_NAME+20)}; if(has) g.store = getStore(r); return g; }
+/* ลิงก์ร้านแบบสั้นที่สุด: ชื่อเว็บเป็นเลขลำดับ แล้วแยกแบบของทางเดิน
+   1 = รหัสสั้น /AbC123 (6 บิตต่อตัว)  2 = /product/ร้าน/สินค้า (ตัวเลข)  3 = Amazon /dp/รหัส  0 = แบบอื่น */
+const B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function putNum(w, d){ w.put(d.length-1,4); for(const c of d) w.put(+c,4); }
+function getNum(r){ let n = r.get(4)+1, d = ''; while(n--) { const v = r.get(4); if(v>9) throw 0; d += v; } return d; }
+function putStore(w, st){
+  const host = st.split('/')[0], path = st.slice(host.length), k = HOSTS.indexOf(host);
+  w.put(k>0?k:0,6); if(!(k>0)) w.str(host);
+  let m;
+  if((m = path.match(/^\/([A-Za-z0-9]{1,32})$/))){ w.put(1,2); w.put(m[1].length-1,5); for(const c of m[1]) w.put(B62.indexOf(c),6); }
+  else if((m = path.match(/^\/product\/(\d{1,16})\/(\d{1,16})$/))){ w.put(2,2); putNum(w,m[1]); putNum(w,m[2]); }
+  else if((m = path.match(/^\/dp\/([A-Z0-9]{10})$/))){ w.put(3,2); for(const c of m[1]) w.put(B62.indexOf(c),6); }
+  else { w.put(0,2); w.str(path); }
+}
+function getStore(r){
+  const k = r.get(6), host = k ? HOSTS[k] : r.str(60); if(host===undefined) throw 0;
+  const kind = r.get(2); let path = '';
+  if(kind===1){ let n = r.get(5)+1; path = '/'; while(n--){ const c = B62[r.get(6)]; if(!c) throw 0; path += c; } }
+  else if(kind===2) path = '/product/' + getNum(r) + '/' + getNum(r);
+  else if(kind===3){ path = '/dp/'; for(let i=0;i<10;i++){ const c = B62[r.get(6)]; if(!c) throw 0; path += c; } }
+  else path = r.str(200);
+  return host + path;
+}
+/* ลิงก์ร้านยาว -> แบบสั้นที่ยังเปิดได้ (Shopee: /product/ร้าน/สินค้า, Amazon: /dp/รหัส) */
+function shortStore(st){
+  const host = st.split('/')[0], path = st.slice(host.length); let m;
+  if(/(^|\.)shopee\./.test(host) && (m = path.match(/-i\.(\d+)\.(\d+)$/))) return host + '/product/' + m[1] + '/' + m[2];
+  if(/amazon\./.test(host) && (m = path.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:\/|$)/))) return host + '/dp/' + m[1];
+  return st;
+}
+function encNY(N){
+  const w = new BitW(); w.put(VER,3); w.put(0,1); w.put(1,4);
+  w.put(N.lang==='en'?1:0,1); w.put(N.showLink?1:0,1); w.put(N.own?0:N.tpl,2); w.put(N.gifts.length===3?1:0,1);
+  N.gifts.forEach(g => putGift(w, g)); w.str(N.to); w.str(N.from); if(N.own) w.str(N.msg);
+  return w.out();
+}
+function encNYR(Q){
+  const w = new BitW(); w.put(VER,3); w.put(1,1); w.put(1,4);
+  w.put(Q.lang==='en'?1:0,1); w.put(Q.pick,2); w.put(Q.emo,3); w.put(Q.msg?1:0,1);
+  if(Q.pick<3) putGift(w, Q.gift); w.str(Q.to); w.str(Q.from); if(Q.msg) w.str(Q.msg);
+  return w.out();
+}
+function rawNY(r, kind){
+  const en = !!r.get(1);
+  if(kind==='l'){ const showLink = !!r.get(1), tpl = r.get(2), n = r.get(1) ? 3 : 2, gifts = Array.from({length:n}, () => getGift(r));
+    const x = {kind:'nl', en, showLink, tpl, gifts, to:r.str(20), from:r.str(20), msg:''}; if(!tpl) x.msg = r.str(NY_MSG+20); return x; }
+  const pick = r.get(2), emo = r.get(3), hasMsg = r.get(1), gift = pick<3 ? getGift(r) : null;
+  const x = {kind:'nr', en, pick, emo, gift, to:r.str(20), from:r.str(20), msg:''}; if(hasMsg) x.msg = r.str(NY_RMSG+20); return x;
+}
+/* ของชิ้นหนึ่ง -> ข้อมูลสำหรับแสดง (ชื่อตามภาษา รูป ลิงก์) */
+function nyItem(g, li, slot){
+  if(!g) return null;
+  if(g.p){ const p = byId(NY_GIFTS, g.p); if(!p) return null; return {name:p.name[li], img:p.img, emo:p.emo, url:''}; }
+  const c = g.store ? checkUrl('https://'+g.store) : {};
+  return {name: cleanS(g.name,NY_NAME), img: NYIMG.box[slot] || null, emo:'🎁', col: NY_BOXCOL[slot], url: c.ok?c.url:'', host:c.host||'', shop:c.shop||''};
+}
+function decodeNY(x){
+  const lang = x.en ? 'en' : 'th', li = x.en ? 1 : 0;
+  const to = cleanS(x.to,12), from = cleanS(x.from,12);
+  if(!to || !from) return {bad:true};
+  if(x.kind==='nl'){
+    const gifts = x.gifts.map(g => g.p ? g : {name: cleanS(g.name,NY_NAME), store: g.store && checkUrl('https://'+g.store).ok ? g.store : ''});
+    const items = gifts.map((g,i) => nyItem(g, li, i)); if(items.some(it => !it)) return {bad:true};
+    const N = {lang, to, from, showLink:x.showLink, tpl:x.tpl, own:!x.tpl, msg: x.tpl ? '' : cleanS(x.msg, NY_MSG), gifts, items};
+    if(N.tpl && !byId(NY_TPL, N.tpl)) return {bad:true};
+    return {kind:'nl', N};
+  }
+  if(x.pick>3 || x.emo>NY_EMO.length) return {bad:true};  /* pick 0-2 = ของชิ้นที่เลือก, 3 = ขอแค่คำอวยพร */
+  let gift = null, item = null;
+  if(x.pick<3){ gift = x.gift.p ? x.gift : {name: cleanS(x.gift.name,NY_NAME), store: x.gift.store && checkUrl('https://'+x.gift.store).ok ? x.gift.store : ''};
+    item = nyItem(gift, li, x.pick); if(!item) return {bad:true}; }
+  return {kind:'nr', Q:{lang, to, from, pick:x.pick, emo:x.emo, msg: cleanS(x.msg, NY_RMSG), gift, item}};
+}
+
+/* ---------- แชร์ข้อความจาก Shopee -> ลิงก์ + ชื่อของ ---------- */
+function parseShare(text){
+  const raw = String(text||''), m = raw.match(/https?:\/\/[^\s"'<>]+/i);
+  const c = m ? checkUrl(m[0].replace(/(\/(?:dp|gp\/product)\/[A-Z0-9]{10})\/?ref=.*$/, '$1')) : {err:''};
+  let name = raw.replace(/\s+/g, ' ').trim();
+  /* ตัดคำเปิดของข้อความแชร์ */
+  name = name.replace(/^(?:ลองเข้ามาดูสินค้า|ลองเข้ามาดู|เข้ามาดูสินค้า|ดูสินค้านี้|ดูสินค้า|มาดู|ลองดู|ดู|Check out this product|Check this out|Check out|Take a look at|Look at)\s*[:：]?\s*/i, '');
+  /* ตัดตั้งแต่ราคา ส่วนลด หรือคำชวนซื้อเป็นต้นไป */
+  const stop = name.search(/https?:\/\/|ลดราคา|ลดเหลือ|เหลือ\s*฿|฿|THB\s*\d|\d[\d,.]*\s*บาท|ซื้อได้ใน|ซื้อเลย|ช้อปเลย|ในราคา|ราคาเพียง|ราคา\s*\d|ที่\s*Shopee|ใน\s*Shopee|บน\s*Shopee|\bBuy\b|\bfor\s+(?:only\s+)?(?:฿|THB|\$|RM|₱|S\$|Rp|₫)|\bonly\s+(?:฿|THB|\$)|\bon\s+Shopee|\bGet it on|Shop now/i);
+  if(stop >= 0) name = name.slice(0, stop);
+  name = name.replace(/\[[^\]]*\]|【[^】]*】|「[^」]*」/g, ' ')
+    .replace(/[!！?？]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,:;\-–|]+|[\s.,:;\-–|]+$/g, '').trim();
+  let arr = Array.from(name);
+  if(arr.length > NY_NAME){ let s = arr.slice(0, NY_NAME).join(''); const sp = s.lastIndexOf(' '); if(arr[NY_NAME] !== ' ' && sp > 16) s = s.slice(0, sp); name = s.trim(); }
+  return {c, name, hasUrl: !!m};
+}
+
+/* ---------- ไอคอนของ (รูป หรืออีโมจิชั่วคราว) ---------- */
+const nyIcon = it => `<span class="ic nyic${it.img?' im':''}"${it.col&&!it.img?` style="background:${it.col}"`:''}>${it.img?`<img src="${it.img}" alt="">`:`<span class="emo">${it.emo}</span>`}</span>`;
+
+/* ====================== คนส่งเขียน ส.ค.ส. ====================== */
+const NEW_NS = () => ({step:0, to:'', from:'', tpl:2, own:false, msg:'', gifts:[null,null,null], edit:-1, paste:'', pname:'', showLink:false, code:''});
+let NS = NEW_NS();
+const nsN = () => ({lang:UI, to:cleanS(NS.to,12), from:cleanS(NS.from,12), tpl:NS.tpl, own:NS.own, msg:NS.own?cleanS(NS.msg,NY_MSG):'', showLink:NS.showLink, gifts:NS.gifts.filter(Boolean)});
+const capLen = (el, n) => { const a = Array.from(el.value); if(a.length > n){ el.value = a.slice(0, n).join(''); } return el.value; };
+const nyCanNext = () => NS.step===0 ? !!(cleanS(NS.to,12) && cleanS(NS.from,12))
+  : NS.step===1 ? (!NS.own || !!cleanS(NS.msg,NY_MSG))
+  : NS.step===2 ? NS.gifts.filter(Boolean).length >= 2 : true;
+function nyGreetHtml(N){
+  const msg = N.own ? N.msg : nyTpl(N.tpl, N.lang, N.to), T = NYL[N.lang];
+  return `${N.to?`<p class="nyto">${esc(T.to(N.to))}</p>`:''}<p class="nymsg">${ex(msg)}</p>${N.from?`<p class="nyfrom">${esc(T.from(N.from))}</p>`:''}`;
+}
+/* อีโมจิซ้าย (ใหญ่) ข้อความขวา / มีอย่างเดียวก็อยู่กลาง */
+const nyRow = (emo, msg) => (emo||msg) ? `<div class="nyrow${emo&&msg?'':' one'}">${emo?`<span class="nyre">${NY_EMO[emo-1]}</span>`:''}${msg?`<span class="nyrq">“${esc(msg)}”</span>`:''}</div>` : '';
+/* ด้านในการ์ด: คำอวยพร + ของให้เลือก (หน้าที่คนส่งดูก่อนส่ง ใช้แบบเดียวกันแต่กดไม่ได้) */
+function nyInsideHtml(N, live){
+  const tag = live ? 'button' : 'div', dis = live ? '' : ' aria-disabled="true"';
+  return `<div class="nyfr"><div class="intext fl withg${live?'':' still'}">${nyGreetHtml(N)}
+    <div class="nyin"><p class="nyinh">${nt('pickIn')}</p>
+    <div class="nyig n${N.items.length}">${N.items.map((it,i)=>`<div class="nygw"><${tag} class="nyg" ${live?`data-g="${i}" aria-pressed="${RN.pick===i}"`:dis}>${nyIcon(it)}<b>${gname(it.name)}</b></${tag}>${N.showLink&&it.url?(live?`<a class="nylink" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">${esc(it.shop)} ↗</a>`:`<span class="nylink">${esc(it.shop)} ↗</span>`):''}</div>`).join('')}</div>
+    <${tag} class="nyg nywish" ${live?`data-g="3" aria-pressed="${RN.pick===3}"`:dis}>${nt('justWish')}</${tag}></div></div></div>`;
+}
+function nyCardMini(N){ return `<div class="nymini fr"><div class="nyfr"><div class="intext fl">${nyGreetHtml(N)}</div></div></div>`; }
+function makerNY(){
+  view = 'makerNY'; lastMaker = 'ny'; song('ny');
+  const st = NS.step, li = LI();
+  const bar = `<div class="steps">${Array.from({length:NY_STEPS},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+  let body = '';
+  if(st===0){
+    body = `<p class="trust">${nt('trust')}</p><h2>${nt('s0h')}</h2><p class="lead">${nt('s0p')}</p>
+    <label for="nyto">${nt('toL')}</label><input type="text" id="nyto" maxlength="12" autocomplete="off" placeholder="${esc(nt('phTo'))}" value="${esc(NS.to)}">
+    <label for="nyfrom">${nt('fromL')}</label><input type="text" id="nyfrom" maxlength="12" autocomplete="off" placeholder="${esc(nt('phFrom'))}" value="${esc(NS.from)}">`;
+  } else if(st===1){
+    const to = cleanS(NS.to,12);
+    body = `<h2>${nt('s1h')}</h2><p class="lead">${nt('s1p')}</p>
+    <div class="tpls">${NY_TPL.map(x=>`<button class="tp" data-nytpl="${x.id}" aria-pressed="${!NS.own&&NS.tpl===x.id}">${ex(nyTpl(x.id,UI,to))}</button>`).join('')}
+      <button class="tp own" id="nyOwn" aria-pressed="${NS.own}">${nt('own')}</button></div>
+    <div id="nyOwnBox" class="${NS.own?'':'hide'}"><textarea id="nymsg" maxlength="${NY_MSG}" placeholder="${esc(nt('ownPh'))}">${esc(NS.msg)}</textarea><p class="hint" id="nycnt">${Array.from(NS.msg).length}/${NY_MSG}</p></div>
+    <div id="nyprev">${nyCardMini(nsN())}</div>`;
+  } else if(st===2){
+    body = `<h2>${nt('s2h')}</h2><p class="lead">${nt('s2p')}</p>
+    <div class="nyslots">${NS.gifts.map((g,i) => { const it = nyItem(g, li, i);
+      return `<div class="nyslot${NS.edit===i?' on':''}"><button class="nysb" data-slot="${i}">${it?nyIcon(it):`<span class="ic nyic emp">${i+1}</span>`}<span><small>${nt('slot',i+1)}${i===2?` (${nt('opt')})`:''}</small><b>${it?gname(it.name):nt('empty')}</b>${it&&it.url?`<small class="okt">${esc(it.shop)}</small>`:''}</span>${it?`<em>${nt('change')}</em>`:''}</button>
+      ${NS.edit===i ? nyEditor(i) : ''}</div>`; }).join('')}</div>
+    <label class="chk"><input type="checkbox" id="nyShow" ${NS.showLink?'checked':''}> ${nt('showLink')}</label><p class="hint">${nt('showLinkH')}</p>`;
+  } else {
+    const N = nsN();
+    body = `<h2>${nt('s3h')}</h2><p class="lead">${esc(nt('s3p',N.to))}</p>
+    <div class="nymini big fr">${nyInsideHtml({...N, items: N.gifts.map((g,i) => nyItem(g, N.lang==='en'?1:0, i))}, false)}</div>
+    ${shareRow(NS.code, NYL[UI].lineW(N.from, N.to), NYBASE)}
+    <div class="row" style="margin-top:10px"><button class="btn green" id="nypeek">${nt('peek')}</button><button class="btn sub" id="nyagain">${nt('again')}</button></div>`;
+  }
+  const nav = st<NY_STEPS-1 ? `<div class="nav${st>0?' stick':''}">${st>0?`<button class="btn sub" id="back">${t('back')}</button>`:''}<button class="btn main" id="next" ${nyCanNext()?'':'disabled'}>${st===NY_STEPS-2?t('seal'):t('next')}</button></div>` : '';
+  app.innerHTML = `<section class="panel nyp">${bar}${body}${nav}${st===0?credit():''}${st===NY_STEPS-1?endNote():''}</section>`;
+  fitAll(app); fitNY(app);
+  const upd = () => { const n=$('#next'); if(n) n.disabled = !nyCanNext(); };
+  [['nyto','to'],['nyfrom','from']].forEach(([id,k]) => { const e=$('#'+id); if(e){ e.oninput = () => { NS[k]=capLen(e,12); upd(); }; e.addEventListener('compositionend', () => e.oninput()); } });
+  app.querySelectorAll('[data-nytpl]').forEach(b => b.onclick = () => { NS.tpl=+b.dataset.nytpl; NS.own=false; makerNY(); });
+  const ob=$('#nyOwn'); if(ob) ob.onclick = () => { NS.own=true; makerNY(); const m=$('#nymsg'); if(m) m.focus(); };
+  const msg=$('#nymsg'); if(msg) msg.addEventListener('compositionend', () => msg.oninput()); if(msg) msg.oninput = () => { NS.msg=capLen(msg,NY_MSG).replace(/\n/g,' '); $('#nycnt').textContent=`${Array.from(NS.msg).length}/${NY_MSG}`; const p=$('#nyprev'); if(p) p.innerHTML = nyCardMini(nsN()); upd(); };
+  app.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { const i=+b.dataset.slot; NS.edit = NS.edit===i ? -1 : i; NS.paste=''; NS.pname=''; makerNY(); const s=app.querySelectorAll('.nyslot')[i]; if(s) s.scrollIntoView({block:'nearest', behavior:RM?'auto':'smooth'}); });
+  app.querySelectorAll('[data-fun]').forEach(b => b.onclick = () => { NS.gifts[NS.edit] = {p:+b.dataset.fun}; nyNextEdit(); });
+  const pa=$('#nypaste'), pn=$('#nypname'), put=$('#nyput');
+  const pState = () => { const r = parseShare(NS.paste), m=$('#nypmsg');
+    if(m){ m.className = r.c.ok ? 'okt' : 'warn'; m.textContent = r.c.ok ? t('urlOk', r.c.shop) : (r.hasUrl ? nt('noShop') : ''); }
+    const nh = $('#nynmh'); if(nh) nh.classList.toggle('hide', !(r.hasUrl && !r.name && !cleanS(NS.pname,NY_NAME)));
+    if(put) put.disabled = !cleanS(NS.pname,NY_NAME); return r; };
+  if(pa) pa.oninput = () => { NS.paste = pa.value; const r = pState(); if(r.name && (!NS.pname || NS._auto===NS.pname)){ NS.pname = r.name; NS._auto = r.name; if(pn) pn.value = r.name; } pState();
+    if(r.hasUrl && !r.name && !cleanS(NS.pname,NY_NAME) && pn){ pn.focus({preventScroll:true}); pn.scrollIntoView({block:'center', behavior:RM?'auto':'smooth'}); } };
+  if(pn) pn.oninput = () => { NS.pname = capLen(pn,NY_NAME); pState(); };
+  if(put) put.onclick = () => { const r = parseShare(NS.paste), nm = cleanS(NS.pname,NY_NAME); if(!nm) return; NS.gifts[NS.edit] = {name:nm, store: r.c.ok ? shortStore(r.c.store) : ''}; nyNextEdit(); };
+  if(pa) pState();
+  const sh=$('#nyShow'); if(sh) sh.onchange = () => { NS.showLink = sh.checked; };
+  const back=$('#back'); if(back) back.onclick = () => { NS.step--; NS.edit=-1; makerNY(); scrollTo(0,0); };
+  const next=$('#next'); if(next) next.onclick = () => {
+    if(!nyCanNext()) return;
+    if(NS.step===NY_STEPS-2){ const N = nsN(); NS.code = encNY(N); setHash(NS.code); track('letter-created'); track('ny-letter-created');
+      /* นับเฉยๆ ไม่ส่งชื่อของหรือลิงก์ */
+      track('gifts-' + N.gifts.length);
+      N.gifts.forEach(g => track(g.p ? 'gift-' + ({1:'cookie',2:'nestbasket',3:'nybasket',4:'calendar',5:'inhaler'}[g.p] || g.p) : 'gift-link')); }
+    NS.step++; NS.edit=-1; makerNY(); scrollTo(0,0);
+  };
+  if(st===2 && NS.edit<0 && !NS.gifts.some(Boolean)){ NS.edit = 0; makerNY(); return; }
+  const pk=$('#nypeek'); if(pk) pk.onclick = () => { preview = true; route(NS.code); };
+  const ag=$('#nyagain'); if(ag) ag.onclick = () => { NS=NEW_NS(); setHash(''); makerNY(); };
+  bindCopy(app); bindEnd(app); moreHint();
+}
+function nyNextEdit(){ const f = NS.gifts.findIndex(g => !g), nx = f>=0 && f<2 ? f : -1; NS.edit = nx; NS.paste=''; NS.pname=''; makerNY();
+  if(nx>=0){ const s=app.querySelectorAll('.nyslot')[nx]; if(s) s.scrollIntoView({block:'nearest', behavior:RM?'auto':'smooth'}); } }
+function nyEditor(i){
+  const li = LI(), used = NS.gifts.map((g,k) => k!==i && g && g.p).filter(Boolean);
+  return `<div class="nyed">
+    <div class="picks nyfun">${NY_GIFTS.filter(p => !p.hide).map(p => `<button class="pk" data-fun="${p.id}" ${used.includes(p.id)?'disabled':''} aria-pressed="${!!(NS.gifts[i]&&NS.gifts[i].p===p.id)}"><span class="ic">${p.img?`<img src="${p.img}" alt="">`:`<span class="emo">${p.emo}</span>`}</span><b>${gname(p.name[li])}</b></button>`).join('')}</div>
+    <div class="or">${nt('real')}</div>
+    <label for="nypaste">${nt('pasteL')}</label><textarea id="nypaste" rows="3" placeholder="${esc(nt('pastePh'))}">${esc(NS.paste)}</textarea>
+    <p class="warn" id="nypmsg"></p>
+    <label for="nypname">${nt('nameL')}</label><input type="text" id="nypname" maxlength="60" autocomplete="off" placeholder="${esc(nt('namePh'))}" value="${esc(NS.pname)}"><p class="warn hide" id="nynmh">${nt('nameHint')}</p>
+    <div class="row" style="margin-top:8px"><button class="btn main" id="nyput" disabled>${nt('putIn')}</button></div>
+    <p class="where">${t('where')}</p></div>`;
+}
+function toMakerNY(pre){ setHash(''); NS = {...NEW_NS(), ...(pre||{})}; makerNY(); scrollTo(0,0); }
+
+/* ====================== การ์ดเปิดแบบหนังสือ ====================== */
+function nyStage(front, inside, top){
+  return `<div class="nyst box" id="nyst"><div class="nybg box" style="background-image:url(${NYIMG.boxBg})"></div>
+    <div class="nybox" id="nybox"><p class="nybt">${esc(top||'')}</p>
+      <button class="nyboxb" id="nyenv" aria-label="${esc(nt('tapBox'))}"><img class="bc" src="${NYIMG.boxClosed}" alt=""><img class="bo" src="${NYIMG.boxOpen}" alt=""></button>
+      <p class="nybh">${nt('tapBox')}</p></div>
+    <div class="book hide" id="book"><div class="pg pin2">${inside}</div><div class="pg pfront">${front}<button class="swipe" id="swipe" type="button"><i>👆</i> ${nt('swipe')}</button></div></div>
+    <div class="tip nytip" id="nytip"></div></div>`;
+}
+/* ---------- พลุ + ป๊อปเปอร์ (canvas) ยิงจากมุมล่างซ้าย/ขวา ---------- */
+const FX = (() => {
+  let cv = null, g = null, host = null, W = 0, H = 0, S = 1, P = [], raf = 0, last = 0;
+  const CONF = ['#ff4d6d','#ffd23f','#3ec1ff','#7cf29c','#ff8fd1','#b98cff','#ffffff','#ff9f40'];
+  const FW = [['#ffd36b','#fff2c4'],['#ff5c8a','#ffc2d4'],['#6fd3ff','#e0f6ff'],['#b58bff','#eadcff'],['#7dffb0','#e2ffee'],['#ff9a52','#ffe0c7']];
+  const R = (a,b) => a + Math.random()*(b-a);
+  function attach(st){
+    if(!st) return false;
+    if(!cv || cv.parentNode !== st){ cv = document.createElement('canvas'); cv.className = 'fxcv'; st.appendChild(cv); host = st; }
+    const r = host.getBoundingClientRect(), d = Math.min(2, devicePixelRatio||1);
+    W = r.width; H = Math.min(r.height, innerHeight + 40); S = Math.max(.75, Math.min(1.3, H/760));
+    cv.style.height = H + 'px'; cv.width = Math.round(W*d); cv.height = Math.round(H*d); g = cv.getContext('2d'); g.setTransform(d,0,0,d,0,0);
+    return true;
+  }
+  function run(){ if(!raf){ last = performance.now(); raf = requestAnimationFrame(frame); } }
+  /* ป๊อปเปอร์: กระดาษสี + ริบบิ้นขด ยิงเฉียงขึ้นเข้ากลางจอ ตกลงช้าๆ */
+  function poppers(st, amt){
+    if(RM || !attach(st)) return; amt = amt || 1; sfx('pop');
+    [0,1].forEach(side => {
+      const x0 = side ? W + 6 : -6, y0 = H + 6, dir = side ? -1 : 1, base = Math.atan2(-H*.78, W*.42);
+      const n = Math.round(60*amt), ns = Math.round(9*amt);
+      for(let i=0;i<n+ns;i++){
+        const a = base + R(-.3,.28), sp = R(17,29)*S, st2 = i >= n;
+        P.push({t: st2 ? 's' : 'c', x:x0, y:y0, vx:Math.cos(a)*sp*dir, vy:Math.sin(a)*sp, c:CONF[(Math.random()*CONF.length)|0],
+          w:R(7,12), h:R(4,7), rot:R(0,6.3), vr:R(-.3,.3), fl:R(0,6.3), vf:R(.12,.3), sw:R(0,6.3), age:0, life:R(150,230), pts:[]});
+      }
+    });
+    run();
+  }
+  /* พลุ: จรวดหางเรืองแสงขึ้นจากมุมล่าง แล้วระเบิดเป็นประกาย มีแรงโน้มถ่วง กะพริบ จางหาย */
+  function fireworks(st, n){
+    if(RM || !attach(st)) return; n = n || 3;
+    for(let k=0;k<n;k++) setTimeout(() => {
+      if(!cv || cv.parentNode !== host || !document.body.contains(cv)) return;
+      const side = k % 2, x0 = side ? W*R(.8,.95) : W*R(.05,.2), y0 = H + 4;
+      const tx = W*R(.18,.82), ty = H*R(.07,.3), gr = .13*S, vy = -Math.sqrt(2*gr*(y0-ty)), time = -vy/gr;
+      P.push({t:'r', x:x0, y:y0, vx:(tx-x0)/time, vy, gr, c:FW[(Math.random()*FW.length)|0], pts:[], age:0});
+      sfx('launch'); run();
+    }, k*R(380,560));
+  }
+  function explode(r){
+    sfx('boom');
+    const [c1,c2] = r.c, n = 90, big = R(5.4,7)*S, ring = Math.random() < .35;
+    P.push({t:'f', x:r.x, y:r.y, age:0, life:14, c:c2});
+    for(let i=0;i<n;i++){
+      const a = Math.random()*Math.PI*2, sp = big*(ring ? R(.92,1) : Math.pow(Math.random(), .45));
+      P.push({t:'k', x:r.x, y:r.y, px:r.x, py:r.y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, c: i%5===0 ? c2 : c1, age:0, life:R(55,85), fl:Math.random()<.5});
+    }
+    for(let i=0;i<18;i++){ const a = Math.random()*Math.PI*2, sp = R(.3,1.4)*S;
+      P.push({t:'k', x:r.x, y:r.y, px:r.x, py:r.y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, c:'#fff8e6', age:0, life:R(25,45), fl:true}); }
+  }
+  function frame(now){
+    const k = Math.min(3, (now - last)/16.67 || 1); last = now;
+    g.clearRect(0, 0, W, H);
+    const out = [];
+    for(const p of P){
+      p.age += k;
+      if(p.t==='c' || p.t==='s'){
+        const dr = Math.pow(p.t==='s' ? .978 : .986, k);
+        p.vx *= dr; p.vy = p.vy*dr + .24*S*k;
+        const term = (p.t==='s' ? 1.6 : 2.3)*S; if(p.vy > term) p.vy = term;
+        p.sw += .08*k; p.x += (p.vx + Math.sin(p.sw)*(p.vy>0 ? 1.1 : .3))*k; p.y += p.vy*k;
+        p.rot += p.vr*k; p.fl += p.vf*k;
+        const al = Math.min(1, (p.life - p.age)/40);
+        if(al <= 0 || p.y > H + 30) continue;
+        g.globalAlpha = al;
+        if(p.t==='c'){ g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, Math.cos(p.fl)); g.fillStyle = p.c; g.fillRect(-p.w/2, -p.h/2, p.w, p.h); g.restore(); }
+        else { p.pts.push([p.x, p.y]); if(p.pts.length > 16) p.pts.shift();
+          g.strokeStyle = p.c; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+          p.pts.forEach(([x,y],i) => { const ox = Math.sin(i*.9 + p.sw*2)*4; i ? g.lineTo(x+ox, y) : g.moveTo(x+ox, y); }); g.stroke(); }
+        out.push(p);
+      } else if(p.t==='r'){
+        p.vy += p.gr*k; p.x += p.vx*k; p.y += p.vy*k; p.pts.push([p.x + R(-.6,.6), p.y]); if(p.pts.length > 22) p.pts.shift();
+        g.globalCompositeOperation = 'lighter';
+        for(let i=1;i<p.pts.length;i++){ const a = i/p.pts.length; g.globalAlpha = a; g.strokeStyle = p.c[0]; g.lineWidth = 3*a;
+          g.beginPath(); g.moveTo(p.pts[i-1][0], p.pts[i-1][1]); g.lineTo(p.pts[i][0], p.pts[i][1]); g.stroke(); }
+        g.globalAlpha = 1; g.fillStyle = '#fff6dc'; g.beginPath(); g.arc(p.x, p.y, 2.8, 0, 7); g.fill();
+        g.globalAlpha = .45; g.fillStyle = p.c[0]; g.beginPath(); g.arc(p.x, p.y, 9, 0, 7); g.fill();
+        g.globalCompositeOperation = 'source-over';
+        if(p.vy >= -.4) explode(p); else out.push(p);
+      } else if(p.t==='k'){
+        const dr = Math.pow(.966, k); p.px = p.x; p.py = p.y;
+        p.vx *= dr; p.vy = p.vy*dr + .045*S*k; p.x += p.vx*k; p.y += p.vy*k;
+        const f = p.age / p.life; if(f >= 1) continue;
+        let al = f < .6 ? 1 : 1 - (f-.6)/.4; if(p.fl && f > .45 && Math.random() < .35) al *= .15;
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = al; g.strokeStyle = p.c; g.lineWidth = 2.6; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(p.px - p.vx*2.2, p.py - p.vy*2.2); g.lineTo(p.x, p.y); g.stroke();
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = al*.3; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, 4.5, 0, 7); g.fill();
+        g.globalAlpha = al; g.fillStyle = '#fffbe9'; g.beginPath(); g.arc(p.x, p.y, 1.1, 0, 7); g.fill();
+        g.globalCompositeOperation = 'source-over'; out.push(p);
+      } else if(p.t==='f'){
+        const f = p.age/p.life; if(f >= 1) continue;
+        const rad = (30 + 90*f)*S, gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+        gr.addColorStop(0, p.c); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = .7*(1-f); g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, rad, 0, 7); g.fill();
+        g.globalCompositeOperation = 'source-over'; out.push(p);
+      }
+    }
+    g.globalAlpha = 1; P = out;
+    if(P.length && document.body.contains(cv)) raf = requestAnimationFrame(frame); else { raf = 0; P = []; g.clearRect(0, 0, W, H); }
+  }
+  return {poppers, fireworks};
+})();
+function nyFireworks(el, n){ FX.fireworks(el, n); }
+function bookSwipe(book, onOpen){
+  const fr = book.querySelector('.pfront'); let x0 = null, a = 0, moved = false, done = false;
+  const set = d => { fr.style.transform = `rotateY(${-d}deg)`; };
+  const open = () => { if(done) return; done = true; fr.style.transition = ''; set(180); sfx('page');
+    setTimeout(() => { fr.style.visibility = 'hidden'; book.classList.add('opened'); onOpen(); }, RM ? 60 : 650); };
+  fr.addEventListener('pointerdown', e => { if(done || e.button>0) return; x0 = e.clientX; a = 0; moved = false; fr.style.transition = 'none'; try{ fr.setPointerCapture(e.pointerId); }catch(_){} });
+  fr.addEventListener('pointermove', e => { if(x0===null) return; const dx = e.clientX - x0; if(Math.abs(dx) > 8) moved = true; a = Math.max(0, Math.min(180, -dx / book.clientWidth * 200)); set(a); });
+  fr.addEventListener('pointerup', () => { if(x0===null) return; x0 = null; fr.style.transition = ''; if(!moved || a > 50) open(); else set(0); });
+  fr.addEventListener('pointercancel', () => { x0 = null; fr.style.transition = ''; set(0); });
+  const sw = book.querySelector('#swipe'); if(sw) sw.onclick = e => { e.stopPropagation(); open(); };
+  return open;
+}
+/* ลำดับ: ซอง -> แตะ -> การ์ดหน้า -> ปัดเปิด -> ด้านใน */
+function nyPlay(afterOpen0, skipTo, onSkip, openFx){
+  const afterOpen = x => { fitNY(); afterOpen0(x); };
+  const st = $('#nyst'), env = $('#nyenv'), wrap = $('#nybox') || env, book = $('#book'), tip = x => { const e=$('#nytip'); if(e) e.textContent = x; };
+  if(skipTo){ wrap.remove(); book.classList.remove('hide'); book.querySelector('.pfront').style.visibility='hidden'; book.classList.add('opened'); st.classList.add('open'); afterOpen(true); return; }
+  bookSwipe(book, () => { tip(''); st.classList.add('open'); if(openFx) openFx(st); else { FX.fireworks(st, 4); setTimeout(() => FX.poppers(st, .8), 250); } afterOpen(false); });
+  addSkip(st, onSkip);
+  tip('');
+  /* แตะกล่อง: แสงวาบ -> กล่องเปิด + ป๊อปเปอร์ -> การ์ดลอยขึ้นจากกล่อง */
+  env.onclick = async () => { env.onclick = null; tip(''); wrap.classList.add('tapped');
+    const fl = document.createElement('div'); fl.className = 'nyflash'; st.appendChild(fl);
+    try{ await fl.animate([{opacity:0},{opacity:1}], {duration:TT(140), fill:'forwards'}).finished; }catch(e){}
+    env.classList.add('open'); FX.poppers(st, .7);
+    try{ await fl.animate([{opacity:1},{opacity:0}], {duration:TT(420), fill:'forwards'}).finished; }catch(e){}
+    fl.remove(); await wait(TT(650));
+    try{ await wrap.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(14%) scale(.85)',opacity:0}], {duration:TT(380), fill:'forwards'}).finished; }catch(e){}
+    wrap.remove(); book.classList.remove('hide'); fitNY(book);
+    book.animate([{transform:'scale(.6) rotate(-6deg)',opacity:0},{transform:'scale(1)',opacity:1}], {duration:TT(450), easing:'cubic-bezier(.2,1.4,.4,1)'});
+    tip(nt('swipe')); };
+}
+
+/* ---------- คนรับเปิด ส.ค.ส. ---------- */
+let RN = {pick:-1, emo:0, msg:''};
+function readCardNY(N, skip){
+  view = 'route'; song('ny');
+  const inside = nyInsideHtml(N, !preview);
+  app.innerHTML = pvBar(true) + nyStage(`<img src="${NYIMG.front}" alt="Happy New Year 2027">`, inside, nt('boxFrom', N.from)) + `<div id="out"></div>`;
+  fitNY(app); bindPv(app);
+  nyPlay(instant => { if(!instant){ opened = true; if(!preview) track('letter-opened'); } showCardNY(N, instant); }, skip,
+    () => { opened = true; if(!preview) track('letter-opened'); readCardNY(N, true); });
+}
+function showCardNY(N, skip){
+  const out = $('#out'); if(!out) return; const li = LI();
+  out.innerHTML = `<section class="panel ${skip?'':'reveal'}" id="rv">
+    ${preview ? `<p class="small pvnote">${nt('pvPick')}</p>` : `<p class="lead nytap ${RN.pick>=0?'hide':''}">👆 ${nt('tapIn')}</p>`}
+    <div id="nyAfter" class="${RN.pick>=0&&!preview?'':'hide'}">
+      <h3>${nt('emoH')}</h3><div class="nyemo">${NY_EMO.map((e,i)=>`<button data-emo="${i+1}" aria-pressed="${RN.emo===i+1}">${e}</button>`).join('')}</div>
+      <label for="nyrmsg">${nt('msgL')}</label><textarea id="nyrmsg" maxlength="${NY_RMSG}" rows="2" placeholder="${esc(nt('msgPh'))}">${esc(RN.msg)}</textarea>
+      <div id="nyOut"></div></div>
+    ${preview ? `<div class="nav"><button class="btn main wide" data-pvback>${nt('pvBack')}</button></div>` : `<div class="nav"><button class="btn sub wide" id="nymk">${nt('writeMine')}</button></div>`}</section>`;
+  fitNY(out); bindEnd(out); moreHint(); bindPv(out);
+  /* สร้างปุ่มส่งครั้งเดียว แล้วแก้แค่ลิงก์ในปุ่มเดิม: ถ้าสร้างปุ่มใหม่ทุกครั้งที่พิมพ์ ตอนแตะปุ่ม
+     แป้นพิมพ์ Android จะปิดคำแล้วสั่งวาดใหม่ ปุ่มที่กำลังแตะหายไป กดส่งทางไลน์ไม่ติด */
+  const cur = {Q:null, code:''}; let built = false, lastAns = '';
+  const outUpd = () => {
+    if(preview || RN.pick<0) return;
+    const Q = {lang:N.lang, to:N.to, from:N.from, pick:RN.pick, emo:RN.emo, msg:cleanS(RN.msg,NY_RMSG), gift: RN.pick<3 ? N.gifts[RN.pick] : null};
+    const it = RN.pick<3 ? N.items[RN.pick] : null, o = $('#nyOut'); if(!o) return;
+    const code = encNYR(Q), dq2 = decode(code), msg = NYL[N.lang].lineR(N.to, N.from), link = NYBASE + '#' + code;
+    cur.code = code; cur.Q = dq2 && dq2.kind==='nr' && !dq2.bad ? dq2.Q : null;
+    const ans = `${it?nyIcon(it):'<span class="ic nyic"><span class="emo">💌</span></span>'}<span><b>${it?gname(it.name):esc(nt('onlyWish'))}</b>${nyRow(RN.emo, Q.msg)}</span>`;
+    if(!built){
+      built = true; lastAns = ans;
+      o.innerHTML = `<h3>${nt('yours')}</h3><div class="nyans">${ans}</div>${shareRow(code, msg, NYBASE)}${nyCardBtns()}${endNote()}`;
+      bindCopy(o); bindEnd(o); bindNYCard(o, () => cur.Q, () => cur.code);
+      return;
+    }
+    if(ans !== lastAns){ lastAns = ans; o.querySelector('.nyans').innerHTML = ans; }
+    o.querySelectorAll('[data-copy]').forEach(b => b.dataset.copy = link);
+    o.querySelectorAll('[data-share]').forEach(b => b.dataset.share = link);
+    o.querySelectorAll('a.btn.line').forEach(a => a.href = lineUrl(msg + '\n' + link));
+    if(cur.Q) preCard({nyQ:cur.Q}, 0, code);
+  };
+  app.querySelectorAll('[data-g]').forEach(b => b.onclick = e => {
+    e.stopPropagation(); if(preview) return;
+    const first = RN.pick < 0; RN.pick = +b.dataset.g;
+    app.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x===b?'true':'false'));
+    $('#nyAfter').classList.remove('hide'); const tp = out.querySelector('.nytap'); if(tp) tp.classList.add('hide');
+    if(first) track('reply-made');
+    if(!RN.counted && !preview){ RN.counted = true; const gg = RN.pick<3 ? N.gifts[RN.pick] : null; track(!gg ? 'pick-wishonly' : gg.p ? 'pick-joke' : 'pick-link'); }
+    const st = $('#nyst'); FX.poppers(st, .6); FX.fireworks(st, 1);
+    outUpd();
+    if(first) setTimeout(() => $('#rv')?.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}), RM ? 0 : 1100);
+  });
+  out.querySelectorAll('[data-emo]').forEach(b => b.onclick = () => { const v = +b.dataset.emo; RN.emo = RN.emo===v ? 0 : v;
+    out.querySelectorAll('[data-emo]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.emo===RN.emo?'true':'false')); outUpd(); });
+  const m = $('#nyrmsg'); if(m){ m.oninput = () => { RN.msg = capLen(m,NY_RMSG).replace(/\n/g,' '); outUpd(); }; m.addEventListener('compositionend', () => m.oninput()); }
+  outUpd();
+  const mk = $('#nymk'); if(mk) mk.onclick = () => toMakerNY({from:N.to});
+}
+
+/* ---------- คนส่งเปิดคำตอบ ---------- */
+function readReplyNY(Q, skip){
+  view = 'route'; song('ny');
+  const T = NYL[Q.lang], it = Q.item;
+  const front = NYIMG.frontReply
+    ? `<img src="${NYIMG.frontReply}" alt=""><div class="fbot">${Q.lang==='en' ? `<b>${esc(T.title2(Q.to))}</b>` : `<span>${esc(T.wants(Q.to))}</span>`}</div>`
+    : NYIMG.frontBlank
+    ? `<img src="${NYIMG.frontBlank}" alt=""><div class="ft1">${esc(T.title1)}</div><div class="ft2">${esc(T.title2(Q.to))}</div><div class="fsub fsb">${esc(T.wants(Q.to))}</div>`
+    : `<img src="${NYIMG.front}" alt=""><div class="fcov"></div><div class="fttl">${esc(T.title1)}<b>${esc(T.title2(Q.to))}</b></div><div class="fcov2"></div><div class="fsub">${esc(T.wants(Q.to))}</div>`;
+  const inside = `<div class="nyfr"><div class="intext fl"><p class="nyto">${esc(T.picked(Q.to))}</p>
+    <div class="nypick">${it?nyIcon(it):'<span class="ic nyic"><span class="emo">💌</span></span>'}<b>${it?gname(it.name):esc(Q.lang==='en'?'Just your wishes 💛':'ขอแค่คำอวยพรก็พอ 💛')}</b></div>
+    ${nyRow(Q.emo, Q.msg)}<p class="nyfrom">${esc(Q.lang==='en'?`From ${Q.to}`:`จาก ${Q.to}`)}</p></div></div>`;
+  app.innerHTML = nyStage(front, inside, nt('boxReply', Q.to)) + `<div id="out"></div>`;
+  fitNY(app);
+  const show = instant => {
+    if(!instant){ opened = true; track('reply-opened'); }
+    const out = $('#out');
+    out.innerHTML = `<section class="panel ${instant?'':'reveal'}" id="rv"><h2>${esc(nt('rTitle', Q.to))}</h2>
+      ${it ? (it.url ? `<a class="btn main wide" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">${esc(nt('buy', it.shop))}</a><p class="hint">${esc(it.host)}</p>` : `<p class="lead">${nt('noLink')}</p>`) : ''}
+      ${nyCardBtns()}
+      <div class="nav"><button class="btn green" id="nyag2">${nt('again2')}</button></div>${endNote()}</section>`;
+    bindEnd(out); moreHint(); bindNYCard(out, Q, curCode);
+    $('#nyag2').onclick = () => toMakerNY({from:Q.from});
+    if(!instant) setTimeout(() => $('#rv')?.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}), 900);
+  };
+  nyPlay(show, skip, () => { opened = true; track('reply-opened'); readReplyNY(Q, true); }, st => FX.poppers(st, it ? 1 : .45));
+}
+/* ---------- การ์ดรูปภาพปีใหม่ (บันทึก / แชร์) ไม่มีลิงก์ร้านในรูป ---------- */
+const quoteLines = (g, msg, w) => { const l = wrapText(g, msg, w - g.measureText('“”').width, 3); if(l.length){ l[0] = '“' + l[0]; l[l.length-1] += '”'; } return l; };
+async function makeCardNY(Q, step){
+  step = step || (()=>{}); step(.1);
+  const T = NYL[Q.lang], it = Q.item;
+  const [bg, fr, gi] = await Promise.all([NYIMG.cover, NYIMG.frontReply, it && it.img].map(x => x ? loadImg(x) : null));
+  step(.35);
+  try{ await Promise.race([Promise.all([document.fonts.load('700 60px Mali','ปีใหม่ Aa'), document.fonts.load('700 60px "Dancing Script"','Happy')]), wait(1500)]); }catch(e){}
+  step(.5);
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), F = (w,px) => `${w} ${px}px Mali, "Noto Sans Thai", sans-serif`, EF = px => `${px}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji", sans-serif`;
+  g.fillStyle = NYIMG.coverBg; g.fillRect(0,0,W,H);
+  if(bg && bg.naturalWidth){ const s = Math.max(W/bg.naturalWidth, H/bg.naturalHeight), iw = bg.naturalWidth*s, ih = bg.naturalHeight*s; g.drawImage(bg, (W-iw)/2, 0, iw, ih); }
+  g.fillStyle = 'rgba(16,14,60,.62)'; g.fillRect(0,0,W,H);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  /* หน้าปกการ์ด (โลโก้กับ Happy New Year 2027 อยู่ในรูป) + 2 บรรทัดล่าง */
+  const cw = 640, ch = cw*1568/1003, cx = (W-cw)/2, cy = 36;
+  if(fr && fr.naturalWidth){ g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40; g.drawImage(fr, cx, cy, cw, ch); g.restore(); }
+  /* บรรทัดเดียวตามภาษาคนส่ง: ไทย "{ชื่อ}อยากได้..." อังกฤษ "As {name} wishes" */
+  const mid = cy + ch*.785;
+  if(Q.lang==='en'){ g.save(); g.font = `700 80px "Dancing Script", Mali, cursive`; const tg = g.createLinearGradient(0, mid-50, 0, mid+20); tg.addColorStop(0,'#e0a93a'); tg.addColorStop(1,'#a86a14');
+    g.fillStyle = tg; g.textBaseline = 'middle'; wrapText(g, T.title2(Q.to), cw*.78, 1).forEach(l => g.fillText(l, W/2, mid)); g.restore(); }
+  else { g.save(); g.fillStyle = '#6b3f1f'; g.font = F(700,54); g.textBaseline = 'middle'; wrapText(g, T.wants(Q.to), cw*.78, 1).forEach(l => g.fillText(l, W/2, mid)); g.restore(); }
+  /* แผ่นการ์ด */
+  const px = 80, py = 1070, pw = W-160, ph = 680;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 34; rr(g, px, py, pw, ph, 44); g.fillStyle = '#fff7ea'; g.fill(); g.restore();
+  g.lineWidth = 6; g.strokeStyle = '#e2b955'; rr(g, px+16, py+16, pw-32, ph-32, 34); g.stroke();
+  g.fillStyle = '#a51f2b'; g.font = F(700,58); g.fillText(T.picked(Q.to), W/2, py+108);
+  /* ของที่เลือก */
+  const bx = px+56, by = py+150, bw = 236, bh = 236;
+  rr(g, bx, by, bw, bh, 30); g.fillStyle = '#f6efe4'; g.fill();
+  if(gi && gi.naturalWidth){ const s = Math.min((bw-30)/gi.naturalWidth, (bh-30)/gi.naturalHeight), iw = gi.naturalWidth*s, ih = gi.naturalHeight*s; g.drawImage(gi, bx+(bw-iw)/2, by+(bh-ih)/2, iw, ih); }
+  else { g.textBaseline = 'middle'; g.font = EF(150); g.fillText(it ? (it.emo || '🎁') : '💌', bx+bw/2, by+bh/2+8); g.textBaseline = 'alphabetic'; }
+  const tx = bx+bw+36, tw = px+pw-56-tx;
+  g.textAlign = 'left'; g.fillStyle = '#2b1b14'; g.font = F(700,56);
+  const nm = it ? it.name : (Q.lang==='en' ? 'Just your wishes 💛' : 'ขอแค่คำอวยพรก็พอ 💛');
+  /* ชื่อของขึ้นได้ 2 บรรทัดเต็ม: ลดขนาดตัวหนังสือจนพอดี 2 บรรทัด ยาวเกินจริงๆ ค่อยมี ... */
+  let nfs = 56; while(nfs > 32 && wrapText(g, nm, tw, 99).length > 2){ nfs -= 4; g.font = F(700,nfs); }
+  const lh = Math.round(nfs*1.3), nl = wrapText(g, nm, tw, 2); nl.forEach((l,i) => g.fillText(l, tx, by + bh/2 - (nl.length-1)*lh/2 + i*lh + nfs*.32));
+  /* อีโมจิซ้าย ข้อความขวา */
+  const ry = py+480, has = Q.emo || Q.msg;
+  if(has){
+    if(Q.emo && Q.msg){ g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = EF(130); g.fillText(NY_EMO[Q.emo-1], bx+90, ry+40); g.textBaseline = 'alphabetic';
+      g.textAlign = 'left'; g.fillStyle = '#5a3a22'; g.font = F(600,46); const ml = quoteLines(g, Q.msg, px+pw-70-(bx+200));
+      ml.forEach((l,i) => g.fillText(l, bx+200, ry+40 - (ml.length-1)*29 + i*58 + 16)); }
+    else if(Q.emo){ g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = EF(140); g.fillText(NY_EMO[Q.emo-1], W/2, ry+40); g.textBaseline = 'alphabetic'; }
+    else { g.textAlign = 'center'; g.fillStyle = '#5a3a22'; g.font = F(600,46); const ml = quoteLines(g, Q.msg, pw-140); ml.forEach((l,i) => g.fillText(l, W/2, ry+40 - (ml.length-1)*29 + i*58 + 16)); }
+  }
+  g.textAlign = 'right'; g.fillStyle = '#2b1b14'; g.font = F(700,46); g.fillText(T.from(Q.to), px+pw-70, py+ph-60);
+  g.textAlign = 'center'; g.fillStyle = '#fff7ea'; g.font = F(700,44); g.fillText('I Wish ✉ hewhewstudio.github.io/iwish', W/2, 1810);
+  g.fillStyle = '#d7e1ff'; g.font = F(600,36); g.fillText(Q.lang==='en' ? 'Made by HewHewStudio' : 'สร้างโดย HewHewStudio', W/2, 1866);
+  step(.75);
+  return c;
+}
+const nyCardBtns = () => `<div class="row nycard" style="margin-top:10px"><button class="btn sub" data-card>${nt('cardSave')}</button><button class="btn sub" data-nyshare>${nt('cardShare')}</button></div>`;
+function bindNYCard(root, Q0, code0){
+  /* รับค่าหรือฟังก์ชันก็ได้ (หน้าตอบกลับเปลี่ยนคำตอบได้ตลอดโดยไม่สร้างปุ่มใหม่) */
+  const gQ = typeof Q0 === 'function' ? Q0 : () => Q0, gC = typeof code0 === 'function' ? code0 : () => code0;
+  bindCard(root, () => ({nyQ:gQ()}), 0, gC); preCard({nyQ:gQ()}, 0, gC());
+  root.querySelectorAll('[data-nyshare]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try{
+      const Q = gQ(), code = gC(); const done = await buildCard({nyQ:Q}, 0, code); track('card-shared');
+      const file = typeof File === 'function' ? new File([done.blob], 'iwish-card.jpg', {type:'image/jpeg'}) : null;
+      let canFile = false; try{ canFile = !!(file && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+      const url = NYBASE + '#' + code;
+      if(canFile){ try{ await navigator.share({files:[file], title:nt('title')}); }catch(e){} }
+      else if(navigator.share){ try{ await navigator.share({title:nt('title'), url}); }catch(e){} }
+      else { const old = b.textContent; try{ await navigator.clipboard.writeText(url); b.textContent = t('copiedChat'); }catch(e){ try{ const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); b.textContent = t('copiedChat'); }catch(_){ b.textContent = url; } } setTimeout(() => b.textContent = old, 3000); }
+    }catch(e){ console.error(e); } finally{ b.disabled = false; }
+  });
+}
+/* ย่อตัวหนังสือในการ์ดให้พอดีกรอบ */
+function fitNY(root){
+  (root||document).querySelectorAll('.intext:not(.fl)').forEach(el => {
+    /* ขยายหรือย่อตัวหนังสือให้เต็มกรอบพอดี (ไม่ให้เหลือที่ว่างมาก และไม่ล้น) */
+    el.style.fontSize = ''; const base = parseFloat(getComputedStyle(el).fontSize); if(!base || !el.clientHeight) return;
+    const fits = () => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1;
+    let lo = base * .5, hi = base * 1.75;
+    for(let i = 0; i < 12; i++){ const mid = (lo + hi) / 2; el.style.fontSize = mid + 'px'; if(fits()) lo = mid; else hi = mid; }
+    el.style.fontSize = lo + 'px';
+  });
+}
+addEventListener('resize', () => fitNY());
+
 /* ====================== เส้นทาง ====================== */
 function route(code, skip){
   const c = code ?? decodeURIComponent((location.hash||'').slice(1));
   if(!c){ maker(); return; }
-  if(c !== curCode){ opened = false; RS = {ans:0, url:'', iname:''}; }
+  if(c !== curCode){ opened = false; RS = {ans:0, url:'', iname:''}; RN = {pick:-1, emo:0, msg:''}; }
   view = 'route'; curCode = c;
   const d = decode(c);
   if(!d){ maker(); return; }
-  if(d.bad) bad(); else if(d.kind==='l') readLetter(d.L, skip && opened); else readReply(d.R, skip && opened);
+  if(d.bad) bad(); else if(d.kind==='l') readLetter(d.L, skip && opened); else if(d.kind==='s') readReply(d.R, skip && opened);
+  else if(d.kind==='nl') readCardNY(d.N, skip && opened); else readReplyNY(d.Q, skip && opened);
   if(!skip) scrollTo(0,0);
 }
-addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return; ownHash=c; preview = false; route(c); });
+/* กดย้อนกลับจนลิงก์ว่าง: กลับหน้าแรก (ปก) ไม่ใช่หน้าเขียนจดหมายซานต้า */
+addEventListener('hashchange', () => { const c=decodeURIComponent((location.hash||'').slice(1)); if(c===ownHash) return; ownHash=c; preview = false; if(!c){ curCode = ''; showCover(); scrollTo(0,0); return; } route(c); });
 
 /* ---------- ปุ่มเปลี่ยนภาษา ไทย | EN ---------- */
 function applyUI(){
   document.documentElement.lang = UI;
-  document.title = t('title');
-  $('#hTitle').innerHTML = ex(t('title'));
   tpText();
-  $('#foot').textContent = t('foot');
+  setHead(headNY);
   document.querySelectorAll('.langsw [data-ui]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ui===UI ? 'true' : 'false'));
 }
 document.querySelectorAll('.langsw [data-ui]').forEach(b => b.onclick = () => {
   if(b.dataset.ui === UI) return;
   UI = b.dataset.ui; try{ localStorage.setItem('santaLang', UI); }catch(e){}
+  trackOnce('lang-' + UI);
   applyUI();
-  if(view==='maker') maker(); else route(curCode, true);
+  if(view==='maker') maker(); else if(view==='makerNY') makerNY(); else route(curCode, true);
 });
 
 /* ---------- เพลงกล่องดนตรี We Wish You a Merry Christmas (ทำนองเป็นสาธารณสมบัติ สังเคราะห์ในโค้ด ไม่มีไฟล์เสียง)
@@ -1074,7 +1837,7 @@ const Music = (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
   const btn = $('#snd');
   if(!AC || !btn) return null;
-  const N = {G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99};
+  const N = {G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880, C6:1046.5};
   /* [โน้ต, จังหวะ] 3/4: ท่อน We wish you a merry Christmas แล้วต่อ Good tidings we bring แล้ววนใหม่ */
   const VERSE = [['G4',1],
     ['C5',1],['C5',.5],['D5',.5],['C5',.5],['B4',.5], ['A4',1],['A4',1],['A4',1],
@@ -1084,11 +1847,18 @@ const Music = (() => {
   const TIDINGS = [['G4',1],
     ['C5',1],['C5',1],['C5',1], ['B4',2],['B4',1], ['C5',1],['B4',1],['A4',1], ['G4',2],['D5',1],
     ['E5',1],['D5',1],['C5',1], ['G5',1],['G4',1],['G4',.5],['G4',.5], ['A4',1],['D5',1],['B4',1], ['C5',3], ['',2]];
-  const SONG = VERSE.concat(TIDINGS);
-  const BEAT = .4;
-  /* เปลี่ยนเป็นรายการโน้ตพร้อมเวลา (นับจังหวะจากต้นเพลง) */
-  const SEQ = []; let LOOP = 0;
-  SONG.forEach(([n,d]) => { if(n){ SEQ.push({t:LOOP, f:N[n], d, v:1}); if(Math.abs((LOOP-1)%3) < .01 && d >= 1) SEQ.push({t:LOOP, f:N[n]/2, d, v:.4}); } LOOP += d; });
+  /* Auld Lang Syne (ทำนองพื้นบ้าน สาธารณสมบัติ) 4/4 คีย์ C ธีมปีใหม่ */
+  const AULD = [['G4',1],
+    ['C5',1.5],['C5',.5],['C5',1],['E5',1], ['D5',1.5],['C5',.5],['D5',1],['E5',1], ['C5',1.5],['C5',.5],['E5',1],['G5',1], ['A5',3],['A5',1],
+    ['G5',1.5],['E5',.5],['E5',1],['C5',1], ['D5',1.5],['C5',.5],['D5',1],['E5',1], ['C5',1.5],['A4',.5],['A4',1],['G4',1], ['C5',3],['A5',1],
+    ['G5',1.5],['E5',.5],['E5',1],['C5',1], ['D5',1.5],['C5',.5],['D5',1],['A5',1], ['G5',1.5],['E5',.5],['E5',1],['G5',1], ['A5',3],['C6',1],
+    ['G5',1.5],['E5',.5],['E5',1],['C5',1], ['D5',1.5],['C5',.5],['D5',1],['E5',1], ['C5',1.5],['A4',.5],['A4',1],['G4',1], ['C5',3]];
+  const SONGS = {xmas:{seq:VERSE.concat(TIDINGS), beat:.4, meter:3}, ny:{seq:AULD, beat:.5, meter:4}};
+  /* เปลี่ยนเป็นรายการโน้ตพร้อมเวลา (นับจังหวะจากต้นเพลง) เบสเล่นจังหวะแรกของห้อง */
+  let curSong = 'xmas', SEQ = [], LOOP = 0, BEAT = .4;
+  function build(){ const S = SONGS[curSong]; SEQ = []; LOOP = 0; BEAT = S.beat;
+    S.seq.forEach(([n,d]) => { if(n){ SEQ.push({t:LOOP, f:N[n], d, v:1}); if(Math.abs((LOOP-1)%S.meter) < .01 && d >= 1) SEQ.push({t:LOOP, f:N[n]/2, d, v:.4}); } LOOP += d; }); }
+  build();
   let on = true; try{ on = localStorage.getItem('iwishMusic') !== 'off'; }catch(e){}
   let ctx = null, out = null, bus = null, timer = 0, started = false, idx = 0, t0 = 0;
   const ui = () => { btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
@@ -1109,9 +1879,33 @@ const Music = (() => {
       o.type = ty; o.frequency.value = f*m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(end + .05); });
   }
   /* ตัวตั้งเวลาโน้ตล่วงหน้า: เพลงต่อเนื่อง ไม่เริ่มใหม่เมื่อแตะหรือเปลี่ยนหน้า */
+  /* เพลงจากไฟล์ (ธีมปีใหม่) วนซ้ำแบบค่อยๆ เฟดต่อกัน 1 วินาที ถ้าโหลดไม่ได้จะใช้กล่องดนตรีสังเคราะห์แทน */
+  const FILE_SONG = {ny:'snd/ny-music.mp3', xmas:'snd/xmas-music.mp3'}, FCUT = {ny:[.4, 102.8], xmas:[.15, 71.4]}, FBUF = {}, FST = {}, XF = 1.2, FVOL = .38;   /* FCUT = ช่วงที่มีเสียง (วินาที) */
+  let fmus = null, fbus = null, fnext = 0;
+  const decode = ab => new Promise((ok, no) => { const r = ctx.decodeAudioData(ab, ok, no); if(r && r.catch) r.catch(no); });
+  function loadSong(k){
+    if(!FILE_SONG[k] || FST[k] || !ctx) return; FST[k] = 'loading';
+    fetch(FILE_SONG[k]).then(r => { if(!r.ok) throw 0; return r.arrayBuffer(); }).then(decode)
+      .then(b => { FBUF[k] = b; FST[k] = 'ok'; }, () => { FST[k] = 'fail'; if(k===curSong){ idx = 0; t0 = ctx.currentTime + .1; } });
+  }
+  const useFile = () => FILE_SONG[curSong] && FST[curSong] !== 'fail';
+  function fileTick(now){
+    const b = FBUF[curSong]; if(!b || !fbus) return;
+    if(!fnext) fnext = now + .05;
+    if(now + .3 < fnext) return;
+    const at = fnext, first = !fbus._played, s = ctx.createBufferSource(), g = ctx.createGain();
+    const [a0, a1] = FCUT[curSong] || [0, b.duration], len = Math.min(a1, b.duration) - a0;
+    s.buffer = b; s.connect(g); g.connect(fbus); fbus._played = true;
+    const fin = first ? .4 : XF;
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + fin);
+    g.gain.setValueAtTime(1, at + len - XF); g.gain.linearRampToValueAtTime(0, at + len);
+    s.start(at, a0, len + .05);
+    fnext = at + len - XF;
+  }
   function tick(){
     if(!on || !ctx || !bus || ctx.state !== 'running') return;
     const now = ctx.currentTime, ahead = now + .3;
+    if(useFile()){ loadSong(curSong); fileTick(now); return; }
     for(let guard = 0; guard < 64; guard++){
       const ev = SEQ[idx], at = t0 + ev.t*BEAT;
       if(at > ahead) break;
@@ -1119,16 +1913,54 @@ const Music = (() => {
       if(++idx >= SEQ.length){ idx = 0; t0 += LOOP*BEAT; }
     }
   }
-  function begin(){ if(started) return; started = true; clearInterval(timer); bus = ctx.createGain(); bus.connect(out); idx = 0; t0 = ctx.currentTime + .12; tick(); timer = setInterval(tick, 50); }
+  function newBus(){ bus = ctx.createGain(); bus.connect(out); if(!fmus){ fmus = ctx.createGain(); fmus.gain.value = FVOL; fmus.connect(ctx.destination); } fbus = ctx.createGain(); fbus.connect(fmus); fnext = 0; }
+  function begin(){ if(started) return; started = true; clearInterval(timer); newBus(); idx = 0; t0 = ctx.currentTime + .12; tick(); timer = setInterval(tick, 50); }
   /* ต้องเรียกตรงในจังหวะที่ผู้ใช้แตะ (มือถือไม่ยอมให้เปิดเสียงทีหลัง) */
   function unlock(){
     if(!on) return;
     try{ if(!ctx) setup(); }catch(e){ return; }
+    loadSong(curSong); loadFx();
     try{ const src = ctx.createBufferSource(); src.buffer = ctx.createBuffer(1, 1, 22050); src.connect(ctx.destination); src.start(0); }catch(e){}
     if(ctx.state !== 'running'){ const r = ctx.resume(); if(r && r.then) r.then(() => { if(ctx.state === 'running' && !document.hidden) begin(); }, ()=>{}); }
     else begin();
   }
-  function stop(){ clearInterval(timer); timer = 0; started = false; if(bus){ bus.disconnect(); bus = null; } if(ctx && ctx.state === 'running') ctx.suspend().catch(()=>{}); }
+  /* เปลี่ยนเพลงตามธีม: ค่อยๆ เบาเพลงเดิมแล้วเริ่มเพลงใหม่ */
+  function setSong(k){
+    if(!SONGS[k] || k===curSong) return; curSong = k; build(); idx = 0;
+    if(ctx) loadSong(k);
+    if(started && ctx && bus){ [bus, fbus].forEach(old => { if(!old) return; try{ old.gain.setTargetAtTime(0, ctx.currentTime, .15); }catch(e){} setTimeout(() => { try{ old.disconnect(); }catch(e){} }, 1500); });
+      newBus(); t0 = ctx.currentTime + .4; }
+  }
+  /* เสียงพลุ ป๊อปเปอร์ พลิกการ์ด (สังเคราะห์) ปิดลำโพงแล้วไม่ดัง */
+  function noise(sec){ const b = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate*sec)), ctx.sampleRate), d = b.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1; return b; }
+  function burst(t, dur, f, q, vol, type){ const s = ctx.createBufferSource(); s.buffer = noise(dur); const fl = ctx.createBiquadFilter(); fl.type = type||'bandpass'; fl.frequency.value = f; fl.Q.value = q||1;
+    const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t+dur); s.connect(fl); fl.connect(g); g.connect(out); s.start(t); s.stop(t+dur+.02); }
+  /* ใส่ไฟล์เสียงจริงได้ที่ snd/ ถ้าไม่มีไฟล์จะใช้เสียงสังเคราะห์แทน */
+  const SFX_FILES = {pop:'snd/popper.mp3', boom:'snd/firework.mp3'}, SFX_OFF = {pop:.03, boom:.12}; let booms = 0;
+  const BUF = {}; let fxg = null, loaded = false;
+  function loadFx(){ if(loaded || !ctx) return; loaded = true;
+    fxg = ctx.createGain(); fxg.gain.value = .7; fxg.connect(ctx.destination);
+    Object.entries(SFX_FILES).forEach(([k,u]) => fetch(u).then(r => r.ok ? r.arrayBuffer() : null)
+      .then(ab => ab && decode(ab)).then(b => { if(b) BUF[k] = b; }).catch(()=>{})); }
+  function sfx(k){
+    if(!on || !ctx || ctx.state!=='running' || !out) return; const now = ctx.currentTime; loadFx();
+    if(k==='launch' && (BUF.boom || SFX_FILES.boom && !loaded)) return;   /* ไฟล์พลุมีเสียงครบแล้ว */
+    if(BUF[k]){ if(k==='boom'){ if(booms >= 2) return; booms++; }
+      const s = ctx.createBufferSource(), v = ctx.createGain(); s.buffer = BUF[k]; s.playbackRate.value = .93 + Math.random()*.14; v.gain.value = .8 + Math.random()*.2;
+      s.connect(v); v.connect(fxg); if(k==='boom') s.onended = () => { booms = Math.max(0, booms-1); }; s.start(now, SFX_OFF[k]||0); return; }
+    if(k==='pop'){ burst(now, .12, 2500, .8, 1.6, 'highpass');
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(500, now); o.frequency.exponentialRampToValueAtTime(1800, now+.1);
+      g.gain.setValueAtTime(.5, now); g.gain.exponentialRampToValueAtTime(.001, now+.15); o.connect(g); g.connect(out); o.start(now); o.stop(now+.17);
+      for(let i=0;i<6;i++) burst(now+.05+Math.random()*.25, .04, 4000+Math.random()*3000, 2, .35); }
+    else if(k==='boom'){ burst(now, .9, 120, .6, 2.6, 'lowpass'); burst(now, .25, 900, .7, .8, 'bandpass');
+      for(let i=0;i<22;i++) burst(now+.25+Math.pow(Math.random(),.7)*1.1, .025, 3500+Math.random()*4500, 3, .22); }
+    else if(k==='launch'){ const s = ctx.createBufferSource(); s.buffer = noise(1); const fl = ctx.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.value = 9;
+      fl.frequency.setValueAtTime(700, now); fl.frequency.exponentialRampToValueAtTime(2600, now+.9); const g = ctx.createGain();
+      g.gain.setValueAtTime(.001, now); g.gain.exponentialRampToValueAtTime(.35, now+.15); g.gain.exponentialRampToValueAtTime(.001, now+.95);
+      s.connect(fl); fl.connect(g); g.connect(out); s.start(now); s.stop(now+1); }
+    else if(k==='page') burst(now, .25, 1800, .6, .5, 'bandpass');
+  }
+  function stop(){ clearInterval(timer); timer = 0; started = false; if(bus){ bus.disconnect(); bus = null; } if(fbus){ fbus.disconnect(); fbus = null; } fnext = 0; if(ctx && ctx.state === 'running') ctx.suspend().catch(()=>{}); }
   btn.classList.remove('hide'); ui();
   btn.onclick = ev => { ev.stopPropagation(); on = !on; try{ localStorage.setItem('iwishMusic', on ? 'on' : 'off'); }catch(e){} ui(); on ? unlock() : stop(); };
   /* แตะครั้งแรก (นิ้ว เมาส์ หรือคีย์บอร์ด) ฟังจนกว่าเสียงจะเริ่มจริง */
@@ -1136,7 +1968,7 @@ const Music = (() => {
   const first = () => { unlock(); if(ctx && ctx.state === 'running') EVS.forEach(e => removeEventListener(e, first, true)); };
   EVS.forEach(e => addEventListener(e, first, true));
   document.addEventListener('visibilitychange', () => { if(document.hidden) stop(); else if(on && ctx) unlock(); });
-  return {unlock, stop};
+  return {unlock, stop, setSong, sfx};
 })();
 
 const fl = $('#flakes');
@@ -1145,26 +1977,33 @@ for(let i=0;i<34;i++){ const f=document.createElement('i'); f.className='fl'; co
   fl.appendChild(f); }
 
 applyUI();
-ownHash = decodeURIComponent((location.hash||'').slice(1));
 /* เปิดมาจากปุ่มใน LINE (?card=1): ข้ามแอนิเมชัน เปิดคำตอบแล้วโชว์การ์ดเลย */
 const QS = new URLSearchParams(location.search);
+ownHash = decodeURIComponent((location.hash||'').slice(1)) || (QS.get('card')==='1' && /^[A-Za-z0-9_-]+$/.test(QS.get('c')||'') ? QS.get('c') : '');
+CARD_LANDED = QS.get('card')==='1' && !IN_APP;
 if(QS.has('card') || QS.has('openExternalBrowser')){ try{ history.replaceState(null, '', BASE + (ownHash ? '#' + ownHash : '')); }catch(e){} }
 const dq = QS.get('card')==='1' && ownHash ? decode(ownHash) : null;
 if(dq && dq.kind==='s' && !dq.bad){
   curCode = ownHash; opened = true; route(ownHash, true);
   openCard(dq.R, 0, ownHash).catch(e => console.error(e));
+} else if(dq && dq.kind==='nr' && !dq.bad){
+  curCode = ownHash; opened = true; route(ownHash, true);
+  openCard({nyQ:dq.Q}, 0, ownHash).catch(e => console.error(e));
 } else route(ownHash);
 /* หน้าแรกของธีม: เฉพาะคนเปิดหน้าเว็บเปล่าๆ (ลิงก์จดหมาย/คำตอบข้ามไปเลย) */
-if(!ownHash && THEME.cover){
-  const tp = document.createElement('div'); tp.className = 'tpage'; tp.id = 'titlePage'; tp.style.background = THEME.coverBg || '#01194c'; tp.style.setProperty('--cbg', THEME.coverBg || '#01194c');
-  tp.innerHTML = `<div class="tpimg"><img src="${THEME.cover}" alt="I Wish"><div class="tpsel" id="tpSel"></div><button class="btn main tpgo" id="tpGo"></button></div>`;
+function showCover(){
+  if($('#titlePage')) return;
+  const tp = document.createElement('div'); tp.className = 'tpage'; tp.id = 'titlePage';
+  tp.innerHTML = `<div class="tpimg"><img src="" alt="I Wish"><div class="tpbot"><div class="tptag hide" id="tpTag"></div><button class="btn main tpgo" id="tpGo"></button><div class="tpsel" id="tpSel"></div></div></div>`;
   document.querySelector('main').appendChild(tp); document.body.classList.add('oncover');
-  tpText();
-  $('#tpGo').onclick = () => { tp.classList.add('out'); document.body.classList.remove('oncover'); scrollTo(0,0); setTimeout(() => { tp.remove(); checkMore(); }, 400); };
+  setCover();
+  $('#tpGo').onclick = () => { track('theme-'+curTheme); if(curTheme==='newyear') toMakerNY(); else maker();
+    tp.classList.add('out'); document.body.classList.remove('oncover'); scrollTo(0,0); setTimeout(() => { tp.remove(); checkMore(); }, 400); };
 }
+if(!ownHash) showCover();
 /* โหลดรูปขั้นต่อไปไว้ก่อนแบบเงียบๆ (คนส่ง ของขวัญ ฉาก ซอง ตรา) */
 setTimeout(async () => {
-  const list = [...CARRIERS.map(c=>c.img), ...PICKS.filter(p=>p.img && !p.hide).map(p=>p.img), THEME.scene, 'img/envelope.webp', 'img/paper.webp', 'img/santa.webp', ...ANSWERS.map(a=>a.img)];
+  const list = [NYIMG.boxBg, NYIMG.boxClosed, NYIMG.boxOpen, NYIMG.front, NYIMG.inside, NYIMG.frontReply, ...NY_GIFTS.filter(g=>g.img).map(g=>g.img), ...CARRIERS.map(c=>c.img), ...PICKS.filter(p=>p.img && !p.hide).map(p=>p.img), THEME.scene, 'img/envelope.webp', 'img/paper.webp', 'img/santa.webp', ...ANSWERS.map(a=>a.img)];
   for(const src of list){ await loadImg(src); }
 }, 700);
 }
