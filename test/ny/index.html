@@ -228,6 +228,7 @@ h3.gh{margin:14px 0 8px}
 .car.stop img{animation:none}
 footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 /* ===== ธีมปีใหม่ ===== */
+.nwl{white-space:nowrap;display:inline-block;max-width:100%}
 .tptrust{max-width:92%;text-align:center;color:#fff7ea;font:600 clamp(13px,3.6vw,16px)/1.4 Mali,sans-serif;text-shadow:0 1px 3px #000c,0 0 10px #000a;margin-top:-4px}
 .nytr{margin:2px 0 0;max-width:94%;text-align:center;color:#fff7ea;font:600 clamp(12px,3.4vw,15px)/1.4 Mali,sans-serif;text-shadow:0 1px 3px #000c,0 0 10px #000a}
 .tptag{white-space:pre-line;max-width:92%;text-align:center;color:#ffe27a;font:700 clamp(15px,4.5vw,21px)/1.35 Mali,sans-serif;text-shadow:0 0 3px #3a1d00,0 2px 4px #000c,0 0 14px #000a,0 0 24px #1e1f7299}
@@ -728,6 +729,8 @@ addEventListener('resize', () => fitAll());
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitAll());
 
 /* ---------- ปุ่มแชร์ ---------- */
+/* ข้อความหลายบรรทัด: แต่ละบรรทัดไม่ตัดกลาง (ภาษาไทยไม่แยกคำ) */
+const nwLines = s => String(s).split('\n').map(l => `<span class="nwl">${esc(l)}</span>`).join('<br>');
 /* ข้อความยืนยันยาวๆ ไม่ใส่ในปุ่ม (ล้นปุ่ม) แสดงเป็นกล่องข้อความใต้แถวปุ่มแทน */
 function notice(anchor, text){
   const row = anchor.closest('.row') || anchor; let n = row.nextElementSibling;
@@ -1143,7 +1146,7 @@ function tpText(){
   const g = $('#tpGo'), sel = $('#tpSel'), tag = $('#tpTag'); if(!g || !sel) return;
   g.textContent = curTheme==='newyear' ? nt('tpGo') : t('tpGo');
   if(tag){ tag.textContent = nt('tag'); tag.classList.toggle('hide', curTheme!=='newyear'); }
-  const tr = $('#tpTrust'); if(tr){ tr.textContent = nt('trustC'); tr.classList.toggle('hide', curTheme!=='newyear'); }
+  const tr = $('#tpTrust'); if(tr){ tr.innerHTML = nwLines(nt('trustC')); tr.classList.toggle('hide', curTheme!=='newyear'); }
   sel.innerHTML = `<div class="seg" role="group" aria-label="${esc(t('themeL'))}">${['newyear','christmas'].map(k => `<button data-th="${k}" aria-pressed="${curTheme===k}">${k==='newyear'?nt('thNy'):nt('thX')}</button>`).join('')}</div>`;
   sel.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { if(curTheme===b.dataset.th) return; curTheme = b.dataset.th; trackOnce(curTheme==='newyear' ? 'theme-ny' : 'theme-xmas'); setCover(); });
 }
@@ -1301,7 +1304,7 @@ const NYT = {
     fun:'', real:'หรือ', pasteL:'ลิงก์ของขวัญ', pastePh:'กดแชร์ในแอปร้านค้าออนไลน์ > คัดลอกลิงก์ > วางที่นี่', shopNote:'รับเฉพาะลิงก์จาก Shopee, Lazada, TikTok Shop และ Amazon เพื่อป้องกันการส่งลิงก์ที่ไม่ปลอดภัย', nameL:'ชื่อของ (แก้ได้)', namePh:'เช่น หูฟังไร้สาย',
     noShop:'ลิงก์นี้ไม่ใช่ร้านที่รองรับ ใส่ได้แค่ชื่อของ', putIn:'ใส่ช่องนี้', showLink:'ให้ผู้รับเห็นลิงก์ร้านได้', showLinkH:'ถ้าไม่ติ๊ก ผู้รับจะเห็นแค่ชื่อของที่เราพิมพ์ไว้ ลิงก์จะกลับมาให้เราตอนผู้รับตอบ',
     s3h:'ส.ค.ส. พร้อมส่งแล้ว!', s3p:n=>`ส่งลิงก์ให้ ${n} ได้เลย`, peek:'ดูว่าผู้รับจะเห็นอะไร', again:'เขียนใหม่',
-    tapEnv:'แตะซองเพื่อเปิด', swipe:'แตะหรือปัดเพื่อเปิดการ์ด', trustC:'ส่ง ส.ค.ส. ฟรี พร้อมของขวัญให้เลือก ไม่ต้องซื้อจริง', trustR:'ส.ค.ส. ออนไลน์จากคนที่คุณรู้จัก เปิดฟรี ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย', pick:'เลือกของขวัญที่อยากได้ 1 ชิ้น', pickP:n=>`${n} ใส่มาให้เลือก`, justWish:'ไม่ต้องหรอก ขอแค่คำอวยพรก็พอ',
+    tapEnv:'แตะซองเพื่อเปิด', swipe:'แตะหรือปัดเพื่อเปิดการ์ด', trustC:'ส่ง ส.ค.ส. ฟรี พร้อมของขวัญให้เลือก\nไม่ต้องซื้อจริง', trustR:'ส.ค.ส. ออนไลน์จากคนที่คุณรู้จัก\nเปิดฟรี ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย', pick:'เลือกของขวัญที่อยากได้ 1 ชิ้น', pickP:n=>`${n} ใส่มาให้เลือก`, justWish:'ไม่ต้องหรอก ขอแค่คำอวยพรก็พอ',
     seeShop:s=>`ดูใน ${s} ↗`, emoH:'ส่งอีโมจิ (ไม่บังคับ)', msgL:'อวยพรกลับสั้นๆ (ไม่บังคับ)', msgPh:'เช่น ขอบคุณนะ สวัสดีปีใหม่!', yours:'คำตอบของเรา',
     pvPick:'ตรงนี้ผู้รับเป็นคนเลือก ตอนนี้แค่ให้ดูว่ามีอะไรบ้าง', writeMine:'เขียน ส.ค.ส. ส่งบ้าง', rTitle:n=>`${n} ตอบ ส.ค.ส. แล้ว`, buy:s=>`ไปที่ร้าน (${s}) ↗`, noLink:'ของชิ้นนี้ไม่มีลิงก์ร้าน',
     again2:'เขียน ส.ค.ส. อีกใบ', tapBox:'แตะกล่องเพื่อเปิดดูสิ 👆', boxFrom:n=>`${n} ส่ง ส.ค.ส. มาให้`, boxReply:n=>`${n} ตอบ ส.ค.ส. แล้ว`, replyTo:n=>`ตอบกลับ ${n}`, badH:'เปิด ส.ค.ส. ไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายระหว่างส่ง หรือเป็นลิงก์แบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', badL:'ลิงก์ ส.ค.ส.', open:'เปิด ส.ค.ส.', badE:'ลิงก์นี้ยังเปิดไม่ได้', nameHint:'ลิงก์นี้ไม่มีชื่อของ พิมพ์ชื่อของที่ช่องนี้ได้เลย', cardSave:'📸 บันทึกการ์ด', cardShare:'แชร์', pvLabel:'ตัวอย่างที่จะส่ง', pvBack:'← กลับไปหน้าส่ง ส.ค.ส.', foot:'การ์ดไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน', pickIn:'เลือกของขวัญ 1 ชิ้น 🎁', tapIn:'แตะเลือกของขวัญในการ์ดได้เลย', picked:'เลือก', onlyWish:'ขอแค่คำอวยพรก็พอ 💛', tryLink:'▶ ลองเปิดลิงก์นี้ (เฉพาะหน้าทดลอง)' },
@@ -1312,7 +1315,7 @@ const NYT = {
     fun:'', real:'or', pasteL:'Gift link', pastePh:'In a shopping app tap Share > Copy link > paste here', shopNote:'Only links from Shopee, Lazada, TikTok Shop and Amazon, to keep unsafe links out', nameL:'Gift name (you can edit)', namePh:'e.g. wireless earbuds',
     noShop:"That link isn't from a supported shop. Only the name will be used", putIn:'Put in this slot', showLink:'Let the recipient see the shop links', showLinkH:'If unticked, they only see the gift names you typed. The link comes back to you with their answer',
     s3h:'Your card is ready!', s3p:n=>`Send the link to ${n}`, peek:'See what the recipient will see', again:'Start over',
-    tapEnv:'Tap the envelope to open', swipe:'Tap or swipe to open the card', trustC:'Send a free New Year card with gifts to pick. Nothing to buy.', trustR:'An online card from someone you know. Free to open, no sign-up, nothing to pay.', pick:'Pick 1 gift you want', pickP:n=>`${n} put these in for you`, justWish:'No need, your wishes are enough',
+    tapEnv:'Tap the envelope to open', swipe:'Tap or swipe to open the card', trustC:'Send a free New Year card with gifts to pick.\nNothing to buy.', trustR:'An online card from someone you know.\nFree to open, no sign-up, nothing to pay.', pick:'Pick 1 gift you want', pickP:n=>`${n} put these in for you`, justWish:'No need, your wishes are enough',
     seeShop:s=>`View on ${s} ↗`, emoH:'Send an emoji (optional)', msgL:'A short wish back (optional)', msgPh:'e.g. Thank you! Happy New Year!', yours:'Your answer',
     pvPick:'The recipient picks here. This is just a look at the choices.', writeMine:'Send a card back', rTitle:n=>`${n} answered your card`, buy:s=>`Go to the shop (${s}) ↗`, noLink:'This gift has no shop link',
     again2:'Write another card', tapBox:'Tap the box to open it 👆', boxFrom:n=>`${n} sent you a New Year card`, boxReply:n=>`${n} answered your card`, replyTo:n=>`Reply to ${n}`, badH:"Can't open this card", badP:'The link may have been cut off on the way, or it is an old-style link. Copy the whole link and paste it here', badL:'Card link', open:'Open card', badE:"This link still can't be opened", nameHint:"This link has no item name. Type the name here", cardSave:'📸 Save card', cardShare:'Share', pvLabel:"Preview of what you'll send", pvBack:'← Back to send', foot:"Cards aren't saved anywhere; everything lives in the link. We only count visits anonymously.", pickIn:'Pick 1 gift 🎁', tapIn:'Tap a gift on the card to pick it', picked:'picked', onlyWish:'Just your wishes 💛', tryLink:'▶ Open this link here (preview only)' }
@@ -1539,7 +1542,7 @@ function nyStage(front, inside, top, sub){
   return `<div class="nyst box" id="nyst"><div class="nybg box" style="background-image:url(${NYIMG.boxBg})"></div>
     <div class="nybox" id="nybox"><p class="nybt">${esc(top||'')}</p>
       <button class="nyboxb" id="nyenv" aria-label="${esc(nt('tapBox'))}"><img class="bc" src="${NYIMG.boxClosed}" alt=""><img class="bo" src="${NYIMG.boxOpen}" alt=""></button>
-      <p class="nybh">${nt('tapBox')}</p>${sub?`<p class="nytr">${esc(sub)}</p>`:''}</div>
+      <p class="nybh">${nt('tapBox')}</p>${sub?`<p class="nytr">${nwLines(sub)}</p>`:''}</div>
     <div class="book hide" id="book"><div class="pg pin2">${inside}</div><div class="pg pfront">${front}<button class="swipe" id="swipe" type="button"><i>👆</i> ${nt('swipe')}</button></div></div>
     <div class="tip nytip" id="nytip"></div></div>`;
 }
@@ -2049,7 +2052,7 @@ const QS = new URLSearchParams(location.search);
 ownHash = decodeURIComponent((location.hash||'').slice(1)) || (/^[A-Za-z0-9_-]+$/.test(QS.get('c')||'') ? QS.get('c') : '');
 CARD_LANDED = QS.get('card')==='1' && !IN_APP;
 /* มือถือเก็บหน้าเว็บเก่าไว้ (GitHub เก็บไว้ 10 นาที): เช็กเลขรุ่นจาก version.txt ถ้าไม่ตรง โหลดใหม่ครั้งเดียว */
-const BUILD = '2026-12-26-i';
+const BUILD = '2026-12-26-j';
 (async () => { try{
   const r = await fetch(ROOT + 'version.txt?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) return;
   const v = (await r.text()).trim();
