@@ -228,6 +228,8 @@ h3.gh{margin:14px 0 8px}
 .car.stop img{animation:none}
 footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 /* ===== ธีมปีใหม่ ===== */
+.tptrust{max-width:92%;text-align:center;color:#fff7ea;font:600 clamp(13px,3.6vw,16px)/1.4 Mali,sans-serif;text-shadow:0 1px 3px #000c,0 0 10px #000a;margin-top:-4px}
+.nytr{margin:2px 0 0;max-width:94%;text-align:center;color:#fff7ea;font:600 clamp(12px,3.4vw,15px)/1.4 Mali,sans-serif;text-shadow:0 1px 3px #000c,0 0 10px #000a}
 .tptag{white-space:pre-line;max-width:92%;text-align:center;color:#ffe27a;font:700 clamp(15px,4.5vw,21px)/1.35 Mali,sans-serif;text-shadow:0 0 3px #3a1d00,0 2px 4px #000c,0 0 14px #000a,0 0 24px #1e1f7299}
 .nyst{--w:min(100vw,520px);position:relative;width:var(--w);margin:0 0 12px calc(50% - var(--w)/2);min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;perspective:1800px;padding:54px 0 46px}
 .nybg{position:absolute;inset:-24px;background-size:cover;background-position:center 30%;filter:blur(10px) brightness(.45) saturate(1.15)}
@@ -275,7 +277,7 @@ footer{text-align:center;font-size:13px;color:#b9c6ee;margin-top:18px}
 .nyrow{display:flex;align-items:center;gap:.45em;margin:.3em 0 .5em;text-align:left;width:100%}
 .nyrow.one{justify-content:center;text-align:center}
 .nyre{font-size:2.9em;line-height:1;flex:none}
-.nyrq{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.95em}
+.nyrq{flex:1;min-width:0;overflow-wrap:break-word;font-size:.95em}
 .nyrow.one .nyrq{flex:none;max-width:100%}
 .nyans .nyrow{font-size:14px;margin:4px 0 0}
 .nyans .nyre{font-size:44px}
@@ -512,7 +514,7 @@ const track = name => { try{ if(window.goatcounter && window.goatcounter.count) 
 /* ไม่ให้ตัดคำไทยกลางคำ (เช่น ซาน/ต้า) */
 const KEEP = ['ซานต้า','แข็งแรง','สุขภาพ','ตลอดปี','ศรีรัตนตรัย','คุ้มครอง','ความสุข','สมปรารถนา','รอยยิ้ม','โชคดี','มีตังค์','ปีใหม่','สวัสดี','ขอบคุณ','ของขวัญ','ตามที่ขอเลย','วันหยุด','อาทิตย์','ตื่นสาย','อ้อมกอด','ไข่มุก','ล้างจาน','หมูกระทะ','ของขวัญ','เด็กดี','ที่อยู่','จัดให้','ขอคิดก่อน','ง้อก่อน','รายชื่อ','ปีหน้า','ปีนี้','ใจดี','ชิ้นเดียว','ทั้งปี','แก้ตัว','ว่ากัน','อีกรอบ','ได้รับ','จดหมาย','ทำงาน','งอแง','สัญญา','บอกทุกคน','ที่สุด','ในโลก','เหนื่อย','โอกาส','เปิดสมุด','เช็ก','ได้ไหม','หน่อย','ใจดี'];
 const KEEP_RE = new RegExp([...new Set(KEEP)].sort((a,b)=>b.length-a.length).join('|'),'g');
-const nw = h => String(h).replace(KEEP_RE, m=>`<span class="nw">${m}</span>`);
+const nw = h => String(h).replace(KEEP_RE, m=>`<span class="nw">${m}</span>`).replace(/([^\s>])ๆ/g, '$1\u2060ๆ');
 const ex = s => nw(esc(s));
 /* ชื่อของขวัญ: ตัดบรรทัดได้แค่ระหว่างกลุ่มคำเหล่านี้ (เช่น ไม่ตามงาน | ในวันหยุด) */
 const GW = ['ไม่ตามงาน','ในวันหยุด','นอนตื่นสาย','โดยไม่โดนปลุก','ชานมไข่มุก','หวาน 100%','ล้างจานแทน','คนล้างจาน','แทน 1 อาทิตย์','1 อาทิตย์','ขออ้อมกอด','อ้อมกอด','1 ครั้ง','หมูกระทะ','1 มื้อ','นวดไหล่','10 นาที','วันหยุดที่','ไม่มีใคร','ตามงาน','รุ่นล่าสุด','iPhone Pro Max','Nintendo Switch 2','Switch 2','เก้าอี้นวด']
@@ -925,6 +927,8 @@ function wrapText(g, text, maxW, maxLines){
   const seg = t => { try{ return Array.from(new Intl.Segmenter(undefined,{granularity:'word'}).segment(t), x=>x.segment); }catch(e){ return Array.from(t); } };
   parts = []; let last = 0; text.replace(GW_RE, (m, i) => { if(i > last) parts.push(...seg(text.slice(last, i))); parts.push(m); last = i + m.length; return m; });
   if(last < text.length) parts.push(...seg(text.slice(last)));
+  /* ไม้ยมก ๆ ต้องติดกับคำหน้า (มากๆ ไม่แยกบรรทัด) */
+  for(let k = parts.length-1; k > 0; k--) if(/^\s*ๆ/.test(parts[k]) && !/\s$/.test(parts[k-1])){ parts[k-1] += parts[k]; parts.splice(k,1); }
   /* คำที่ห้ามตัด (เช่น ซานต้า) รวมกลับเป็นก้อนเดียว */
   const joined = []; let buf = '';
   for(const p of parts){ buf += p; if(!KEEP.some(k => k.startsWith(buf.trim()) && k !== buf.trim()) || /\s$/.test(buf)){ joined.push(buf); buf = ''; } }
@@ -1136,6 +1140,7 @@ function tpText(){
   const g = $('#tpGo'), sel = $('#tpSel'), tag = $('#tpTag'); if(!g || !sel) return;
   g.textContent = curTheme==='newyear' ? nt('tpGo') : t('tpGo');
   if(tag){ tag.textContent = nt('tag'); tag.classList.toggle('hide', curTheme!=='newyear'); }
+  const tr = $('#tpTrust'); if(tr){ tr.textContent = nt('trustC'); tr.classList.toggle('hide', curTheme!=='newyear'); }
   sel.innerHTML = `<div class="seg" role="group" aria-label="${esc(t('themeL'))}">${['newyear','christmas'].map(k => `<button data-th="${k}" aria-pressed="${curTheme===k}">${k==='newyear'?nt('thNy'):nt('thX')}</button>`).join('')}</div>`;
   sel.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { if(curTheme===b.dataset.th) return; curTheme = b.dataset.th; trackOnce(curTheme==='newyear' ? 'theme-ny' : 'theme-xmas'); setCover(); });
 }
@@ -1147,7 +1152,7 @@ function setCover(){
 /* ปุ่มข้ามแอนิเมชัน ไปจดหมายที่เปิดแล้วเลย */
 function addSkip(stage, go){
   const b = document.createElement('button'); b.className = 'skipb'; b.type = 'button'; b.textContent = t('skip');
-  b.onclick = e => { e.stopPropagation(); if(b.dataset.done) return; b.dataset.done = 1; go(); setTimeout(() => $('#rv')?.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}), 60); };
+  b.onclick = e => { e.stopPropagation(); if(b.dataset.done) return; b.dataset.done = 1; go(); setTimeout(() => { const ny = $('#nyst'); if(ny) ny.scrollIntoView({behavior:'auto', block:'start'}); else $('#rv')?.scrollIntoView({behavior:RM?'auto':'smooth', block:'start'}); }, 60); };
   stage.appendChild(b);
 }
 function readLetter(L, skip){
@@ -1291,7 +1296,7 @@ const NYT = {
     fun:'', real:'หรือ', pasteL:'ลิงก์ของขวัญ', pastePh:'กดแชร์ในแอปร้านค้าออนไลน์ > คัดลอกลิงก์ > วางที่นี่', shopNote:'รับเฉพาะลิงก์จาก Shopee, Lazada, TikTok Shop และ Amazon เพื่อป้องกันการส่งลิงก์ที่ไม่ปลอดภัย', nameL:'ชื่อของ (แก้ได้)', namePh:'เช่น หูฟังไร้สาย',
     noShop:'ลิงก์นี้ไม่ใช่ร้านที่รองรับ ใส่ได้แค่ชื่อของ', putIn:'ใส่ช่องนี้', showLink:'ให้ผู้รับเห็นลิงก์ร้านได้', showLinkH:'ถ้าไม่ติ๊ก ผู้รับจะเห็นแค่ชื่อของที่เราพิมพ์ไว้ ลิงก์จะกลับมาให้เราตอนผู้รับตอบ',
     s3h:'ส.ค.ส. พร้อมส่งแล้ว!', s3p:n=>`ส่งลิงก์ให้ ${n} ได้เลย`, peek:'ดูว่าผู้รับจะเห็นอะไร', again:'เขียนใหม่',
-    tapEnv:'แตะซองเพื่อเปิด', swipe:'ปัดไปทางซ้ายเพื่อเปิดการ์ด', pick:'เลือกของขวัญที่อยากได้ 1 ชิ้น', pickP:n=>`${n} ใส่มาให้เลือก`, justWish:'ไม่ต้องหรอก ขอแค่คำอวยพรก็พอ',
+    tapEnv:'แตะซองเพื่อเปิด', swipe:'แตะหรือปัดเพื่อเปิดการ์ด', trustC:'ส่ง ส.ค.ส. ฟรี พร้อมของขวัญให้เลือก ไม่ต้องซื้อจริง', trustR:'ส.ค.ส. ออนไลน์จากคนที่คุณรู้จัก เปิดฟรี ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย', pick:'เลือกของขวัญที่อยากได้ 1 ชิ้น', pickP:n=>`${n} ใส่มาให้เลือก`, justWish:'ไม่ต้องหรอก ขอแค่คำอวยพรก็พอ',
     seeShop:s=>`ดูใน ${s} ↗`, emoH:'ส่งอีโมจิ (ไม่บังคับ)', msgL:'อวยพรกลับสั้นๆ (ไม่บังคับ)', msgPh:'เช่น ขอบคุณนะ สวัสดีปีใหม่!', yours:'คำตอบของเรา',
     pvPick:'ตรงนี้ผู้รับเป็นคนเลือก ตอนนี้แค่ให้ดูว่ามีอะไรบ้าง', writeMine:'เขียน ส.ค.ส. ส่งบ้าง', rTitle:n=>`${n} ตอบ ส.ค.ส. แล้ว`, buy:s=>`ไปที่ร้าน (${s}) ↗`, noLink:'ของชิ้นนี้ไม่มีลิงก์ร้าน',
     again2:'เขียน ส.ค.ส. อีกใบ', tapBox:'แตะกล่องเพื่อเปิดดูสิ 👆', boxFrom:n=>`${n} ส่ง ส.ค.ส. มาให้`, boxReply:n=>`${n} ตอบ ส.ค.ส. แล้ว`, replyTo:n=>`ตอบกลับ ${n}`, badH:'เปิด ส.ค.ส. ไม่ได้', badP:'ลิงก์นี้อาจถูกตัดหายระหว่างส่ง หรือเป็นลิงก์แบบเก่า ลองคัดลอกลิงก์มาวางใหม่ทั้งลิงก์', badL:'ลิงก์ ส.ค.ส.', open:'เปิด ส.ค.ส.', badE:'ลิงก์นี้ยังเปิดไม่ได้', nameHint:'ลิงก์นี้ไม่มีชื่อของ พิมพ์ชื่อของที่ช่องนี้ได้เลย', cardSave:'📸 บันทึกการ์ด', cardShare:'แชร์', pvLabel:'ตัวอย่างที่จะส่ง', pvBack:'← กลับไปหน้าส่ง ส.ค.ส.', foot:'การ์ดไม่ถูกบันทึกที่ไหน ทุกอย่างอยู่ในลิงก์ที่ส่ง เว็บนับแค่จำนวนคนเข้าแบบไม่ระบุตัวตน', pickIn:'เลือกของขวัญ 1 ชิ้น 🎁', tapIn:'แตะเลือกของขวัญในการ์ดได้เลย', picked:'เลือก', onlyWish:'ขอแค่คำอวยพรก็พอ 💛', tryLink:'▶ ลองเปิดลิงก์นี้ (เฉพาะหน้าทดลอง)' },
@@ -1302,7 +1307,7 @@ const NYT = {
     fun:'', real:'or', pasteL:'Gift link', pastePh:'In a shopping app tap Share > Copy link > paste here', shopNote:'Only links from Shopee, Lazada, TikTok Shop and Amazon, to keep unsafe links out', nameL:'Gift name (you can edit)', namePh:'e.g. wireless earbuds',
     noShop:"That link isn't from a supported shop. Only the name will be used", putIn:'Put in this slot', showLink:'Let the recipient see the shop links', showLinkH:'If unticked, they only see the gift names you typed. The link comes back to you with their answer',
     s3h:'Your card is ready!', s3p:n=>`Send the link to ${n}`, peek:'See what the recipient will see', again:'Start over',
-    tapEnv:'Tap the envelope to open', swipe:'Swipe left to open the card', pick:'Pick 1 gift you want', pickP:n=>`${n} put these in for you`, justWish:'No need, your wishes are enough',
+    tapEnv:'Tap the envelope to open', swipe:'Tap or swipe to open the card', trustC:'Send a free New Year card with gifts to pick. Nothing to buy.', trustR:'An online card from someone you know. Free to open, no sign-up, nothing to pay.', pick:'Pick 1 gift you want', pickP:n=>`${n} put these in for you`, justWish:'No need, your wishes are enough',
     seeShop:s=>`View on ${s} ↗`, emoH:'Send an emoji (optional)', msgL:'A short wish back (optional)', msgPh:'e.g. Thank you! Happy New Year!', yours:'Your answer',
     pvPick:'The recipient picks here. This is just a look at the choices.', writeMine:'Send a card back', rTitle:n=>`${n} answered your card`, buy:s=>`Go to the shop (${s}) ↗`, noLink:'This gift has no shop link',
     again2:'Write another card', tapBox:'Tap the box to open it 👆', boxFrom:n=>`${n} sent you a New Year card`, boxReply:n=>`${n} answered your card`, replyTo:n=>`Reply to ${n}`, badH:"Can't open this card", badP:'The link may have been cut off on the way, or it is an old-style link. Copy the whole link and paste it here', badL:'Card link', open:'Open card', badE:"This link still can't be opened", nameHint:"This link has no item name. Type the name here", cardSave:'📸 Save card', cardShare:'Share', pvLabel:"Preview of what you'll send", pvBack:'← Back to send', foot:"Cards aren't saved anywhere; everything lives in the link. We only count visits anonymously.", pickIn:'Pick 1 gift 🎁', tapIn:'Tap a gift on the card to pick it', picked:'picked', onlyWish:'Just your wishes 💛', tryLink:'▶ Open this link here (preview only)' }
@@ -1431,7 +1436,7 @@ function nyGreetHtml(N){
   return `${N.to?`<p class="nyto">${esc(T.to(N.to))}</p>`:''}<p class="nymsg">${ex(msg)}</p>${N.from?`<p class="nyfrom">${esc(T.from(N.from))}</p>`:''}`;
 }
 /* อีโมจิซ้าย (ใหญ่) ข้อความขวา / มีอย่างเดียวก็อยู่กลาง */
-const nyRow = (emo, msg) => (emo||msg) ? `<div class="nyrow${emo&&msg?'':' one'}">${emo?`<span class="nyre">${NY_EMO[emo-1]}</span>`:''}${msg?`<span class="nyrq">“${esc(msg)}”</span>`:''}</div>` : '';
+const nyRow = (emo, msg) => (emo||msg) ? `<div class="nyrow${emo&&msg?'':' one'}">${emo?`<span class="nyre">${NY_EMO[emo-1]}</span>`:''}${msg?`<span class="nyrq">“${ex(msg)}”</span>`:''}</div>` : '';
 /* ด้านในการ์ด: คำอวยพร + ของให้เลือก (หน้าที่คนส่งดูก่อนส่ง ใช้แบบเดียวกันแต่กดไม่ได้) */
 function nyInsideHtml(N, live){
   const tag = live ? 'button' : 'div', dis = live ? '' : ' aria-disabled="true"';
@@ -1520,14 +1525,16 @@ function nyEditor(i){
     <div class="row" style="margin-top:8px"><button class="btn main" id="nyput" disabled>${nt('putIn')}</button></div>
     <p class="where">${nt('shopNote')}</p></div>`;
 }
-function toMakerNY(pre){ setHash(''); NS = {...NEW_NS(), ...(pre||{})}; makerNY(); scrollTo(0,0); }
+/* โหลดรูปการ์ดด้านในไว้ก่อน ตัวอย่างคำอวยพรจะได้ขึ้นลายการ์ดทันที */
+const preNY = () => [NYIMG.inside, NYIMG.front].forEach(u => { const i = new Image(); i.src = u; });
+function toMakerNY(pre){ preNY(); setHash(''); NS = {...NEW_NS(), ...(pre||{})}; makerNY(); scrollTo(0,0); }
 
 /* ====================== การ์ดเปิดแบบหนังสือ ====================== */
-function nyStage(front, inside, top){
+function nyStage(front, inside, top, sub){
   return `<div class="nyst box" id="nyst"><div class="nybg box" style="background-image:url(${NYIMG.boxBg})"></div>
     <div class="nybox" id="nybox"><p class="nybt">${esc(top||'')}</p>
       <button class="nyboxb" id="nyenv" aria-label="${esc(nt('tapBox'))}"><img class="bc" src="${NYIMG.boxClosed}" alt=""><img class="bo" src="${NYIMG.boxOpen}" alt=""></button>
-      <p class="nybh">${nt('tapBox')}</p></div>
+      <p class="nybh">${nt('tapBox')}</p>${sub?`<p class="nytr">${esc(sub)}</p>`:''}</div>
     <div class="book hide" id="book"><div class="pg pin2">${inside}</div><div class="pg pfront">${front}<button class="swipe" id="swipe" type="button"><i>👆</i> ${nt('swipe')}</button></div></div>
     <div class="tip nytip" id="nytip"></div></div>`;
 }
@@ -1645,6 +1652,8 @@ function bookSwipe(book, onOpen){
   fr.addEventListener('pointerup', () => { if(x0===null) return; x0 = null; fr.style.transition = ''; if(!moved || a > 50) open(); else set(0); });
   fr.addEventListener('pointercancel', () => { x0 = null; fr.style.transition = ''; set(0); });
   const sw = book.querySelector('#swipe'); if(sw) sw.onclick = e => { e.stopPropagation(); open(); };
+  /* แตะการ์ดเปิดได้เลย (บางเครื่อง/บางเบราว์เซอร์ส่งแค่ click ไม่ส่ง pointer) */
+  fr.addEventListener('click', () => { if(!moved) open(); });
   return open;
 }
 /* ลำดับ: ซอง -> แตะ -> การ์ดหน้า -> ปัดเปิด -> ด้านใน */
@@ -1675,7 +1684,7 @@ let RN = {pick:-1, emo:0, msg:''};
 function readCardNY(N, skip){
   view = 'route'; song('ny');
   const inside = nyInsideHtml(N, !preview);
-  app.innerHTML = pvBar(true) + nyStage(`<img src="${NYIMG.front}" alt="Happy New Year 2027">`, inside, nt('boxFrom', N.from)) + `<div id="out"></div>`;
+  app.innerHTML = pvBar(true) + nyStage(`<img src="${NYIMG.front}" alt="Happy New Year 2027">`, inside, nt('boxFrom', N.from), nt('trustR')) + `<div id="out"></div>`;
   fitNY(app); bindPv(app);
   nyPlay(instant => { if(!instant){ opened = true; if(!preview) track('letter-opened'); } showCardNY(N, instant); }, skip,
     () => { opened = true; if(!preview) track('letter-opened'); readCardNY(N, true); });
@@ -2035,7 +2044,7 @@ const QS = new URLSearchParams(location.search);
 ownHash = decodeURIComponent((location.hash||'').slice(1)) || (QS.get('card')==='1' && /^[A-Za-z0-9_-]+$/.test(QS.get('c')||'') ? QS.get('c') : '');
 CARD_LANDED = QS.get('card')==='1' && !IN_APP;
 /* มือถือเก็บหน้าเว็บเก่าไว้ (GitHub เก็บไว้ 10 นาที): เช็กเลขรุ่นจาก version.txt ถ้าไม่ตรง โหลดใหม่ครั้งเดียว */
-const BUILD = '2026-12-26-e';
+const BUILD = '2026-12-26-f';
 (async () => { try{
   const r = await fetch(ROOT + 'version.txt?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) return;
   const v = (await r.text()).trim();
@@ -2053,9 +2062,9 @@ if(dq && dq.kind==='s' && !dq.bad){
 } else route(ownHash);
 /* หน้าแรกของธีม: เฉพาะคนเปิดหน้าเว็บเปล่าๆ (ลิงก์จดหมาย/คำตอบข้ามไปเลย) */
 function showCover(){
-  if($('#titlePage')) return;
+  if($('#titlePage')) return; if(typeof preNY === 'function') preNY();
   const tp = document.createElement('div'); tp.className = 'tpage'; tp.id = 'titlePage';
-  tp.innerHTML = `<div class="tpimg"><img src="" alt="I Wish"><div class="tpbot"><div class="tptag hide" id="tpTag"></div><button class="btn main tpgo" id="tpGo"></button><div class="tpsel" id="tpSel"></div></div></div>`;
+  tp.innerHTML = `<div class="tpimg"><img src="" alt="I Wish"><div class="tpbot"><div class="tptag hide" id="tpTag"></div><div class="tptrust hide" id="tpTrust"></div><button class="btn main tpgo" id="tpGo"></button><div class="tpsel" id="tpSel"></div></div></div>`;
   document.querySelector('main').appendChild(tp); document.body.classList.add('oncover');
   setCover();
   $('#tpGo').onclick = () => { track('theme-'+curTheme); if(curTheme==='newyear') toMakerNY(); else maker();
